@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "stillface"
-version = "0.1.0"
+version = "0.2.0"
 description = "Toolkit for the analysis of mother-baby Still Face experiment recordings: data preparation and behavioral feature extraction."
 keywords = ["still face experiment", "mother-infant interaction", "video", "audio", "feature extraction"]
 readme = {"file" = "README.md", "content-type" = "text/markdown"}
@@ -37,6 +37,15 @@ dev = [
   "pre-commit",
   "ruff",
   "ty",
+]
+audio = [
+  "opensmile",
+  "praat-parselmouth",
+]
+features = [
+  "transformers",
+  "pillow",
+  "exordium[video]>=2.11",
 ]
 docs = [
   "furo",
@@ -93,6 +102,13 @@ exclude_lines = [
   "pragma: no cover",
   "raise NotImplementedError",
   "if TYPE_CHECKING:",
+  # Audio model workers: the load / forward boundaries and the entry point need the model
+  # environments and weights; they run in `make audio-smoke`, not in CI.
+  "def load\\(",
+  "def forward\\(",
+  "def torch_device\\(",
+  "def load_probs\\(",
+  "if __name__ == .__main__.:",
 ]
 
 [tool.coverage.html]
@@ -100,3 +116,19 @@ directory = "coverage_html"
 
 [tool.ty.environment]
 python-version = "3.13"
+
+# The detector adapters need the optional `features` extra, which CI does not install;
+# parselmouth is a compiled module without type stubs.
+[[tool.ty.overrides]]
+include = [
+  "stillface/features/gaze/exordium_heads.py",
+  "stillface/features/gaze/gdino_heads.py",
+  "stillface/features/audio/prosody.py",
+  "stillface/features/audio/workers/*.py",
+]
+
+[tool.ty.overrides.rules]
+unresolved-import = "ignore"
+# torch modules defined in the workers override nn.Module.forward; whether ty flags that
+# depends on torch being installed (locally yes, in CI no), so it is off for these files.
+invalid-mutable-override = "ignore"
