@@ -331,6 +331,8 @@ infant range, intensity and harmonics-to-noise ratio, every 10 ms. The fusion st
 the F0 range by the role of each segment.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">egemaps</span></code> (second pass, per role segment): the 88 openSMILE eGeMAPS v02 functionals
 (Eyben et al. 2016), the standard compact descriptor set of computational paralinguistics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">egemaps_lld</span></code> (first pass, whole phase): the 25 eGeMAPS low-level descriptors every
+10 ms; voice-only descriptors are NaN on unvoiced frames.</p></li>
 </ul>
 <p>These are numbers, not labels: they describe <em>how</em> someone vocalises (pitch height and
 range, loudness, voice quality) and feed the IDS-strength index, cry acoustics, arousal and
@@ -352,6 +354,12 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 <tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.audio.prosody.INTENSITY_SILENT" title="stillface.features.audio.prosody.INTENSITY_SILENT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">INTENSITY_SILENT</span></code></a></p></td>
 <td><p>Praat gives digital silence -300 dB; values at or below this are NaN (no measurement).</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.audio.prosody.F0_LLD" title="stillface.features.audio.prosody.F0_LLD"><code class="xref py py-obj docutils literal notranslate"><span class="pre">F0_LLD</span></code></a></p></td>
+<td><p>eGeMAPS F0 descriptor; 0 marks an unvoiced frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.audio.prosody.LLD_CENTRE_S" title="stillface.features.audio.prosody.LLD_CENTRE_S"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LLD_CENTRE_S</span></code></a></p></td>
+<td><p>between its 20 ms and 60 ms analysis windows.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -366,6 +374,9 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsAdapter" title="stillface.features.audio.prosody.EgemapsAdapter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EgemapsAdapter</span></code></a></p></td>
 <td><p>eGeMAPS v02 functionals per segment with openSMILE.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter" title="stillface.features.audio.prosody.EgemapsLldAdapter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EgemapsLldAdapter</span></code></a></p></td>
+<td><p>The 25 eGeMAPS v02 low-level descriptors of a whole phase, every 10 ms.</p></td>
 </tr>
 </tbody>
 </table>
@@ -395,6 +406,23 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 <dt class="sig sig-object py" id="stillface.features.audio.prosody.INTENSITY_SILENT">
 <span class="sig-prename descclassname"><span class="pre">stillface.features.audio.prosody.</span></span><span class="sig-name descname"><span class="pre">INTENSITY_SILENT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">-299.0</span></span><a class="headerlink" href="#stillface.features.audio.prosody.INTENSITY_SILENT" title="Link to this definition">¶</a></dt>
 <dd><p>Praat gives digital silence -300 dB; values at or below this are NaN (no measurement).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.F0_LLD">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.audio.prosody.</span></span><span class="sig-name descname"><span class="pre">F0_LLD</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'F0semitoneFrom27.5Hz_sma3nz'</span></span><a class="headerlink" href="#stillface.features.audio.prosody.F0_LLD" title="Link to this definition">¶</a></dt>
+<dd><p>eGeMAPS F0 descriptor; 0 marks an unvoiced frame.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.LLD_CENTRE_S">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.audio.prosody.</span></span><span class="sig-name descname"><span class="pre">LLD_CENTRE_S</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.02</span></span><a class="headerlink" href="#stillface.features.audio.prosody.LLD_CENTRE_S" title="Link to this definition">¶</a></dt>
+<dd><p>between its 20 ms and 60 ms analysis windows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Frame centre after openSMILE’s row start</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py class">
@@ -485,6 +513,53 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 
 </dd></dl>
 
+<dl class="py class">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">stillface.features.audio.prosody.</span></span><span class="sig-name descname"><span class="pre">EgemapsLldAdapter</span></span><a class="reference internal" href="../../../../../_modules/stillface/features/audio/prosody.html#EgemapsLldAdapter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter" title="Link to this definition">¶</a></dt>
+<dd><p>The 25 eGeMAPS v02 low-level descriptors of a whole phase, every 10 ms.</p>
+<p>openSMILE writes 0 (or -201 dB) into the <code class="docutils literal notranslate"><span class="pre">sma3nz</span></code> descriptors of unvoiced frames,
+except for the formants, which keep arbitrary values. All of them become NaN where F0
+is 0, so silence is never averaged in as a measurement.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter.name" title="Link to this definition">¶</a></dt>
+<dd><p>Model name.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter.model">
+<span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter.model" title="Link to this definition">¶</a></dt>
+<dd><p>Model settings.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter.worker_version">
+<span class="sig-name descname"><span class="pre">worker_version</span></span><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter.worker_version" title="Link to this definition">¶</a></dt>
+<dd><p>Output layout version.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter.weights_revision">
+<span class="sig-name descname"><span class="pre">weights_revision</span></span><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter.weights_revision" title="Link to this definition">¶</a></dt>
+<dd><p>Installed library version (no weights).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stillface.features.audio.prosody.EgemapsLldAdapter.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">requests</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../models/index.html#stillface.features.audio.models.InferenceRequest" title="stillface.features.audio.models.InferenceRequest"><span class="pre">stillface.features.audio.models.InferenceRequest</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../models/index.html#stillface.features.audio.models.InferenceResult" title="stillface.features.audio.models.InferenceResult"><span class="pre">stillface.features.audio.models.InferenceResult</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="../models/index.html#stillface.features.audio.models.InferenceError" title="stillface.features.audio.models.InferenceError"><span class="pre">stillface.features.audio.models.InferenceError</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/audio/prosody.html#EgemapsLldAdapter.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.audio.prosody.EgemapsLldAdapter.run" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the descriptors of every request; a failing request becomes an error.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>requests</strong> – Whole-phase requests.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One result or error per request.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 </section>
 
@@ -551,6 +626,8 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 <li><a class="reference internal" href="#stillface.features.audio.prosody.DEFAULTS"><code class="docutils literal notranslate"><span class="pre">DEFAULTS</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.HNR_UNVOICED"><code class="docutils literal notranslate"><span class="pre">HNR_UNVOICED</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.INTENSITY_SILENT"><code class="docutils literal notranslate"><span class="pre">INTENSITY_SILENT</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.F0_LLD"><code class="docutils literal notranslate"><span class="pre">F0_LLD</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.LLD_CENTRE_S"><code class="docutils literal notranslate"><span class="pre">LLD_CENTRE_S</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.ProsodyAdapter"><code class="docutils literal notranslate"><span class="pre">ProsodyAdapter</span></code></a><ul>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.ProsodyAdapter.name"><code class="docutils literal notranslate"><span class="pre">ProsodyAdapter.name</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.ProsodyAdapter.model"><code class="docutils literal notranslate"><span class="pre">ProsodyAdapter.model</span></code></a></li>
@@ -565,6 +642,14 @@ prosodic synchrony. Both libraries come with the optional <code class="docutils 
 <li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsAdapter.worker_version"><code class="docutils literal notranslate"><span class="pre">EgemapsAdapter.worker_version</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsAdapter.weights_revision"><code class="docutils literal notranslate"><span class="pre">EgemapsAdapter.weights_revision</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsAdapter.run"><code class="docutils literal notranslate"><span class="pre">EgemapsAdapter.run()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter</span></code></a><ul>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter.name"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter.name</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter.model"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter.model</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter.worker_version"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter.worker_version</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter.weights_revision"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter.weights_revision</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.audio.prosody.EgemapsLldAdapter.run"><code class="docutils literal notranslate"><span class="pre">EgemapsLldAdapter.run()</span></code></a></li>
 </ul>
 </li>
 </ul>

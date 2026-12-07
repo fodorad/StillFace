@@ -402,84 +402,91 @@ the fusion stage puts them on the common 10 Hz grid.</p>
 <td><p>100 Hz</p></td>
 <td><p>harmonics-to-noise ratio (dB)</p></td>
 </tr>
-<tr class="row-odd"><td><p>egemaps</p></td>
+<tr class="row-odd"><td><p>egemaps_lld</p></td>
+<td><p>frames/lld</p></td>
+<td><p>25 names</p></td>
+<td><p>-</p></td>
+<td><p>100 Hz</p></td>
+<td><p>eGeMAPS v02 low-level descriptors (NaN: unvoiced)</p></td>
+</tr>
+<tr class="row-even"><td><p>egemaps</p></td>
 <td><p>segments/egemaps</p></td>
 <td><p>88 names</p></td>
 <td><p>-</p></td>
 <td><p>per segment</p></td>
 <td><p>eGeMAPS v02 functionals per role segment</p></td>
 </tr>
-<tr class="row-even"><td><p>littlebeats</p></td>
+<tr class="row-odd"><td><p>littlebeats</p></td>
 <td><p>frames/speaker</p></td>
 <td><p>SIL, CHN, FAN, MAN, CXN</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>1 Hz</p></td>
 <td><p>speaker: silence, key child, female adult, male adult, other child</p></td>
 </tr>
-<tr class="row-odd"><td><p>littlebeats</p></td>
+<tr class="row-even"><td><p>littlebeats</p></td>
 <td><p>frames/infant</p></td>
 <td><p>CRY, FUS, BAB</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>1 Hz</p></td>
 <td><p>infant vocalisation: cry, fuss, babble</p></td>
 </tr>
-<tr class="row-even"><td><p>littlebeats</p></td>
+<tr class="row-odd"><td><p>littlebeats</p></td>
 <td><p>frames/adult</p></td>
 <td><p>CDS, ADS, LAU, SNG</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>1 Hz</p></td>
 <td><p>adult vocalisation: child-directed, adult-directed, laugh, sing</p></td>
 </tr>
-<tr class="row-odd"><td><p>addressee</p></td>
+<tr class="row-even"><td><p>addressee</p></td>
 <td><p>segments/addressee</p></td>
 <td><p>KCDS, ADS, Other</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>per segment</p></td>
 <td><p>addressee of each adult segment: key child, adult, other</p></td>
 </tr>
-<tr class="row-even"><td><p>pyannote_embedding</p></td>
+<tr class="row-odd"><td><p>pyannote_embedding</p></td>
 <td><p>segments/embedding</p></td>
 <td><p>duration_s</p></td>
 <td><p>0 .. 1e+06</p></td>
 <td><p>per segment</p></td>
 <td><p>segment duration; L2-normalised speaker embedding per segment</p></td>
 </tr>
-<tr class="row-odd"><td><p>audeering</p></td>
+<tr class="row-even"><td><p>audeering</p></td>
 <td><p>segments/windows</p></td>
 <td><p>arousal, dominance, valence</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>per segment</p></td>
 <td><p>dimensional affect per 3 s window inside role segments</p></td>
 </tr>
-<tr class="row-even"><td><p>emotion2vec</p></td>
+<tr class="row-odd"><td><p>emotion2vec</p></td>
 <td><p>segments/windows</p></td>
 <td><p>angry, disgusted, fearful, happy, neutral, other, sad, surprised, unknown</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>per segment</p></td>
 <td><p>emotion category probabilities per 3 s window (mother)</p></td>
 </tr>
-<tr class="row-odd"><td><p>crisperwhisper</p></td>
+<tr class="row-even"><td><p>crisperwhisper</p></td>
 <td><p>segments/verbatim_words</p></td>
 <td><p>probability</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>per segment</p></td>
 <td><p>verbatim words (fillers, repetitions kept), word probability</p></td>
 </tr>
-<tr class="row-even"><td><p>crisperwhisper</p></td>
+<tr class="row-odd"><td><p>crisperwhisper</p></td>
 <td><p>segments/intended_words</p></td>
 <td><p>probability</p></td>
 <td><p>0 .. 1</p></td>
 <td><p>per segment</p></td>
 <td><p>intended words (cleaned), word probability</p></td>
 </tr>
-<tr class="row-odd"><td><p>mfa</p></td>
+<tr class="row-even"><td><p>mfa</p></td>
 <td><p>segments/words</p></td>
 <td><p>duration_s</p></td>
 <td><p>0 .. 1e+06</p></td>
 <td><p>per segment</p></td>
 <td><p>force-aligned words of the mother</p></td>
 </tr>
-<tr class="row-even"><td><p>mfa</p></td>
+<tr class="row-odd"><td><p>mfa</p></td>
 <td><p>segments/phones</p></td>
 <td><p>duration_s</p></td>
 <td><p>0 .. 1e+06</p></td>

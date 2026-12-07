@@ -16,6 +16,9 @@ stillface.features.audio.prosody
    - ``egemaps`` (second pass, per role segment): the 88 openSMILE eGeMAPS v02 functionals
      (Eyben et al. 2016), the standard compact descriptor set of computational paralinguistics.
 
+   - ``egemaps_lld`` (first pass, whole phase): the 25 eGeMAPS low-level descriptors every
+     10 ms; voice-only descriptors are NaN on unvoiced frames.
+
    These are numbers, not labels: they describe *how* someone vocalises (pitch height and
    range, loudness, voice quality) and feed the IDS-strength index, cry acoustics, arousal and
    prosodic synchrony. Both libraries come with the optional ``audio`` extra.
@@ -31,6 +34,8 @@ Attributes
    stillface.features.audio.prosody.DEFAULTS
    stillface.features.audio.prosody.HNR_UNVOICED
    stillface.features.audio.prosody.INTENSITY_SILENT
+   stillface.features.audio.prosody.F0_LLD
+   stillface.features.audio.prosody.LLD_CENTRE_S
 
 
 Classes
@@ -40,6 +45,7 @@ Classes
 
    stillface.features.audio.prosody.ProsodyAdapter
    stillface.features.audio.prosody.EgemapsAdapter
+   stillface.features.audio.prosody.EgemapsLldAdapter
 
 
 Module Contents
@@ -70,6 +76,22 @@ Module Contents
 
 
    Praat gives digital silence -300 dB; values at or below this are NaN (no measurement).
+
+.. py:data:: F0_LLD
+   :type:  str
+   :value: 'F0semitoneFrom27.5Hz_sma3nz'
+
+
+   eGeMAPS F0 descriptor; 0 marks an unvoiced frame.
+
+.. py:data:: LLD_CENTRE_S
+   :type:  float
+   :value: 0.02
+
+
+   between its 20 ms and 60 ms analysis windows.
+
+   :type: Frame centre after openSMILE's row start
 
 .. py:class:: ProsodyAdapter
 
@@ -130,6 +152,41 @@ Module Contents
       :param requests: Requests with segments.
 
       :returns: One result or error per request; a request without segments is an error.
+
+
+
+.. py:class:: EgemapsLldAdapter
+
+   The 25 eGeMAPS v02 low-level descriptors of a whole phase, every 10 ms.
+
+   openSMILE writes 0 (or -201 dB) into the ``sma3nz`` descriptors of unvoiced frames,
+   except for the formants, which keep arbitrary values. All of them become NaN where F0
+   is 0, so silence is never averaged in as a measurement.
+
+   .. attribute:: name
+
+      Model name.
+
+   .. attribute:: model
+
+      Model settings.
+
+   .. attribute:: worker_version
+
+      Output layout version.
+
+   .. attribute:: weights_revision
+
+      Installed library version (no weights).
+
+
+   .. py:method:: run(requests: list[stillface.features.audio.models.InferenceRequest]) -> list[stillface.features.audio.models.InferenceResult | stillface.features.audio.models.InferenceError]
+
+      Compute the descriptors of every request; a failing request becomes an error.
+
+      :param requests: Whole-phase requests.
+
+      :returns: One result or error per request.
 
 
 
