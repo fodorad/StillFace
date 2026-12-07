@@ -340,6 +340,7 @@ stillface prepare thumbnails                          # session thumbnails
 stillface features heads --session-id 605317          # mother and baby head boxes, overlays
 stillface audio inventory                             # audio source and level checks per session phase
 stillface audio run                                   # the whole audio chain, resumable
+stillface audio mother --zip mother_prosody.zip       # mother-only prosody package (play, reunion)
 ```
 
 The audio models live in separate environments (`envs/audio/`): set `STILLFACE_AUDIO_ENVS`
