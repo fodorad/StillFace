@@ -123,6 +123,10 @@ adult_f0_max = "700"
 infant_f0_min = "150"
 infant_f0_max = "1000"
 
+[models.egemaps_lld]
+batch_requests = 100
+# openSMILE eGeMAPS v02 low-level descriptors (25, every 10 ms) of the whole phase.
+
 [models.egemaps]
 batch_requests = 100
 # openSMILE eGeMAPS v02 functionals per role segment.
