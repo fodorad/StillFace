@@ -17,6 +17,7 @@ the fusion stage puts them on the common 10 Hz grid.
 | prosody | frames/f0_infant | f0_hz | 150 .. 1000 | 100 Hz | F0 in the infant range (Hz) |
 | prosody | frames/intensity | intensity_db | -50 .. 130 | 100 Hz | intensity (dB) |
 | prosody | frames/hnr | hnr_db | -200 .. 100 | 100 Hz | harmonics-to-noise ratio (dB) |
+| egemaps_lld | frames/lld | 25 names | - | 100 Hz | eGeMAPS v02 low-level descriptors (NaN: unvoiced) |
 | egemaps | segments/egemaps | 88 names | - | per segment | eGeMAPS v02 functionals per role segment |
 | littlebeats | frames/speaker | SIL, CHN, FAN, MAN, CXN | 0 .. 1 | 1 Hz | speaker: silence, key child, female adult, male adult, other child |
 | littlebeats | frames/infant | CRY, FUS, BAB | 0 .. 1 | 1 Hz | infant vocalisation: cry, fuss, babble |

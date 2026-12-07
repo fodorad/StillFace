@@ -160,6 +160,20 @@ CONTRACTS: dict[str, ModelContract] = {
             ),
         ),
         ModelContract(
+            "egemaps_lld",
+            (
+                GroupContract(
+                    "frames",
+                    "lld",
+                    None,
+                    None,
+                    "eGeMAPS v02 low-level descriptors (NaN: unvoiced)",
+                    25,
+                    100.0,
+                ),
+            ),
+        ),
+        ModelContract(
             "egemaps",
             (
                 GroupContract(

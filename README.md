@@ -299,7 +299,7 @@ environment behind one adapter interface and keeps its raw output with a provena
 | What kind of sound | AST AudioSet ([527 classes, priority tiers](https://fodorad.github.io/StillFace/audio_classes.html)), LittleBeats infant cry / fuss / babble (disabled until verified) |
 | To whom an adult speaks | addressee classifier (infant-directed vs adult-directed speech) |
 | Affect | audEERING arousal / valence and emotion2vec+ for the mother; derived valence / arousal for the baby |
-| How it sounds | Parselmouth F0, intensity, HNR; openSMILE eGeMAPS per segment |
+| How it sounds | Parselmouth F0, intensity, HNR; openSMILE eGeMAPS descriptors (10 ms) and per segment |
 | What the mother says | CrisperWhisper 2 (verbatim and intended) on the time-gated mother track, Montreal Forced Aligner |
 
 A rule-based fusion puts every score on a common 10 Hz grid: a continuous lane for the raw

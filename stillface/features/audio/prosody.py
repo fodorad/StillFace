@@ -9,6 +9,9 @@ other model:
 - ``egemaps`` (second pass, per role segment): the 88 openSMILE eGeMAPS v02 functionals
   (Eyben et al. 2016), the standard compact descriptor set of computational paralinguistics.
 
+- ``egemaps_lld`` (first pass, whole phase): the 25 eGeMAPS low-level descriptors every
+  10 ms; voice-only descriptors are NaN on unvoiced frames.
+
 These are numbers, not labels: they describe *how* someone vocalises (pitch height and
 range, loudness, voice quality) and feed the IDS-strength index, cry acoustics, arousal and
 prosodic synchrony. Both libraries come with the optional ``audio`` extra.
@@ -47,6 +50,13 @@ HNR_UNVOICED: float = -199.0
 
 INTENSITY_SILENT: float = -299.0
 """Praat gives digital silence -300 dB; values at or below this are NaN (no measurement)."""
+
+
+F0_LLD: str = "F0semitoneFrom27.5Hz_sma3nz"
+"""eGeMAPS F0 descriptor; 0 marks an unvoiced frame."""
+
+LLD_CENTRE_S: float = 0.02
+"""Frame centre after openSMILE's row start: between its 20 ms and 60 ms analysis windows."""
 
 
 def _option(options: dict[str, str], key: str) -> float:
@@ -172,3 +182,56 @@ class EgemapsAdapter:
         values = np.array(rows, dtype=float).reshape(len(rows), len(names))
         scores = SegmentScores(request.segments, names, values)
         return InferenceResult(request.key, segments={"egemaps": scores})
+
+
+@dataclass
+class EgemapsLldAdapter:
+    """The 25 eGeMAPS v02 low-level descriptors of a whole phase, every 10 ms.
+
+    openSMILE writes 0 (or -201 dB) into the ``sma3nz`` descriptors of unvoiced frames,
+    except for the formants, which keep arbitrary values. All of them become NaN where F0
+    is 0, so silence is never averaged in as a measurement.
+
+    Attributes:
+        name: Model name.
+        model: Model settings.
+        worker_version: Output layout version.
+        weights_revision: Installed library version (no weights).
+    """
+
+    name: str
+    model: ModelConfig = field(default_factory=ModelConfig)
+    worker_version: str = PROSODY_VERSION
+    weights_revision: str = field(default_factory=lambda: _revision("opensmile"))
+
+    def run(self, requests: list[InferenceRequest]) -> list[InferenceResult | InferenceError]:
+        """Compute the descriptors of every request; a failing request becomes an error.
+
+        Args:
+            requests: Whole-phase requests.
+
+        Returns:
+            One result or error per request.
+        """
+        import opensmile
+
+        smile = opensmile.Smile(
+            feature_set=opensmile.FeatureSet.eGeMAPSv02,
+            feature_level=opensmile.FeatureLevel.LowLevelDescriptors,
+        )
+        out: list[InferenceResult | InferenceError] = []
+        for request in requests:
+            try:
+                samples, rate = read_wav(request.wav)
+                table = smile.process_signal(samples, rate)
+                names = tuple(table.columns)
+                values = table.to_numpy(dtype=float, copy=True)
+                starts = np.asarray(table.index.get_level_values("start")) / np.timedelta64(1, "s")
+                voice_only = [i for i, n in enumerate(names) if n.endswith("sma3nz")]
+                unvoiced = np.flatnonzero(values[:, names.index(F0_LLD)] <= 0)
+                values[np.ix_(unvoiced, voice_only)] = np.nan
+                frames = FrameScores(starts + LLD_CENTRE_S, names, values)
+                out.append(InferenceResult(request.key, {"lld": frames}))
+            except Exception as error:
+                out.append(InferenceError(request.key, f"{type(error).__name__}: {error}"))
+        return out
