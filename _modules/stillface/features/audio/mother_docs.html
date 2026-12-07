@@ -1,0 +1,716 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html">
+        <link rel="canonical" href="https://fodorad.github.io/StillFace/_modules/stillface/features/audio/mother_docs.html">
+        <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>stillface.features.audio.mother_docs - StillFace latest documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">StillFace latest documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">StillFace latest documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../audio_classes.html">AudioSet classes (AST)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../audio_outputs.html">Audio model outputs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../autoapi/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../autoapi/stillface/index.html">stillface</a><input aria-label="Toggle navigation of stillface" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/cli/index.html">stillface.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/config/index.html">stillface.config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/constants/index.html">stillface.constants</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/index.html">stillface.data_preparation</a><input aria-label="Toggle navigation of stillface.data_preparation" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/cut/index.html">stillface.data_preparation.cut</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/metadata/index.html">stillface.data_preparation.metadata</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/sync/index.html">stillface.data_preparation.sync</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/thumbnails/index.html">stillface.data_preparation.thumbnails</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/video/index.html">stillface.data_preparation.video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/visualize/index.html">stillface.data_preparation.visualize</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/index.html">stillface.features</a><input aria-label="Toggle navigation of stillface.features" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/index.html">stillface.features.audio</a><input aria-label="Toggle navigation of stillface.features.audio" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/affect/index.html">stillface.features.audio.affect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/asr/index.html">stillface.features.audio.asr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/audioset/index.html">stillface.features.audio.audioset</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/chain/index.html">stillface.features.audio.chain</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/cli/index.html">stillface.features.audio.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/config/index.html">stillface.features.audio.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/contract/index.html">stillface.features.audio.contract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/decisions/index.html">stillface.features.audio.decisions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/export/index.html">stillface.features.audio.export</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/fusion/index.html">stillface.features.audio.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/gating/index.html">stillface.features.audio.gating</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/infer/index.html">stillface.features.audio.infer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/inventory/index.html">stillface.features.audio.inventory</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/lanes/index.html">stillface.features.audio.lanes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/media/index.html">stillface.features.audio.media</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/models/index.html">stillface.features.audio.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/mother/index.html">stillface.features.audio.mother</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/mother_docs/index.html">stillface.features.audio.mother_docs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/prepare/index.html">stillface.features.audio.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/prosody/index.html">stillface.features.audio.prosody</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/provenance/index.html">stillface.features.audio.provenance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/registry/index.html">stillface.features.audio.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/roles/index.html">stillface.features.audio.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/smoke/index.html">stillface.features.audio.smoke</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/subprocess_adapter/index.html">stillface.features.audio.subprocess_adapter</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/textgrid/index.html">stillface.features.audio.textgrid</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/index.html">stillface.features.audio.workers</a><input aria-label="Toggle navigation of stillface.features.audio.workers" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/addressee/index.html">stillface.features.audio.workers.addressee</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/ast_audioset/index.html">stillface.features.audio.workers.ast_audioset</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/audeering/index.html">stillface.features.audio.workers.audeering</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/base/index.html">stillface.features.audio.workers.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/crisperwhisper/index.html">stillface.features.audio.workers.crisperwhisper</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/emotion2vec/index.html">stillface.features.audio.workers.emotion2vec</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/littlebeats/index.html">stillface.features.audio.workers.littlebeats</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/mfa/index.html">stillface.features.audio.workers.mfa</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/pyannote_worker/index.html">stillface.features.audio.workers.pyannote_worker</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/silero/index.html">stillface.features.audio.workers.silero</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/vtc/index.html">stillface.features.audio.workers.vtc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/config/index.html">stillface.features.config</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/index.html">stillface.features.gaze</a><input aria-label="Toggle navigation of stillface.features.gaze" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/classes/index.html">stillface.features.gaze.classes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/config/index.html">stillface.features.gaze.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/estimator/index.html">stillface.features.gaze.estimator</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/exordium_heads/index.html">stillface.features.gaze.exordium_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/fusion/index.html">stillface.features.gaze.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/gdino_heads/index.html">stillface.features.gaze.gdino_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/heads/index.html">stillface.features.gaze.heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/pilot/index.html">stillface.features.gaze.pilot</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/pipeline/index.html">stillface.features.gaze.pipeline</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/prepare/index.html">stillface.features.gaze.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/roles/index.html">stillface.features.gaze.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/runner/index.html">stillface.features.gaze.runner</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/tracking/index.html">stillface.features.gaze.tracking</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/io/index.html">stillface.features.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/overlay/index.html">stillface.features.overlay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/run_record/index.html">stillface.features.run_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/timeline/index.html">stillface.features.timeline</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for stillface.features.audio.mother_docs</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Hungarian documentation shipped inside the mother prosody package.</span>
+
+<span class="sd">Every column of every table gets a description here; the package's ``dictionary.csv`` and</span>
+<span class="sd">``docs/features.md`` are generated from the columns actually written, so an undocumented</span>
+<span class="sd">column fails the build instead of shipping.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_atomic</span>
+
+<span class="n">DESCRIPTORS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Loudness"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"észlelt hangosság (hallásmodell szerint súlyozott intenzitás)"</span><span class="p">,</span> <span class="s2">"relatív"</span><span class="p">),</span>
+    <span class="s2">"alphaRatio"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"energiaarány: 50-1000 Hz és 1-5 kHz között"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="s2">"hammarbergIndex"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"a 0-2 kHz és a 2-5 kHz sáv csúcsenergiájának aránya"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="s2">"slope0-500"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"a spektrum meredeksége 0-500 Hz között"</span><span class="p">,</span> <span class="s2">"dB/Hz"</span><span class="p">),</span>
+    <span class="s2">"slope500-1500"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"a spektrum meredeksége 500-1500 Hz között"</span><span class="p">,</span> <span class="s2">"dB/Hz"</span><span class="p">),</span>
+    <span class="s2">"spectralFlux"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"a spektrum változása az előző kerethez képest"</span><span class="p">,</span> <span class="s2">"relatív"</span><span class="p">),</span>
+    <span class="s2">"mfcc1"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"1. mel-kepsztrális együttható (spektrális burkoló)"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span>
+    <span class="s2">"mfcc2"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"2. mel-kepsztrális együttható"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span>
+    <span class="s2">"mfcc3"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"3. mel-kepsztrális együttható"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span>
+    <span class="s2">"mfcc4"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"4. mel-kepsztrális együttható"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">),</span>
+    <span class="s2">"F0semitoneFrom27.5Hz"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"alaphang (F0) félhangban, 27,5 Hz-től mérve (openSMILE)"</span><span class="p">,</span> <span class="s2">"félhang"</span><span class="p">),</span>
+    <span class="s2">"jitterLocal"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"jitter: a periódushossz ciklusonkénti ingadozása"</span><span class="p">,</span> <span class="s2">"arány"</span><span class="p">),</span>
+    <span class="s2">"shimmerLocaldB"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"shimmer: az amplitúdó ciklusonkénti ingadozása"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="s2">"HNRdBACF"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"harmonikus-zaj arány (autokorrelációból)"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="s2">"logRelF0-H1-H2"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"az 1. és 2. felharmonikus energiakülönbsége (hangszínezet)"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="s2">"logRelF0-H1-A3"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"az 1. felharmonikus és a 3. formáns energiakülönbsége"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+    <span class="o">**</span><span class="p">{</span>
+        <span class="sa">f</span><span class="s2">"F</span><span class="si">{</span><span class="n">n</span><span class="si">}{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">:</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">. formáns </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">unit</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">what</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"frequency"</span><span class="p">,</span> <span class="s2">"középfrekvenciája"</span><span class="p">,</span> <span class="s2">"Hz"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"bandwidth"</span><span class="p">,</span> <span class="s2">"sávszélessége"</span><span class="p">,</span> <span class="s2">"Hz"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"amplitudeLogRelF0"</span><span class="p">,</span> <span class="s2">"energiája az F0-csúcshoz képest"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+<span class="sd">"""eGeMAPS descriptor -&gt; (meaning, unit). Reference: Eyben et al. 2016."""</span>
+
+<span class="n">FUNCTIONAL_STATS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"amean"</span><span class="p">:</span> <span class="s2">"átlag"</span><span class="p">,</span>
+    <span class="s2">"stddevNorm"</span><span class="p">:</span> <span class="s2">"szórás / átlag (relatív változékonyság)"</span><span class="p">,</span>
+    <span class="s2">"percentile20.0"</span><span class="p">:</span> <span class="s2">"20. percentilis"</span><span class="p">,</span>
+    <span class="s2">"percentile50.0"</span><span class="p">:</span> <span class="s2">"medián"</span><span class="p">,</span>
+    <span class="s2">"percentile80.0"</span><span class="p">:</span> <span class="s2">"80. percentilis"</span><span class="p">,</span>
+    <span class="s2">"pctlrange0-2"</span><span class="p">:</span> <span class="s2">"terjedelem a 20. és 80. percentilis között"</span><span class="p">,</span>
+    <span class="s2">"meanRisingSlope"</span><span class="p">:</span> <span class="s2">"az emelkedő szakaszok átlagos meredeksége"</span><span class="p">,</span>
+    <span class="s2">"stddevRisingSlope"</span><span class="p">:</span> <span class="s2">"az emelkedő szakaszok meredekségének szórása"</span><span class="p">,</span>
+    <span class="s2">"meanFallingSlope"</span><span class="p">:</span> <span class="s2">"az eső szakaszok átlagos meredeksége"</span><span class="p">,</span>
+    <span class="s2">"stddevFallingSlope"</span><span class="p">:</span> <span class="s2">"az eső szakaszok meredekségének szórása"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""eGeMAPS functional suffix -&gt; meaning."""</span>
+
+<span class="n">TEMPORAL</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"loudnessPeaksPerSec"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"hangossági csúcsok száma másodpercenként (szótagtempó-közelítés)"</span><span class="p">,</span>
+        <span class="s2">"1/s"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"VoicedSegmentsPerSec"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"zöngés szakaszok száma másodpercenként"</span><span class="p">,</span> <span class="s2">"1/s"</span><span class="p">),</span>
+    <span class="s2">"MeanVoicedSegmentLengthSec"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"zöngés szakaszok átlagos hossza"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">),</span>
+    <span class="s2">"StddevVoicedSegmentLengthSec"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"zöngés szakaszok hosszának szórása"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">),</span>
+    <span class="s2">"MeanUnvoicedSegmentLength"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"zöngétlen szakaszok átlagos hossza"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">),</span>
+    <span class="s2">"StddevUnvoicedSegmentLength"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"zöngétlen szakaszok hosszának szórása"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">),</span>
+    <span class="s2">"equivalentSoundLevel_dBp"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"ekvivalens hangszint az egész megnyilatkozásra"</span><span class="p">,</span>
+        <span class="s2">"dB (nem kalibrált)"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+<span class="sd">"""eGeMAPS temporal and level functionals."""</span>
+
+<span class="n">POOLED_STATS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"mean"</span><span class="p">:</span> <span class="s2">"átlag"</span><span class="p">,</span>
+    <span class="s2">"std"</span><span class="p">:</span> <span class="s2">"szórás"</span><span class="p">,</span>
+    <span class="s2">"p20"</span><span class="p">:</span> <span class="s2">"20. percentilis"</span><span class="p">,</span>
+    <span class="s2">"p50"</span><span class="p">:</span> <span class="s2">"medián"</span><span class="p">,</span>
+    <span class="s2">"p80"</span><span class="p">:</span> <span class="s2">"80. percentilis"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""Pooled statistic -&gt; meaning."""</span>
+
+<span class="n">SUBSETS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"all"</span><span class="p">:</span> <span class="s2">"a megnyilatkozások minden keretén"</span><span class="p">,</span>
+    <span class="s2">"voiced"</span><span class="p">:</span> <span class="s2">"a zöngés kereteken"</span><span class="p">,</span>
+    <span class="s2">"unvoiced"</span><span class="p">:</span> <span class="s2">"a zöngétlen kereteken"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""Pooling subset -&gt; meaning."""</span>
+
+<span class="n">COLUMNS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"session"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"azonosító"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"ülésazonosító (ugyanaz, mint a többi StillFace táblában)"</span><span class="p">),</span>
+    <span class="s2">"phase"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"azonosító"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"kísérleti fázis: play vagy reunion"</span><span class="p">),</span>
+    <span class="s2">"phases"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"azonosító"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"az összevont fázisok"</span><span class="p">),</span>
+    <span class="s2">"time_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"idő"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"a keret közepe, a fázis elejétől"</span><span class="p">),</span>
+    <span class="s2">"mother"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"maszk (becslés)"</span><span class="p">,</span>
+        <span class="s2">"0/1"</span><span class="p">,</span>
+        <span class="s2">"anyai hang: női hang, amely hasonlít az anya hangmintájára"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"baby"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk (becslés)"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"baba hangja (VTC KCHI/OCH)"</span><span class="p">),</span>
+    <span class="s2">"other"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk (becslés)"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"más felnőtt: férfi, más nő vagy bizonytalan női hang"</span><span class="p">),</span>
+    <span class="s2">"uncertain_female"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk (becslés)"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"bizonytalan női hang (az 'other' része)"</span><span class="p">),</span>
+    <span class="s2">"gong"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk (becslés)"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"fázisjelző gong"</span><span class="p">),</span>
+    <span class="s2">"speech"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk (becslés)"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"Silero beszéddetektor: valószínűség &gt;= 0,5"</span><span class="p">),</span>
+    <span class="s2">"mother_clean"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"mother és nincs baby, other, gong"</span><span class="p">),</span>
+    <span class="s2">"similarity"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"minőség"</span><span class="p">,</span>
+        <span class="s2">"0..1"</span><span class="p">,</span>
+        <span class="s2">"a szakasz beszélő-hasonlósága az anya mintájához (küszöb 0,35)"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"similarity_median"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"minőség"</span><span class="p">,</span> <span class="s2">"0..1"</span><span class="p">,</span> <span class="s2">"a beszélő-hasonlóság mediánja"</span><span class="p">),</span>
+    <span class="s2">"voiced"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"maszk"</span><span class="p">,</span> <span class="s2">"0/1"</span><span class="p">,</span> <span class="s2">"zöngés keret (az openSMILE talált alaphangot)"</span><span class="p">),</span>
+    <span class="s2">"utterance"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"azonosító"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="s2">"megnyilatkozás sorszáma a fázisban; kereteknél -1 = nincs"</span><span class="p">),</span>
+    <span class="s2">"praat_f0_hz"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Praat jel, 10 ms"</span><span class="p">,</span> <span class="s2">"Hz"</span><span class="p">,</span> <span class="s2">"alaphang, 100-700 Hz tartomány; üres = zöngétlen"</span><span class="p">),</span>
+    <span class="s2">"praat_intensity_db"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Praat jel, 10 ms"</span><span class="p">,</span> <span class="s2">"dB (nem kalibrált)"</span><span class="p">,</span> <span class="s2">"intenzitás"</span><span class="p">),</span>
+    <span class="s2">"praat_hnr_db"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Praat jel, 10 ms"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">,</span> <span class="s2">"harmonikus-zaj arány"</span><span class="p">),</span>
+    <span class="s2">"start_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"idő"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"a megnyilatkozás eleje a fázison belül"</span><span class="p">),</span>
+    <span class="s2">"end_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"idő"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"a megnyilatkozás vége a fázison belül"</span><span class="p">),</span>
+    <span class="s2">"dur_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"a megnyilatkozás hossza"</span><span class="p">),</span>
+    <span class="s2">"voiced_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"zöngés hang hossza"</span><span class="p">),</span>
+    <span class="s2">"praat_f0_median_hz"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"összesített Praat"</span><span class="p">,</span>
+        <span class="s2">"Hz"</span><span class="p">,</span>
+        <span class="s2">"Praat F0 mediánja a megnyilatkozás-keretek közül azokon, ahol az openSMILE is zöngés"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"f0_disagreement_st"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"minőség"</span><span class="p">,</span>
+        <span class="s2">"félhang"</span><span class="p">,</span>
+        <span class="s2">"Praat és openSMILE F0-medián eltérése; &gt; 2 gyanús"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"phase_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"a feldolgozott hang hossza"</span><span class="p">),</span>
+    <span class="s2">"mother_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"anyai maszk hossza"</span><span class="p">),</span>
+    <span class="s2">"mother_clean_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"tiszta anyai maszk hossza"</span><span class="p">),</span>
+    <span class="s2">"baby_overlap_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"anya és baba egyszerre"</span><span class="p">),</span>
+    <span class="s2">"speech_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"megnyilatkozások összhossza"</span><span class="p">),</span>
+    <span class="s2">"n_utterances"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"db"</span><span class="p">,</span> <span class="s2">"megnyilatkozások száma"</span><span class="p">),</span>
+    <span class="s2">"utterances_per_min"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"1/perc"</span><span class="p">,</span> <span class="s2">"megnyilatkozás per perc"</span><span class="p">),</span>
+    <span class="s2">"utterance_dur_mean_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"átlagos megnyilatkozás-hossz"</span><span class="p">),</span>
+    <span class="s2">"pause_median_s"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">,</span> <span class="s2">"két megnyilatkozás közti idő mediánja (fázison belül)"</span><span class="p">),</span>
+    <span class="s2">"voiced_fraction"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"időzítés"</span><span class="p">,</span> <span class="s2">"0..1"</span><span class="p">,</span> <span class="s2">"zöngés keretek aránya a megnyilatkozásokban"</span><span class="p">),</span>
+    <span class="s2">"praat_f0_range_st"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"összesített Praat"</span><span class="p">,</span>
+        <span class="s2">"félhang"</span><span class="p">,</span>
+        <span class="s2">"F0 terjedelem: 90. és 10. percentilis aránya"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"praat_intensity_db_median"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"összesített Praat"</span><span class="p">,</span> <span class="s2">"dB (nem kalibrált)"</span><span class="p">,</span> <span class="s2">"intenzitás mediánja"</span><span class="p">),</span>
+    <span class="s2">"praat_hnr_db_median"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"összesített Praat"</span><span class="p">,</span> <span class="s2">"dB"</span><span class="p">,</span> <span class="s2">"HNR mediánja a zöngés kereteken"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="sd">"""Column -&gt; (level, unit, description) of everything that is not an eGeMAPS name."""</span>
+
+<span class="n">FILES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"frames"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"frames/&lt;session&gt;.csv.gz"</span><span class="p">,</span> <span class="s2">"10 ms-os jelek és maszkok, sessionönként egy fájl"</span><span class="p">),</span>
+    <span class="s2">"utterances.csv"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"tables/utterances.csv"</span><span class="p">,</span> <span class="s2">"megnyilatkozásonként egy sor, eGeMAPS 88"</span><span class="p">),</span>
+    <span class="s2">"phase_functionals.csv"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"tables/phase_functionals.csv"</span><span class="p">,</span>
+        <span class="s2">"session x fázis, összesített statisztikák"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"session_functionals.csv"</span><span class="p">:</span> <span class="p">(</span>
+        <span class="s2">"tables/session_functionals.csv"</span><span class="p">,</span>
+        <span class="s2">"sessionönként egy sor (play + reunion)"</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+<span class="sd">"""Table key -&gt; (path inside the package, what one file holds)."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_descriptor</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""``(descriptor, unit, meaning)`` of an openSMILE descriptor name."""</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_sma3"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="s2">"Loudness"</span> <span class="k">if</span> <span class="n">base</span> <span class="o">==</span> <span class="s2">"loudness"</span> <span class="k">else</span> <span class="n">base</span>
+    <span class="n">voicing</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"UV"</span><span class="p">,</span> <span class="s2">" (csak zöngétlen kereteken)"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"V"</span><span class="p">,</span> <span class="s2">" (csak zöngés kereteken)"</span><span class="p">)):</span>
+        <span class="n">stripped</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">base</span> <span class="ow">and</span> <span class="n">stripped</span> <span class="ow">in</span> <span class="n">DESCRIPTORS</span><span class="p">:</span>
+            <span class="n">base</span><span class="p">,</span> <span class="n">voicing</span> <span class="o">=</span> <span class="n">stripped</span><span class="p">,</span> <span class="n">text</span>
+            <span class="k">break</span>
+    <span class="n">meaning</span><span class="p">,</span> <span class="n">unit</span> <span class="o">=</span> <span class="n">DESCRIPTORS</span><span class="p">[</span><span class="n">base</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">base</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span> <span class="o">+</span> <span class="n">voicing</span>
+
+
+<div class="viewcode-block" id="describe">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/audio/mother_docs/index.html#stillface.features.audio.mother_docs.describe">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Level, unit and description of a column.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        table: Key of :data:`FILES`.</span>
+<span class="sd">        column: Column name.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``(level, unit, description)``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        KeyError: If the column is unknown.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">COLUMNS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">COLUMNS</span><span class="p">[</span><span class="n">column</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">TEMPORAL</span><span class="p">:</span>
+        <span class="n">meaning</span><span class="p">,</span> <span class="n">unit</span> <span class="o">=</span> <span class="n">TEMPORAL</span><span class="p">[</span><span class="n">column</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"eGeMAPS 88 funkcionál"</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">table</span> <span class="o">==</span> <span class="s2">"frames"</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span> <span class="o">=</span> <span class="n">_descriptor</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"eGeMAPS LLD, 10 ms"</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">table</span> <span class="o">==</span> <span class="s2">"utterances.csv"</span><span class="p">:</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">stat</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">rpartition</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span> <span class="o">=</span> <span class="n">_descriptor</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stat</span> <span class="o">==</span> <span class="s2">"stddevNorm"</span><span class="p">:</span>
+            <span class="n">unit</span> <span class="o">=</span> <span class="s2">"-"</span>
+        <span class="k">elif</span> <span class="n">stat</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Slope"</span><span class="p">):</span>
+            <span class="n">unit</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">/s"</span>
+        <span class="k">return</span> <span class="p">(</span><span class="s2">"eGeMAPS 88 funkcionál"</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">FUNCTIONAL_STATS</span><span class="p">[</span><span class="n">stat</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">meaning</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">subset</span><span class="p">,</span> <span class="n">stat</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">meaning</span> <span class="o">=</span> <span class="n">_descriptor</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="s2">"összesített LLD-statisztika (nem eGeMAPS 88)"</span><span class="p">,</span>
+        <span class="n">unit</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">POOLED_STATS</span><span class="p">[</span><span class="n">stat</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">SUBSETS</span><span class="p">[</span><span class="n">subset</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">meaning</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="n">README</span> <span class="o">=</span> <span class="s2">"""# Anyai prozódia (StillFace)</span>
+
+<span class="si">{sessions}</span><span class="s2"> session, **play** és **reunion** fázis; ebből </span><span class="si">{speaking}</span><span class="s2"> sessionben van anyai</span>
+<span class="s2">megnyilatkozás. A többiben nem volt elég tiszta női beszéd az anya hangmintájához, ott a sorok</span>
+<span class="s2">üresek. Hang és átirat nincs a csomagban.</span>
+
+<span class="s2">## Mi hol van</span>
+
+<span class="s2">| Fájl | Egy sor | Mi van benne |</span>
+<span class="s2">|---|---|---|</span>
+<span class="s2">| [tables/session_functionals.csv](tables/session_functionals.csv) | session | play+reunion |</span>
+<span class="s2">| [tables/phase_functionals.csv](tables/phase_functionals.csv) | session x fázis | fázisonként |</span>
+<span class="s2">| [tables/utterances.csv](tables/utterances.csv) | megnyilatkozás | a hivatalos eGeMAPS 88 |</span>
+<span class="s2">| [frames/](frames/) `&lt;session&gt;.csv.gz` | 10 ms | 25 LLD, Praat jelek, anya/baba/egyéb maszkok |</span>
+<span class="s2">| [dictionary.csv](dictionary.csv) | oszlop | minden oszlop jelentése, szintje, egysége, fájlja |</span>
+<span class="s2">| [docs/features.md](docs/features.md) | - | ugyanez olvasható formában |</span>
+
+<span class="s2">## Három szint, ne keverd</span>
+
+<span class="s2">1. **LLD (low-level descriptor)**: 25 jellemző 10 ms-onként, a teljes fázisra (nem csak az anyára).</span>
+<span class="s2">   Anyai elemzéshez szűrj: `utterance &gt;= 0` (a megnyilatkozások, a rövid belső szünetekkel együtt,</span>
+<span class="s2">   amelyek kívül eshetnek az anyai maszkon) vagy szigorúbban `mother_clean == 1`.</span>
+<span class="s2">2. **eGeMAPS 88 funkcionál**: az openSMILE szabványos összesítése, **megnyilatkozásonként**, a</span>
+<span class="s2">   megnyilatkozás saját hangján. Csak ez nevezhető eGeMAPS 88-nak.</span>
+<span class="s2">3. **Összesített LLD-statisztika**: átlag, szórás, percentilisek a fázis/session anyai kereteiből,</span>
+<span class="s2">   `&lt;LLD&gt;.&lt;részhalmaz&gt;.&lt;statisztika&gt;` néven. Saját számítás, nem eGeMAPS 88.</span>
+
+<span class="s2">Háttér: [Eyben et al. 2016 (GeMAPS)](https://doi.org/10.1109/TAFFC.2015.2457417),</span>
+<span class="s2">[openSMILE](https://audeering.github.io/opensmile-python/),</span>
+<span class="s2">[Praat/Parselmouth](https://parselmouth.readthedocs.io).</span>
+
+<span class="s2">## Hogyan készült</span>
+
+<span class="s2">1. Hang: 16 kHz mono, erősítés és normalizálás nélkül, fázisonként.</span>
+<span class="s2">2. Ki beszél: [VTC 2](https://github.com/LAAC-LSCP/VTC) hangtípusok (gyerek, nő, férfi); a női</span>
+<span class="s2">   szakaszok közül az anyáé az, amelyik [pyannote](https://github.com/pyannote/pyannote-audio)</span>
+<span class="s2">   beszélő-lenyomat alapján hasonlít a hangmintájára. Beszéd/csend:</span>
+<span class="s2">   [Silero VAD](https://github.com/snakers4/silero-vad).</span>
+<span class="s2">3. LLD és eGeMAPS 88: openSMILE </span><span class="si">{opensmile}</span><span class="s2"> `eGeMAPSv02`; Praat (Parselmouth </span><span class="si">{parselmouth}</span><span class="s2">):</span>
+<span class="s2">   F0 100-700 Hz, intenzitás, HNR. VTC verzió: 2.2.</span>
+
+<span class="s2">Az LLD-nevekben `sma3` = 3 keretes mozgóátlag, `nz` = csak zöngés kereten értelmezett. Zöngétlen</span>
+<span class="s2">kereten minden `nz` oszlop üres (az openSMILE formáns-értékei ott nem értelmesek). A `time_s`</span>
+<span class="s2">pontossága kb. 10 ms, mert az elemzőablakok 20 és 60 ms hosszúak.</span>
+
+<span class="s2">## Szabályok</span>
+
+<span class="s2">- **Anyai keret**: női hang, az anya hangmintájához hasonló; `mother_clean`: baba, más felnőtt és</span>
+<span class="s2">  gong nélkül.</span>
+<span class="s2">- **Megnyilatkozás**: tiszta anyai beszéd; legfeljebb 0,3 s szünet még benne marad, ha közben nincs</span>
+<span class="s2">  más hang; 0,1 s-nál rövidebb nincs.</span>
+<span class="s2">- **Üres cella = nem mérhető**, sosem 0. Hangfüggő jellemző (F0, jitter, shimmer, HNR, formánsok)</span>
+<span class="s2">  csak zöngés kereten létezik. Megnyilatkozásnál legalább 0,2 s zöngés hang, összesítésnél</span>
+<span class="s2">  legalább 0,5 s adat kell.</span>
+
+<span class="s2">## Példa (Python)</span>
+
+<span class="s2">```python</span>
+<span class="s2">import pandas as pd</span>
+
+<span class="s2">frames = pd.read_csv("frames/&lt;session&gt;.csv.gz")</span>
+<span class="s2">mother = frames[frames.utterance &gt;= 0]</span>
+<span class="s2">utterances = pd.read_csv("tables/utterances.csv")</span>
+<span class="s2">good = utterances[(utterances.voiced_s &gt;= 0.2) &amp; ~(utterances.f0_disagreement_st &gt; 2)]</span>
+<span class="s2">```</span>
+
+<span class="s2">## Korlátok</span>
+
+<span class="s2">- Az anya/baba/egyéb címkék **automatikus becslések**, kézi annotációval nincsenek ellenőrizve.</span>
+<span class="s2">  Szigorításhoz használd a `similarity` oszlopot (küszöb 0,35) és az `f0_disagreement_st` jelzést.</span>
+<span class="s2">  Ebben a csomagban a megnyilatkozások </span><span class="si">{over2}</span><span class="s2"> részénél 2, </span><span class="si">{over7}</span><span class="s2"> részénél 7 félhangnál nagyobb a</span>
+<span class="s2">  Praat és az openSMILE F0 eltérése.</span>
+<span class="s2">- Megnyilatkozásba csak a beszéddetektor által talált beszéd kerül. A kimaradt tiszta anyai</span>
+<span class="s2">  keretek kb. 17</span><span class="si">%-a</span><span class="s2"> zöngés (halk hang, dúdolás, nevetés is lehet); ezek a `frames/` fájlokban</span>
+<span class="s2">  megvannak (`mother_clean == 1` és `utterance == -1`).</span>
+<span class="s2">- A korábbi StillFace audio-csomag F0 értékei eltérhetnek: ott a babával átfedő és a nem-beszéd</span>
+<span class="s2">  keretek is számítottak. Tisztítva az F0 terjedelem jellemzően kb. 2,5 félhanggal szűkebb; a</span>
+<span class="s2">  korábbi statisztikai teszteket ezen az adaton még nem futtattuk újra.</span>
+<span class="s2">- Egyszerre beszélő hangokat nem választunk szét; az átfedést kihagyjuk, de a nem észlelt</span>
+<span class="s2">  átfedés bent maradhat.</span>
+<span class="s2">- Más női hang, amely az anyáéval egyszerre szól, nem különíthető el.</span>
+<span class="s2">- A hangerő/intenzitás nem kalibrált, ülések között abszolút értékben nem hasonlítható össze.</span>
+<span class="s2">- A halk hangot vagy dúdolást a beszéddetektor kihagyhatja.</span>
+<span class="s2">- Az adatok személyes adatokból származnak, csak a kutatócsoporton belül kezelhetők.</span>
+<span class="si">{failed}</span><span class="s2">"""</span>
+<span class="sd">"""Template of the package README."""</span>
+
+
+<div class="viewcode-block" id="write_docs">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/audio/mother_docs/index.html#stillface.features.audio.mother_docs.write_docs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_docs</span><span class="p">(</span>
+    <span class="n">out</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">columns</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
+    <span class="n">facts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
+    <span class="n">failed</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write ``README.md``, ``dictionary.csv`` and ``docs/features.md``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        out: Package folder.</span>
+<span class="sd">        columns: Table key (see :data:`FILES`) mapped to its columns.</span>
+<span class="sd">        facts: Values of the README placeholders.</span>
+<span class="sd">        failed: Messages of the phases that are missing.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">FILES</span><span class="p">[</span><span class="n">table</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">column</span><span class="p">,</span> <span class="o">*</span><span class="n">describe</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">column</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">table</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">columns</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">names</span>
+    <span class="p">]</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">failed</span><span class="p">:</span>
+        <span class="c1"># Only the phase key: the messages may name local files.</span>
+        <span class="n">keys</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">failed</span><span class="p">)</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">## Hiányzó fázisok</span><span class="se">\n\n</span><span class="s2">Nincs feldolgozható hang (session/fázis): </span><span class="si">{</span><span class="n">keys</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">dictionary</span><span class="p">(</span><span class="n">tmp</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">tmp</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+            <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">writer</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerow</span><span class="p">((</span><span class="s2">"file"</span><span class="p">,</span> <span class="s2">"column"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"description"</span><span class="p">))</span>
+            <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+    <span class="n">sections</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"# Jellemzők"</span><span class="p">,</span> <span class="s2">"[Vissza a leíráshoz](../README.md)"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">table</span><span class="p">,</span> <span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span> <span class="ow">in</span> <span class="n">FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">table</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"## </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">what</span><span class="p">,</span>
+            <span class="s2">""</span><span class="p">,</span>
+            <span class="s2">"| oszlop | szint | egység | jelentés |"</span><span class="p">,</span>
+            <span class="s2">"|---|---|---|---|"</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">lv</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">u</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2"> |"</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">lv</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">p</span> <span class="o">==</span> <span class="n">path</span><span class="p">]</span>
+        <span class="n">sections</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span>
+    <span class="n">features</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sections</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="n">readme</span> <span class="o">=</span> <span class="n">README</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="o">**</span><span class="n">facts</span><span class="p">,</span> <span class="n">failed</span><span class="o">=</span><span class="n">missing</span><span class="p">)</span>
+    <span class="n">write_atomic</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"dictionary.csv"</span><span class="p">,</span> <span class="n">dictionary</span><span class="p">)</span>
+    <span class="n">write_atomic</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"features.md"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+    <span class="n">write_atomic</span><span class="p">(</span><span class="n">out</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">t</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">readme</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, StillFace contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=c6e86fd7"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

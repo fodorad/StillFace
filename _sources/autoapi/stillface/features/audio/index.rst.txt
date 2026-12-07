@@ -31,6 +31,8 @@ Submodules
    /autoapi/stillface/features/audio/lanes/index
    /autoapi/stillface/features/audio/media/index
    /autoapi/stillface/features/audio/models/index
+   /autoapi/stillface/features/audio/mother/index
+   /autoapi/stillface/features/audio/mother_docs/index
    /autoapi/stillface/features/audio/prepare/index
    /autoapi/stillface/features/audio/prosody/index
    /autoapi/stillface/features/audio/provenance/index

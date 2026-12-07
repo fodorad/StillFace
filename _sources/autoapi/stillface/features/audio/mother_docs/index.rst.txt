@@ -1,0 +1,204 @@
+stillface.features.audio.mother_docs
+====================================
+
+.. py:module:: stillface.features.audio.mother_docs
+
+.. autoapi-nested-parse::
+
+   Hungarian documentation shipped inside the mother prosody package.
+
+   Every column of every table gets a description here; the package's ``dictionary.csv`` and
+   ``docs/features.md`` are generated from the columns actually written, so an undocumented
+   column fails the build instead of shipping.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.audio.mother_docs.DESCRIPTORS
+   stillface.features.audio.mother_docs.FUNCTIONAL_STATS
+   stillface.features.audio.mother_docs.TEMPORAL
+   stillface.features.audio.mother_docs.POOLED_STATS
+   stillface.features.audio.mother_docs.SUBSETS
+   stillface.features.audio.mother_docs.COLUMNS
+   stillface.features.audio.mother_docs.FILES
+   stillface.features.audio.mother_docs.README
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.audio.mother_docs.describe
+   stillface.features.audio.mother_docs.write_docs
+
+
+Module Contents
+---------------
+
+.. py:data:: DESCRIPTORS
+   :type:  dict[str, tuple[str, str]]
+
+   Eyben et al. 2016.
+
+   :type: eGeMAPS descriptor -> (meaning, unit). Reference
+
+.. py:data:: FUNCTIONAL_STATS
+   :type:  dict[str, str]
+
+   eGeMAPS functional suffix -> meaning.
+
+.. py:data:: TEMPORAL
+   :type:  dict[str, tuple[str, str]]
+
+   eGeMAPS temporal and level functionals.
+
+.. py:data:: POOLED_STATS
+   :type:  dict[str, str]
+
+   Pooled statistic -> meaning.
+
+.. py:data:: SUBSETS
+   :type:  dict[str, str]
+
+   Pooling subset -> meaning.
+
+.. py:data:: COLUMNS
+   :type:  dict[str, tuple[str, str, str]]
+
+   Column -> (level, unit, description) of everything that is not an eGeMAPS name.
+
+.. py:data:: FILES
+   :type:  dict[str, tuple[str, str]]
+
+   Table key -> (path inside the package, what one file holds).
+
+.. py:function:: describe(table: str, column: str) -> tuple[str, str, str]
+
+   Level, unit and description of a column.
+
+   :param table: Key of :data:`FILES`.
+   :param column: Column name.
+
+   :returns: ``(level, unit, description)``.
+
+   :raises KeyError: If the column is unknown.
+
+
+.. py:data:: README
+   :value: Multiline-String
+
+   .. raw:: html
+
+      <details><summary>Show Value</summary>
+
+   .. code-block:: python
+
+      """# Anyai prozódia (StillFace)
+      
+      {sessions} session, **play** és **reunion** fázis; ebből {speaking} sessionben van anyai
+      megnyilatkozás. A többiben nem volt elég tiszta női beszéd az anya hangmintájához, ott a sorok
+      üresek. Hang és átirat nincs a csomagban.
+      
+      ## Mi hol van
+      
+      | Fájl | Egy sor | Mi van benne |
+      |---|---|---|
+      | [tables/session_functionals.csv](tables/session_functionals.csv) | session | play+reunion |
+      | [tables/phase_functionals.csv](tables/phase_functionals.csv) | session x fázis | fázisonként |
+      | [tables/utterances.csv](tables/utterances.csv) | megnyilatkozás | a hivatalos eGeMAPS 88 |
+      | [frames/](frames/) `<session>.csv.gz` | 10 ms | 25 LLD, Praat jelek, anya/baba/egyéb maszkok |
+      | [dictionary.csv](dictionary.csv) | oszlop | minden oszlop jelentése, szintje, egysége, fájlja |
+      | [docs/features.md](docs/features.md) | - | ugyanez olvasható formában |
+      
+      ## Három szint, ne keverd
+      
+      1. **LLD (low-level descriptor)**: 25 jellemző 10 ms-onként, a teljes fázisra (nem csak az anyára).
+         Anyai elemzéshez szűrj: `utterance >= 0` (a megnyilatkozások, a rövid belső szünetekkel együtt,
+         amelyek kívül eshetnek az anyai maszkon) vagy szigorúbban `mother_clean == 1`.
+      2. **eGeMAPS 88 funkcionál**: az openSMILE szabványos összesítése, **megnyilatkozásonként**, a
+         megnyilatkozás saját hangján. Csak ez nevezhető eGeMAPS 88-nak.
+      3. **Összesített LLD-statisztika**: átlag, szórás, percentilisek a fázis/session anyai kereteiből,
+         `<LLD>.<részhalmaz>.<statisztika>` néven. Saját számítás, nem eGeMAPS 88.
+      
+      Háttér: [Eyben et al. 2016 (GeMAPS)](https://doi.org/10.1109/TAFFC.2015.2457417),
+      [openSMILE](https://audeering.github.io/opensmile-python/),
+      [Praat/Parselmouth](https://parselmouth.readthedocs.io).
+      
+      ## Hogyan készült
+      
+      1. Hang: 16 kHz mono, erősítés és normalizálás nélkül, fázisonként.
+      2. Ki beszél: [VTC 2](https://github.com/LAAC-LSCP/VTC) hangtípusok (gyerek, nő, férfi); a női
+         szakaszok közül az anyáé az, amelyik [pyannote](https://github.com/pyannote/pyannote-audio)
+         beszélő-lenyomat alapján hasonlít a hangmintájára. Beszéd/csend:
+         [Silero VAD](https://github.com/snakers4/silero-vad).
+      3. LLD és eGeMAPS 88: openSMILE {opensmile} `eGeMAPSv02`; Praat (Parselmouth {parselmouth}):
+         F0 100-700 Hz, intenzitás, HNR. VTC verzió: 2.2.
+      
+      Az LLD-nevekben `sma3` = 3 keretes mozgóátlag, `nz` = csak zöngés kereten értelmezett. Zöngétlen
+      kereten minden `nz` oszlop üres (az openSMILE formáns-értékei ott nem értelmesek). A `time_s`
+      pontossága kb. 10 ms, mert az elemzőablakok 20 és 60 ms hosszúak.
+      
+      ## Szabályok
+      
+      - **Anyai keret**: női hang, az anya hangmintájához hasonló; `mother_clean`: baba, más felnőtt és
+        gong nélkül.
+      - **Megnyilatkozás**: tiszta anyai beszéd; legfeljebb 0,3 s szünet még benne marad, ha közben nincs
+        más hang; 0,1 s-nál rövidebb nincs.
+      - **Üres cella = nem mérhető**, sosem 0. Hangfüggő jellemző (F0, jitter, shimmer, HNR, formánsok)
+        csak zöngés kereten létezik. Megnyilatkozásnál legalább 0,2 s zöngés hang, összesítésnél
+        legalább 0,5 s adat kell.
+      
+      ## Példa (Python)
+      
+      ```python
+      import pandas as pd
+      
+      frames = pd.read_csv("frames/<session>.csv.gz")
+      mother = frames[frames.utterance >= 0]
+      utterances = pd.read_csv("tables/utterances.csv")
+      good = utterances[(utterances.voiced_s >= 0.2) & ~(utterances.f0_disagreement_st > 2)]
+      ```
+      
+      ## Korlátok
+      
+      - Az anya/baba/egyéb címkék **automatikus becslések**, kézi annotációval nincsenek ellenőrizve.
+        Szigorításhoz használd a `similarity` oszlopot (küszöb 0,35) és az `f0_disagreement_st` jelzést.
+        Ebben a csomagban a megnyilatkozások {over2} részénél 2, {over7} részénél 7 félhangnál nagyobb a
+        Praat és az openSMILE F0 eltérése.
+      - Megnyilatkozásba csak a beszéddetektor által talált beszéd kerül. A kimaradt tiszta anyai
+        keretek kb. 17%-a zöngés (halk hang, dúdolás, nevetés is lehet); ezek a `frames/` fájlokban
+        megvannak (`mother_clean == 1` és `utterance == -1`).
+      - A korábbi StillFace audio-csomag F0 értékei eltérhetnek: ott a babával átfedő és a nem-beszéd
+        keretek is számítottak. Tisztítva az F0 terjedelem jellemzően kb. 2,5 félhanggal szűkebb; a
+        korábbi statisztikai teszteket ezen az adaton még nem futtattuk újra.
+      - Egyszerre beszélő hangokat nem választunk szét; az átfedést kihagyjuk, de a nem észlelt
+        átfedés bent maradhat.
+      - Más női hang, amely az anyáéval egyszerre szól, nem különíthető el.
+      - A hangerő/intenzitás nem kalibrált, ülések között abszolút értékben nem hasonlítható össze.
+      - A halk hangot vagy dúdolást a beszéddetektor kihagyhatja.
+      - Az adatok személyes adatokból származnak, csak a kutatócsoporton belül kezelhetők.
+      {failed}"""
+
+   .. raw:: html
+
+      </details>
+
+
+
+   Template of the package README.
+
+.. py:function:: write_docs(out: pathlib.Path, columns: collections.abc.Mapping[str, collections.abc.Sequence[str]], facts: collections.abc.Mapping[str, object], failed: collections.abc.Sequence[str]) -> None
+
+   Write ``README.md``, ``dictionary.csv`` and ``docs/features.md``.
+
+   :param out: Package folder.
+   :param columns: Table key (see :data:`FILES`) mapped to its columns.
+   :param facts: Values of the README placeholders.
+   :param failed: Messages of the phases that are missing.
+
+

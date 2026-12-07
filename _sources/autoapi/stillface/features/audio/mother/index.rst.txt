@@ -1,0 +1,240 @@
+stillface.features.audio.mother
+===============================
+
+.. py:module:: stillface.features.audio.mother
+
+.. autoapi-nested-parse::
+
+   Mother-only prosody package for the play and reunion phases.
+
+   Three levels, each built from the one before:
+
+   1. **Frames** (10 ms): the 25 eGeMAPS low-level descriptors and Praat's F0, intensity and
+      HNR of the whole phase, next to the estimated mother / baby / other masks.
+   2. **Utterances**: stretches of clean mother speech, each with the official 88 eGeMAPS
+      functionals of its own audio.
+   3. **Phase and session**: statistics of the descriptors pooled over the utterance frames.
+      These are not eGeMAPS functionals.
+
+   A measurement that does not exist is NaN, never 0: voice descriptors need voiced frames.
+   The still face and the baseline are left out, the mother is silent or not addressing the
+   baby there.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.audio.mother.logger
+   stillface.features.audio.mother.MOTHER_PHASES
+   stillface.features.audio.mother.PACKAGE_DIR
+   stillface.features.audio.mother.STEP_S
+   stillface.features.audio.mother.SPEECH_THRESHOLD
+   stillface.features.audio.mother.BRIDGE_S
+   stillface.features.audio.mother.MIN_UTTERANCE_S
+   stillface.features.audio.mother.MIN_UTTERANCE_VOICED
+   stillface.features.audio.mother.MIN_POOL_FRAMES
+   stillface.features.audio.mother.STATS
+   stillface.features.audio.mother.MASKS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.audio.mother.at_times
+   stillface.features.audio.mother.inside
+   stillface.features.audio.mother.utterance_ids
+   stillface.features.audio.mother.phase_frames
+   stillface.features.audio.mother.mask_functionals
+   stillface.features.audio.mother.utterance_rows
+   stillface.features.audio.mother.lld_subsets
+   stillface.features.audio.mother.pooled
+   stillface.features.audio.mother.zip_package
+   stillface.features.audio.mother.build_package
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: MOTHER_PHASES
+   :type:  tuple[str, ...]
+   :value: ('play', 'reunion')
+
+
+   Phases with mother speech addressed to the baby.
+
+.. py:data:: PACKAGE_DIR
+   :type:  str
+   :value: 'mother_prosody'
+
+
+   Folder of the package inside the dataset-level audio folder.
+
+.. py:data:: STEP_S
+   :type:  float
+   :value: 0.01
+
+
+   Frame step of the package.
+
+.. py:data:: SPEECH_THRESHOLD
+   :type:  float
+   :value: 0.5
+
+
+   Silero speech probability from which a frame counts as speech.
+
+.. py:data:: BRIDGE_S
+   :type:  float
+   :value: 0.3
+
+
+   Longest pause inside one utterance.
+
+.. py:data:: MIN_UTTERANCE_S
+   :type:  float
+   :value: 0.1
+
+
+   Shorter speech runs are no utterance.
+
+.. py:data:: MIN_UTTERANCE_VOICED
+   :type:  int
+   :value: 20
+
+
+   Voiced frames an utterance needs for its voice functionals.
+
+.. py:data:: MIN_POOL_FRAMES
+   :type:  int
+   :value: 50
+
+
+   Frames a pooled statistic needs (0.5 s).
+
+.. py:data:: STATS
+   :type:  tuple[str, ...]
+   :value: ('mean', 'std', 'p20', 'p50', 'p80')
+
+
+   Pooled statistics of every descriptor.
+
+.. py:data:: MASKS
+   :type:  tuple[str, ...]
+   :value: ('mother', 'baby', 'other', 'uncertain_female', 'gong', 'speech')
+
+
+   Estimated masks of a frame.
+
+.. py:function:: at_times(times: numpy.ndarray, source: numpy.ndarray, values: numpy.ndarray, tolerance_s: float) -> numpy.ndarray
+
+   Value of the nearest source frame, NaN where none is within the tolerance.
+
+   :param times: Target times.
+   :param source: Increasing source times.
+   :param values: Source values, one per source time.
+   :param tolerance_s: Largest accepted time difference.
+
+   :returns: One value per target time.
+
+
+.. py:function:: inside(times: numpy.ndarray, events: collections.abc.Sequence[stillface.features.audio.lanes.Event]) -> numpy.ndarray
+
+   Frames whose centre lies inside any event.
+
+
+.. py:function:: utterance_ids(core: numpy.ndarray, blocked: numpy.ndarray) -> numpy.ndarray
+
+   Number the utterances of a phase.
+
+   :param core: Frames of clean mother speech.
+   :param blocked: Frames with the baby, another voice or the gong.
+
+   :returns: Utterance index of every frame, -1 outside utterances. Pauses up to
+             :data:`BRIDGE_S` without a blocked frame belong to the utterance.
+
+
+.. py:function:: phase_frames(paths: stillface.config.DatasetPaths, session: str, phase: str) -> pandas.DataFrame
+
+   Frame table of one phase.
+
+   :param paths: Dataset locations.
+   :param session: Session identifier.
+   :param phase: Experiment phase.
+
+   :returns: time, masks, descriptors and Praat values.
+   :rtype: One row per 10 ms descriptor frame
+
+   :raises FileNotFoundError: If a pipeline output of the phase is missing.
+
+
+.. py:function:: mask_functionals(values: dict[str, float], voiced: int, unvoiced: int) -> dict[str, float]
+
+   NaN the functionals an utterance cannot support.
+
+   :param values: openSMILE functionals by name.
+   :param voiced: Voiced frames of the utterance.
+   :param unvoiced: Unvoiced frames of the utterance.
+
+   :returns: The functionals; voice ones NaN under :data:`MIN_UTTERANCE_VOICED` voiced frames,
+             unvoiced-segment ones NaN without an unvoiced frame. openSMILE writes 0 for a segment
+             length or slope without any such segment (or a spread of only one): also NaN.
+
+
+.. py:function:: utterance_rows(smile: Any, frames: pandas.DataFrame, wav: pathlib.Path) -> list[dict]
+
+   One row per utterance of a phase.
+
+   :param smile: openSMILE eGeMAPS functionals extractor.
+   :param frames: Frame table of the phase.
+   :param wav: Audio of the phase.
+
+   :returns: Bounds, quality values and the 88 eGeMAPS functionals of every utterance.
+
+
+.. py:function:: lld_subsets(name: str) -> tuple[str, ...]
+
+   Frame subsets a descriptor is pooled over.
+
+   :param name: eGeMAPS low-level descriptor name.
+
+   :returns: ``voiced`` for voice-only descriptors, ``all`` for loudness, both ``voiced`` and
+             ``unvoiced`` for the spectral ones.
+
+
+.. py:function:: pooled(frames: pandas.DataFrame, descriptors: collections.abc.Sequence[str]) -> dict[str, float]
+
+   Statistics of the mother's utterance frames of one or more phases.
+
+   :param frames: Frame tables, concatenated.
+   :param descriptors: Names of the low-level descriptors.
+
+   :returns: Amounts, timing, Praat summaries and ``<descriptor>.<subset>.<statistic>``.
+
+
+.. py:function:: zip_package(folder: pathlib.Path, target: pathlib.Path) -> None
+
+   Zip the package, skipping macOS metadata files.
+
+   :param folder: Package folder.
+   :param target: Zip file; its entries start with the name of the package folder.
+
+
+.. py:function:: build_package(paths: stillface.config.DatasetPaths, sessions: collections.abc.Sequence[str]) -> list[str]
+
+   Write the mother prosody package of the sessions.
+
+   The package replaces an earlier one: it holds exactly the given sessions.
+
+   :param paths: Dataset locations.
+   :param sessions: Session identifiers.
+
+   :returns: One message per phase that could not be processed.
+
+
