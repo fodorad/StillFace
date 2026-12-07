@@ -104,6 +104,17 @@ class TestPieces(unittest.TestCase):
         self.assertEqual(out["loudness_sma3_amean"], 2.0)
         self.assertEqual(mother.mask_functionals(values, voiced=50, unvoiced=3), values)
 
+    def test_zero_length_or_slope_means_no_segment(self):
+        values = {
+            "MeanVoicedSegmentLengthSec": 0.0,
+            "loudness_sma3_meanRisingSlope": 0.0,
+            "VoicedSegmentsPerSec": 0.0,
+        }
+        out = mother.mask_functionals(values, voiced=50, unvoiced=3)
+        self.assertTrue(np.isnan(out["MeanVoicedSegmentLengthSec"]))
+        self.assertTrue(np.isnan(out["loudness_sma3_meanRisingSlope"]))
+        self.assertEqual(out["VoicedSegmentsPerSec"], 0.0)
+
     def test_units_of_derived_functionals(self):
         table, name = "utterances.csv", "F0semitoneFrom27.5Hz_sma3nz"
         self.assertEqual(describe(table, f"{name}_stddevNorm")[1], "-")

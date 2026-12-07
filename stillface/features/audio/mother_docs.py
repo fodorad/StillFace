@@ -121,7 +121,7 @@ COLUMNS: dict[str, tuple[str, str, str]] = {
     "praat_f0_median_hz": (
         "összesített Praat",
         "Hz",
-        "az alaphang mediánja a megnyilatkozás-kereteken",
+        "Praat F0 mediánja a megnyilatkozás-keretek közül azokon, ahol az openSMILE is zöngés",
     ),
     "f0_disagreement_st": (
         "minőség",
@@ -217,7 +217,9 @@ def describe(table: str, column: str) -> tuple[str, str, str]:
 
 README = """# Anyai prozódia (StillFace)
 
-{sessions} session, **play** és **reunion** fázis. Hang és átirat nincs a csomagban.
+{sessions} session, **play** és **reunion** fázis; ebből {speaking} sessionben van anyai
+megnyilatkozás. A többiben nem volt elég tiszta női beszéd az anya hangmintájához, ott a sorok
+üresek. Hang és átirat nincs a csomagban.
 
 ## Mi hol van
 
@@ -233,7 +235,8 @@ README = """# Anyai prozódia (StillFace)
 ## Három szint, ne keverd
 
 1. **LLD (low-level descriptor)**: 25 jellemző 10 ms-onként, a teljes fázisra (nem csak az anyára).
-   Anyai elemzéshez szűrj: `mother_clean == 1`, vagy `utterance >= 0`.
+   Anyai elemzéshez szűrj: `utterance >= 0` (a megnyilatkozások, a rövid belső szünetekkel együtt,
+   amelyek kívül eshetnek az anyai maszkon) vagy szigorúbban `mother_clean == 1`.
 2. **eGeMAPS 88 funkcionál**: az openSMILE szabványos összesítése, **megnyilatkozásonként**, a
    megnyilatkozás saját hangján. Csak ez nevezhető eGeMAPS 88-nak.
 3. **Összesített LLD-statisztika**: átlag, szórás, percentilisek a fázis/session anyai kereteiből,
@@ -250,7 +253,8 @@ Háttér: [Eyben et al. 2016 (GeMAPS)](https://doi.org/10.1109/TAFFC.2015.245741
    szakaszok közül az anyáé az, amelyik [pyannote](https://github.com/pyannote/pyannote-audio)
    beszélő-lenyomat alapján hasonlít a hangmintájára. Beszéd/csend:
    [Silero VAD](https://github.com/snakers4/silero-vad).
-3. LLD és eGeMAPS 88: openSMILE `eGeMAPSv02`; Praat: F0 100-700 Hz, intenzitás, HNR.
+3. LLD és eGeMAPS 88: openSMILE {opensmile} `eGeMAPSv02`; Praat (Parselmouth {parselmouth}):
+   F0 100-700 Hz, intenzitás, HNR. VTC verzió: 2.2.
 
 Az LLD-nevekben `sma3` = 3 keretes mozgóátlag, `nz` = csak zöngés kereten értelmezett. Zöngétlen
 kereten minden `nz` oszlop üres (az openSMILE formáns-értékei ott nem értelmesek). A `time_s`
@@ -280,7 +284,15 @@ good = utterances[(utterances.voiced_s >= 0.2) & ~(utterances.f0_disagreement_st
 ## Korlátok
 
 - Az anya/baba/egyéb címkék **automatikus becslések**, kézi annotációval nincsenek ellenőrizve.
-  Szigorításhoz használd a `similarity` oszlopot és az `f0_disagreement_st` jelzést.
+  Szigorításhoz használd a `similarity` oszlopot (küszöb 0,35) és az `f0_disagreement_st` jelzést.
+  Ebben a csomagban a megnyilatkozások {over2} részénél 2, {over7} részénél 7 félhangnál nagyobb a
+  Praat és az openSMILE F0 eltérése.
+- Megnyilatkozásba csak a beszéddetektor által talált beszéd kerül. A kimaradt tiszta anyai
+  keretek kb. 17%-a zöngés (halk hang, dúdolás, nevetés is lehet); ezek a `frames/` fájlokban
+  megvannak (`mother_clean == 1` és `utterance == -1`).
+- A korábbi StillFace audio-csomag F0 értékei eltérhetnek: ott a babával átfedő és a nem-beszéd
+  keretek is számítottak. Tisztítva az F0 terjedelem jellemzően kb. 2,5 félhanggal szűkebb; a
+  korábbi statisztikai teszteket ezen az adaton még nem futtattuk újra.
 - Egyszerre beszélő hangokat nem választunk szét; az átfedést kihagyjuk, de a nem észlelt
   átfedés bent maradhat.
 - Más női hang, amely az anyáéval egyszerre szól, nem különíthető el.
@@ -292,14 +304,17 @@ good = utterances[(utterances.voiced_s >= 0.2) & ~(utterances.f0_disagreement_st
 
 
 def write_docs(
-    out: Path, columns: Mapping[str, Sequence[str]], sessions: int, failed: Sequence[str]
+    out: Path,
+    columns: Mapping[str, Sequence[str]],
+    facts: Mapping[str, object],
+    failed: Sequence[str],
 ) -> None:
     """Write ``README.md``, ``dictionary.csv`` and ``docs/features.md``.
 
     Args:
         out: Package folder.
         columns: Table key (see :data:`FILES`) mapped to its columns.
-        sessions: Sessions in the package.
+        facts: Values of the README placeholders.
         failed: Messages of the phases that are missing.
     """
     rows = [
@@ -333,7 +348,7 @@ def write_docs(
         lines += [f"| `{c}` | {lv} | {u} | {d} |" for p, c, lv, u, d in rows if p == path]
         sections.append("\n".join(lines))
     features = "\n\n".join(sections) + "\n"
-    readme = README.format(sessions=sessions, failed=missing)
+    readme = README.format(**facts, failed=missing)
     write_atomic(out / "dictionary.csv", dictionary)
     write_atomic(out / "docs" / "features.md", lambda t: t.write_text(features, encoding="utf-8"))
     write_atomic(out / "README.md", lambda t: t.write_text(readme, encoding="utf-8"))

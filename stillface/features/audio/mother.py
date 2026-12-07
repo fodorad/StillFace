@@ -32,6 +32,7 @@ from stillface.features.audio.prepare import wav_path
 from stillface.features.audio.prosody import F0_LLD
 from stillface.features.audio.roles import role_events_path
 from stillface.features.io import write_atomic
+from stillface.features.run_record import installed_version
 
 logger = logging.getLogger(__name__)
 
@@ -206,10 +207,13 @@ def mask_functionals(values: dict[str, float], voiced: int, unvoiced: int) -> di
 
     Returns:
         The functionals; voice ones NaN under :data:`MIN_UTTERANCE_VOICED` voiced frames,
-        unvoiced-segment ones NaN without an unvoiced frame.
+        unvoiced-segment ones NaN without an unvoiced frame. openSMILE writes 0 for a segment
+        length or slope without any such segment (or a spread of only one): also NaN.
     """
     out = dict(values)
-    for name in out:
+    for name, value in out.items():
+        if value == 0 and ("SegmentLength" in name or name.endswith("Slope")):
+            out[name] = float("nan")
         if "_sma3nz" not in name:
             continue
         unvoiced_only = "UV" in name
@@ -424,5 +428,14 @@ def build_package(paths: DatasetPaths, sessions: Sequence[str]) -> list[str]:
     columns = {name: list(table.columns) for name, table in tables.items()}
     if written:
         columns["frames"] = list(pd.read_csv(sorted(written)[0], nrows=0).columns)
-    write_docs(out, columns, sessions=len(session_rows), failed=failed)
+    disagreement = pd.Series([u["f0_disagreement_st"] for u in utterances], dtype=float).dropna()
+    facts = {
+        "sessions": len(session_rows),
+        "speaking": sum(r["n_utterances"] > 0 for r in session_rows),
+        "over2": f"{(disagreement > 2).mean():.1%}" if len(disagreement) else "-",
+        "over7": f"{(disagreement > 7).mean():.1%}" if len(disagreement) else "-",
+        "opensmile": installed_version("opensmile") or "?",
+        "parselmouth": installed_version("praat-parselmouth") or "?",
+    }
+    write_docs(out, columns, facts, failed)
     return failed
