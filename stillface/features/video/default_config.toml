@@ -1,0 +1,29 @@
+# Video extraction (gaze, head pose, VFOA). Every model step hashes its [models.<step>] table
+# and the [grid] table into the session manifest: changing them recomputes that step only.
+version = 1
+
+[grid]
+levels = { "0.5hz" = 0.5, "2hz" = 2.0, "10hz" = 10.0 }
+anchor_level = "0.5hz"
+duplicate_size = [64, 36]
+fit_frames = 3600
+
+[run]
+chunk_frames = 300
+disk_reserve_gb = 20.0
+claim_stale_s = 1800.0
+first_sessions = ["585803", "646410"]
+order_seed = 11
+analysis_column = "Analysis"
+skip_baseline_cameras = ["mother"]
+# L2CS-Net gaze direction and BlinkCNN eye closure come later (2026-12-02 decision).
+disabled_steps = ["l2cs", "blink"]
+
+[models.anchors]
+gdino_threshold = 0.25
+gdino_size = 600
+gdino_fp16 = true
+gdino_batch = 4
+
+[models.gazelle]
+variant = "vitl14_inout_childplay"
