@@ -235,9 +235,9 @@ no skeleton (hand detector only); only two views on the baby in 636211.
 |---|---|---|
 | Baby face | PyAFAR infant, 9 action units, rules of Infant AFAR (Ertugrul et al. 2023): cry-face AU4 + AU20 (+AU6, Duchenne), smile AU12 (+AU6) | LibreFace on the baby (adult model) |
 | Baby voice | VTC baby segments + AST cry / whimper / laughter >= 0.2 | CLAP zero-shot (fuss labelled "coo") |
-| Combined | negative / positive when face OR voice says so, per 0.5 s, source kept, conflicts listed | face as a veto on voice (flipped 14 of 25 correct cry segments in round 2) |
+| Combined | negative / positive when face OR voice says so, per 0.5 s, source kept, conflicts listed | face as a veto on voice (flipped 14 of 25 cry segments that looked plausible in an informal visual check; not annotated) |
 | Mother face | LibreFace 2.0 on the most frontal camera (6DRepNet), AU intensities + expression class | AU6 + AU12 >= 1 smile rule (never fires: intensities are compressed on these faces, AU6 99th percentile <= 0.2) |
-| VLM rater | qwen3.8:27b, 21 / 26 reviewed segments right (distress vs not) | gemma4:26b 11 / 26, gemma4:e4b with audio 4 / 26, Qwen3-VL-8B 14 / 23 (round 2); audio alone 21 / 23 |
+| VLM rater | qwen3.8:27b, agrees with an audio-rule proxy on 21 / 26 segments (distress vs not; agreement, not accuracy: no human annotation yet) | agreement with the same proxy: gemma4:26b 11 / 26, gemma4:e4b with audio 4 / 26, Qwen3-VL-8B 14 / 23 (round 2); audio alone 21 / 23 |
 
 **Still-face check, 665814** (share of 0.5 s bins, baby face OR voice):
 
