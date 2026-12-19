@@ -278,6 +278,20 @@
 <li class="toctree-l4"><a class="reference internal" href="../features/overlay/index.html">stillface.features.overlay</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../features/run_record/index.html">stillface.features.run_record</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../features/timeline/index.html">stillface.features.timeline</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../features/video/index.html">stillface.features.video</a><input aria-label="Toggle navigation of stillface.features.video" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/adapters/index.html">stillface.features.video.adapters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/cli/index.html">stillface.features.video.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/config/index.html">stillface.features.video.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/extract/index.html">stillface.features.video.extract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/frames/index.html">stillface.features.video.frames</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/geometry/index.html">stillface.features.video.geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/registry/index.html">stillface.features.video.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/signals/index.html">stillface.features.video.signals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/store/index.html">stillface.features.video.store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../features/video/vfoa/index.html">stillface.features.video.vfoa</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -525,6 +539,17 @@ every generated file is written below the processed root.</p>
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="stillface.config.DatasetPaths.video_dir">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">video_dir</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#stillface.config.DatasetPaths.video_dir" title="Link to this definition">¶</a></dt>
+<dd><p>sessions, dataset tables, logs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Video extraction outputs (<a class="reference internal" href="../features/overlay/index.html#stillface.features.overlay.OverlayItem.gaze" title="stillface.features.overlay.OverlayItem.gaze">gaze</a>, head pose, VFOA)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="stillface.config.DatasetPaths.thumbnails_dir">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">thumbnails_dir</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">pathlib.Path</span></span><a class="headerlink" href="#stillface.config.DatasetPaths.thumbnails_dir" title="Link to this definition">¶</a></dt>
 <dd><p>Flat folder with one thumbnail per session.</p>
@@ -622,6 +647,7 @@ every generated file is written below the processed root.</p>
 <li><a class="reference internal" href="#stillface.config.DatasetPaths.gaze_overlay_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.gaze_overlay_dir()</span></code></a></li>
 <li><a class="reference internal" href="#stillface.config.DatasetPaths.audio_session_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.audio_session_dir()</span></code></a></li>
 <li><a class="reference internal" href="#stillface.config.DatasetPaths.audio_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.audio_dir</span></code></a></li>
+<li><a class="reference internal" href="#stillface.config.DatasetPaths.video_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.video_dir</span></code></a></li>
 <li><a class="reference internal" href="#stillface.config.DatasetPaths.thumbnails_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.thumbnails_dir</span></code></a></li>
 <li><a class="reference internal" href="#stillface.config.DatasetPaths.logs_dir"><code class="docutils literal notranslate"><span class="pre">DatasetPaths.logs_dir</span></code></a></li>
 </ul>

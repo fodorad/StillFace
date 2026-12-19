@@ -23,6 +23,7 @@ Functions
 .. autoapisummary::
 
    stillface.features.config.load_config
+   stillface.features.config.config_from_dict
 
 
 Module Contents
@@ -53,6 +54,23 @@ Module Contents
    :returns: The configuration instance.
 
    :raises FileNotFoundError: If ``path`` does not exist.
+   :raises ConfigError: If the content is invalid.
+
+
+.. py:function:: config_from_dict[T](data: dict[str, Any], cls: type[T], supported_version: int, source: str = 'config') -> T
+
+   Build a configuration dataclass from already parsed TOML data.
+
+   Same rules as :func:`load_config`; useful when a caller handles some free-form tables
+   itself before building the typed rest.
+
+   :param data: Parsed TOML table.
+   :param cls: Configuration dataclass to build.
+   :param supported_version: The only accepted value of the ``version`` key.
+   :param source: Name used in error messages.
+
+   :returns: The configuration instance.
+
    :raises ConfigError: If the content is invalid.
 
 

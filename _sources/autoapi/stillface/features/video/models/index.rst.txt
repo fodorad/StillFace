@@ -1,0 +1,129 @@
+stillface.features.video.models
+===============================
+
+.. py:module:: stillface.features.video.models
+
+.. autoapi-nested-parse::
+
+   What the extraction needs from a model step.
+
+   Every model runs behind :class:`FrameModel`: it receives the decoded frames of one chunk and
+   the stored records of the steps it depends on, and returns one flat record per frame. A
+   record may depend only on its own frame, its inputs, the nearest anchor record and the
+   clip's anchor frames, never on other frames of the chunk or on earlier calls: that is
+   what makes a sparse run plus a densifying run equal to a dense run.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.models.Record
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.models.ChunkContext
+   stillface.features.video.models.FrameModel
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.models.dependency_order
+
+
+Module Contents
+---------------
+
+.. py:data:: Record
+
+   flat keys (``"<role>.<quantity>"``) to scalars, strings,
+   None or 1-D arrays.
+
+   :type: One frame's output of one step
+
+.. py:class:: ChunkContext
+
+   Everything a step may use besides the frames.
+
+   .. attribute:: clip
+
+      The clip being processed.
+
+   .. attribute:: frames
+
+      Canonical frame index of each frame of the chunk.
+
+   .. attribute:: inputs
+
+      Records of the required steps, aligned with ``frames``.
+
+   .. attribute:: anchors
+
+      Nearest anchor record of each frame (None for anchor steps or without
+      anchors).
+
+   .. attribute:: frame_at
+
+      Reads a frame of the clip by its index (an anchor frame, for instance); frames
+      of the current chunk come from memory.
+
+
+.. py:class:: FrameModel
+
+   Bases: :py:obj:`Protocol`
+
+
+   A model step.
+
+   .. attribute:: name
+
+      Step name, used for the output folder and in the manifest.
+
+   .. attribute:: identity
+
+      Model id, weights revision and adapter version; a change recomputes the
+      step (with the config section hash added by the extractor).
+
+   .. attribute:: requires
+
+      Steps whose records the step reads.
+
+   .. attribute:: anchor
+
+      True for the anchor step, which runs on the whole anchor grid of a clip
+      before any other step.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the model can run here (installed, weights present).
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: ChunkContext) -> list[Record]
+
+      Process one chunk.
+
+      :param frames: RGB uint8 frames ``(H, W, 3)``, aligned with ``context.frames``.
+      :param context: Inputs and clip information.
+
+      :returns: One record per frame.
+
+
+
+.. py:function:: dependency_order(models: list[FrameModel]) -> list[FrameModel]
+
+   Anchor steps first, then every step after the steps it requires.
+
+   :raises ValueError: On an unknown requirement or a cycle.
+
+

@@ -1,0 +1,366 @@
+stillface.features.video.adapters
+=================================
+
+.. py:module:: stillface.features.video.adapters
+
+.. autoapi-nested-parse::
+
+   Real model steps behind :class:`~stillface.features.video.models.FrameModel`.
+
+   They run inside the video model environment (``envs/video``); heavy libraries are imported
+   only when a model is loaded, so this module imports in CI. Records are flat
+   (``"<role>.<quantity>"``); a missing role or box gives NaN / None values, never a missing key,
+   so "absent" and "not computed" stay distinguishable.
+
+   Steps and what each reads:
+
+   =========== =========== ==========================================================
+   step         requires    output per frame
+   =========== =========== ==========================================================
+   anchors      (anchor)    Grounding DINO baby / person / hand boxes (0.5 Hz grid)
+   pose         anchors     YOLO11x persons, RTMW-x skeleton, head and hand boxes per role
+   stability    pose        background shift against the nearest anchor frame
+   faces        pose        YOLO11 face box and 5 keypoints matched to each head
+   headpose360 pose        6DRepNet360 rotation, yaw / pitch / roll, facing vector
+   facemesh     faces       FaceMesh pose (solvePnP) and eye landmarks (frontal faces only)
+   gazelle      pose        Gaze-LLE peak, in / out, masses in the partner's boxes,
+                            top peaks, 32x32 uint8 heatmap
+   l2cs         faces       L2CS-Net gaze yaw / pitch
+   blink        faces       BlinkCNN eye-closure probability per eye
+   =========== =========== ==========================================================
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.adapters.logger
+   stillface.features.video.adapters.NAN
+   stillface.features.video.adapters.GDINO_ID
+   stillface.features.video.adapters.YOLO_PERSON
+   stillface.features.video.adapters.WEIGHTS_ENV
+   stillface.features.video.adapters.RTMW_URL
+   stillface.features.video.adapters.PROMPTS
+   stillface.features.video.adapters.EYE_LANDMARKS
+   stillface.features.video.adapters.POSE_LANDMARKS
+   stillface.features.video.adapters.POSE_MODEL
+   stillface.features.video.adapters.EYE_SPAN_RATIO
+   stillface.features.video.adapters.EYE_CROP_SCALE
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.adapters.AnchorStep
+   stillface.features.video.adapters.PoseStep
+   stillface.features.video.adapters.StabilityStep
+   stillface.features.video.adapters.FaceStep
+   stillface.features.video.adapters.HeadPose360Step
+   stillface.features.video.adapters.FaceMeshStep
+   stillface.features.video.adapters.GazelleStep
+   stillface.features.video.adapters.L2csStep
+   stillface.features.video.adapters.BlinkStep
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.adapters.person_detector
+   stillface.features.video.adapters.detect_persons
+   stillface.features.video.adapters.torch_device
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: NAN
+   :type:  float
+
+   Missing numeric value.
+
+.. py:data:: GDINO_ID
+   :type:  str
+   :value: 'IDEA-Research/grounding-dino-base'
+
+
+   Grounding DINO checkpoint of the anchors.
+
+.. py:data:: YOLO_PERSON
+   :type:  str
+   :value: 'yolo11x.pt'
+
+
+   Ultralytics YOLO11x (COCO) person detector of every processed frame (MPS, ~0.08 s/frame;
+   the rtmlib YOLOX of the probe takes 0.35 s on the CPU and fails on CoreML).
+
+.. py:data:: WEIGHTS_ENV
+   :type:  str
+   :value: 'STILLFACE_WEIGHTS_DIR'
+
+
+   Environment variable of the folder caching downloaded detector weights.
+
+.. py:data:: RTMW_URL
+   :type:  str
+   :value: 'https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270...
+
+
+   RTMW-x whole-body (133 keypoints) pose model of rtmlib.
+
+.. py:data:: PROMPTS
+   :type:  dict[str, str]
+
+   Grounding DINO prompt per camera. The phones need no person prompt (the owner fills the view
+   and the person detector finds the partner); the baby phone looks for the mother's hands; the
+   side cameras need "a baby." (person detectors miss the reclined baby) and "a person.".
+
+.. py:function:: person_detector() -> Any
+
+   The shared YOLO11x person detector (loaded once per process).
+
+
+.. py:function:: detect_persons(frame: numpy.ndarray, conf: float = 0.3) -> list[list[float]]
+
+   Person boxes ``[x0, y0, x1, y1, score]`` of one RGB frame.
+
+
+.. py:function:: torch_device() -> str
+
+   Best available torch device: ``mps`` (Apple GPU), then ``cuda`` (NVIDIA), else ``cpu``.
+
+   The same order as exordium's device choice, so every model of a run sits on one device.
+
+
+.. py:class:: AnchorStep
+
+   Grounding DINO boxes on the sparse anchor grid (camera-specific prompt, see :data:`PROMPTS`).
+
+   .. attribute:: options
+
+      ``gdino_threshold``, ``gdino_size`` (shortest image side), ``gdino_fp16``,
+      ``gdino_batch``.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: detect(frames: list[numpy.ndarray], prompt: str) -> list[dict[str, list[list[float]]]]
+
+      Grounding DINO boxes ``[x0, y0, x1, y1, score]`` by phrase for each frame.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: PoseStep
+
+   YOLO11x persons and RTMW-x skeletons of one frame, then roles, head and hand boxes.
+
+   The nearest anchor adds Grounding DINO person / baby boxes as candidates (the reclined baby)
+   and drives the side-camera baby role.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: StabilityStep
+
+   Background shift of a frame against its nearest anchor frame (at most 2 s earlier).
+
+   ORB features with the people masked (this frame's person boxes enlarged 20 %, on both
+   images), matched with RANSAC to a similarity transform: centre shift, scale, largest corner
+   displacement (zoom moves the corners), all in 1920-px units, and the inlier count. A steady
+   camera gives about 0 even after an earlier zoom or move; an anchor frame itself gives 0.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: grey(frame: numpy.ndarray, people: list[list[float]]) -> tuple[numpy.ndarray, numpy.ndarray]
+      :staticmethod:
+
+
+      Downscaled grey frame and its mask without the people.
+
+
+
+   .. py:method:: shift(reference: tuple[numpy.ndarray, numpy.ndarray], current: tuple[numpy.ndarray, numpy.ndarray], full_width: int) -> list[float]
+
+      ``[dx, dy, scale, corner, inliers]`` of ``current`` against ``reference``.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: FaceStep
+
+   YOLO11s (WIDER FACE) faces on the frame, each matched to the role head it lies in.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: HeadPose360Step
+
+   6DRepNet360 (full range) on the skeleton-anchored head boxes.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:data:: EYE_LANDMARKS
+   :type:  dict[str, list[int]]
+
+   outer corner, inner corner, upper lid, lower lid, iris centre.
+
+   :type: FaceMesh points per eye
+
+.. py:data:: POSE_LANDMARKS
+   :type:  list[int]
+   :value: [1, 152, 33, 263, 61, 291]
+
+
+   nose tip, chin, eye corners, mouth corners.
+
+   :type: FaceMesh points of the solvePnP head pose
+
+.. py:data:: POSE_MODEL
+   :type:  numpy.ndarray
+
+   Generic 3D face model (mm) of :data:`POSE_LANDMARKS` (the usual solvePnP face model).
+
+.. py:class:: FaceMeshStep
+
+   MediaPipe FaceMesh on the face crops: a solvePnP head pose and the eye landmarks.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: GazelleStep
+
+   Gaze-LLE (ViT-L, ChildPlay, in/out) for both role heads in one forward pass.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:class:: L2csStep
+
+   L2CS-Net gaze angles on the face crops.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+
+.. py:data:: EYE_SPAN_RATIO
+   :type:  float
+   :value: 0.412
+
+
+   Eye corner-to-corner span as a share of the inter-eye distance (blinklinmult, measured).
+
+.. py:data:: EYE_CROP_SCALE
+   :type:  float
+   :value: 2.0
+
+
+   Eye crop side as a multiple of the eye span (blinklinmult's training convention).
+
+.. py:class:: BlinkStep
+
+   BlinkLinMulT BlinkCNN eye-closure probability on eye crops around the YOLO11 eye keypoints.
+
+   FaceMesh finds few landmarks in profile and downward views (0-55 % in the probe clips), so
+   the crops come from the face detector's eye centres, sized as blinklinmult trains them:
+   side = 2.0 x eye span, eye span = 0.412 x inter-eye distance.
+
+
+   .. py:method:: available() -> bool
+
+      Whether the libraries of this model are installed.
+
+
+
+   .. py:method:: run(frames: list[numpy.ndarray], context: stillface.features.video.models.ChunkContext) -> list[stillface.features.video.models.Record]
+
+      Process one chunk (see :meth:`~stillface.features.video.models.FrameModel.run`).
+
+
+

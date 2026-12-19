@@ -1,0 +1,886 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../../../genindex.html"><link rel="search" title="Search" href="../../../../../search.html"><link rel="prev" title="stillface.features.video.store" href="../store/index.html">
+        <link rel="canonical" href="https://fodorad.github.io/StillFace/autoapi/stillface/features/video/vfoa/index.html">
+        <link rel="prefetch" href="../../../../../_static/logo.svg" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>stillface.features.video.vfoa - StillFace latest documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../../index.html"><div class="brand">StillFace latest documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../../../../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">StillFace latest documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../audio_classes.html">AudioSet classes (AST)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../audio_outputs.html">Audio model outputs</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../../../index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../../../index.html">stillface</a><input aria-label="Toggle navigation of stillface" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../cli/index.html">stillface.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../config/index.html">stillface.config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../constants/index.html">stillface.constants</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../data_preparation/index.html">stillface.data_preparation</a><input aria-label="Toggle navigation of stillface.data_preparation" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/cut/index.html">stillface.data_preparation.cut</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/metadata/index.html">stillface.data_preparation.metadata</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/sync/index.html">stillface.data_preparation.sync</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/thumbnails/index.html">stillface.data_preparation.thumbnails</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/video/index.html">stillface.data_preparation.video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../data_preparation/visualize/index.html">stillface.data_preparation.visualize</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="../../index.html">stillface.features</a><input aria-label="Toggle navigation of stillface.features" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../audio/index.html">stillface.features.audio</a><input aria-label="Toggle navigation of stillface.features.audio" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/affect/index.html">stillface.features.audio.affect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/asr/index.html">stillface.features.audio.asr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/audioset/index.html">stillface.features.audio.audioset</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/chain/index.html">stillface.features.audio.chain</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/cli/index.html">stillface.features.audio.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/config/index.html">stillface.features.audio.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/contract/index.html">stillface.features.audio.contract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/decisions/index.html">stillface.features.audio.decisions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/export/index.html">stillface.features.audio.export</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/fusion/index.html">stillface.features.audio.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/gating/index.html">stillface.features.audio.gating</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/infer/index.html">stillface.features.audio.infer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/inventory/index.html">stillface.features.audio.inventory</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/lanes/index.html">stillface.features.audio.lanes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/media/index.html">stillface.features.audio.media</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/models/index.html">stillface.features.audio.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/mother/index.html">stillface.features.audio.mother</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/mother_docs/index.html">stillface.features.audio.mother_docs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/prepare/index.html">stillface.features.audio.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/prosody/index.html">stillface.features.audio.prosody</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/provenance/index.html">stillface.features.audio.provenance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/registry/index.html">stillface.features.audio.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/roles/index.html">stillface.features.audio.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/smoke/index.html">stillface.features.audio.smoke</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/subprocess_adapter/index.html">stillface.features.audio.subprocess_adapter</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../audio/textgrid/index.html">stillface.features.audio.textgrid</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../audio/workers/index.html">stillface.features.audio.workers</a><input aria-label="Toggle navigation of stillface.features.audio.workers" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/addressee/index.html">stillface.features.audio.workers.addressee</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/ast_audioset/index.html">stillface.features.audio.workers.ast_audioset</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/audeering/index.html">stillface.features.audio.workers.audeering</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/base/index.html">stillface.features.audio.workers.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/crisperwhisper/index.html">stillface.features.audio.workers.crisperwhisper</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/emotion2vec/index.html">stillface.features.audio.workers.emotion2vec</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/littlebeats/index.html">stillface.features.audio.workers.littlebeats</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/mfa/index.html">stillface.features.audio.workers.mfa</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/pyannote_worker/index.html">stillface.features.audio.workers.pyannote_worker</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/silero/index.html">stillface.features.audio.workers.silero</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../audio/workers/vtc/index.html">stillface.features.audio.workers.vtc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../config/index.html">stillface.features.config</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../gaze/index.html">stillface.features.gaze</a><input aria-label="Toggle navigation of stillface.features.gaze" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/classes/index.html">stillface.features.gaze.classes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/config/index.html">stillface.features.gaze.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/estimator/index.html">stillface.features.gaze.estimator</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/exordium_heads/index.html">stillface.features.gaze.exordium_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/fusion/index.html">stillface.features.gaze.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/gdino_heads/index.html">stillface.features.gaze.gdino_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/heads/index.html">stillface.features.gaze.heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/pilot/index.html">stillface.features.gaze.pilot</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/pipeline/index.html">stillface.features.gaze.pipeline</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/prepare/index.html">stillface.features.gaze.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/roles/index.html">stillface.features.gaze.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/runner/index.html">stillface.features.gaze.runner</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../gaze/tracking/index.html">stillface.features.gaze.tracking</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../io/index.html">stillface.features.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../overlay/index.html">stillface.features.overlay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../run_record/index.html">stillface.features.run_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../timeline/index.html">stillface.features.timeline</a></li>
+<li class="toctree-l4 current has-children"><a class="reference internal" href="../index.html">stillface.features.video</a><input aria-label="Toggle navigation of stillface.features.video" checked="" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l5"><a class="reference internal" href="../adapters/index.html">stillface.features.video.adapters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../cli/index.html">stillface.features.video.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../config/index.html">stillface.features.video.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../extract/index.html">stillface.features.video.extract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../frames/index.html">stillface.features.video.frames</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../geometry/index.html">stillface.features.video.geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../registry/index.html">stillface.features.video.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../signals/index.html">stillface.features.video.signals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../store/index.html">stillface.features.video.store</a></li>
+<li class="toctree-l5 current current-page"><a class="current reference internal" href="#">stillface.features.video.vfoa</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../../../_sources/autoapi/stillface/features/video/vfoa/index.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-stillface.features.video.vfoa">
+<span id="stillface-features-video-vfoa"></span><h1>stillface.features.video.vfoa<a class="headerlink" href="#module-stillface.features.video.vfoa" title="Link to this heading">¶</a></h1>
+<p>Derived layer: per-camera visual focus of attention, reliability, fusion and head speed.</p>
+<p>Everything here is recomputed from the raw per-frame records, so it can change (thresholds,
+rules) without touching the model outputs, and a densified run simply yields more rows.</p>
+<p>Classes (the agreed scheme, 2026-12-01):</p>
+<ul class="simple">
+<li><p>baby: <code class="docutils literal notranslate"><span class="pre">mother_face</span></code> / <code class="docutils literal notranslate"><span class="pre">mother_hand</span></code> / <code class="docutils literal notranslate"><span class="pre">environment</span></code> / <code class="docutils literal notranslate"><span class="pre">not_codable</span></code>;</p></li>
+<li><p>mother: <code class="docutils literal notranslate"><span class="pre">baby</span></code> / <code class="docutils literal notranslate"><span class="pre">environment</span></code> / <code class="docutils literal notranslate"><span class="pre">not_codable</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mother_hand</span></code> only from the baby camera (the side cameras rarely see the hands).</p></li>
+</ul>
+<p>Per-camera rules (θ = <code class="docutils literal notranslate"><span class="pre">angle_deg</span></code>):</p>
+<ul class="simple">
+<li><p><strong>The looker’s close camera</strong> (baby camera for the baby, mother camera for the mother; it
+sits next to the partner’s head): partner face if the eyes (L2CS) or, without a face, the
+head (6DRepNet360) point within θ of the camera, or the Gaze-LLE peak is on the partner’s
+head; the mother’s hand if the peak is in one of her hand boxes; else environment.</p></li>
+<li><p><strong>Other cameras</strong>: partner face if the Gaze-LLE peak (argmax, not the heatmap mass, which
+saturates when the partner fills the view) lies in the partner’s head box (+ margin) with
+in/out above its threshold; else environment.</p></li>
+<li><p><strong>Not codable</strong>: no head of the looker, both eyes closed (BlinkCNN), or the camera moving.</p></li>
+</ul>
+<p>Fusion: each camera’s label votes with its reliability (head found, face found, head size,
+Gaze-LLE in/out, camera steady) times a prior for the looker’s close camera; the label with
+the largest weight wins, with its weight share (<code class="docutils literal notranslate"><span class="pre">agreement</span></code>) and the number of voting
+cameras.</p>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.ROLES" title="stillface.features.video.vfoa.ROLES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ROLES</span></code></a></p></td>
+<td><p>Roles.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.PARTNER" title="stillface.features.video.vfoa.PARTNER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PARTNER</span></code></a></p></td>
+<td><p>Partner of each role.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.CLOSE_CAMERA" title="stillface.features.video.vfoa.CLOSE_CAMERA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CLOSE_CAMERA</span></code></a></p></td>
+<td><p>the phone filming them, placed beside the partner's head.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.FACE_CLASS" title="stillface.features.video.vfoa.FACE_CLASS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FACE_CLASS</span></code></a></p></td>
+<td><p>Label of looking at the partner's face, by looker.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.HAND" title="stillface.features.video.vfoa.HAND"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HAND</span></code></a></p></td>
+<td><p>Label of the baby looking at the mother's hand.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.ENVIRONMENT" title="stillface.features.video.vfoa.ENVIRONMENT"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ENVIRONMENT</span></code></a></p></td>
+<td><p>Label of looking anywhere else.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.NOT_CODABLE" title="stillface.features.video.vfoa.NOT_CODABLE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NOT_CODABLE</span></code></a></p></td>
+<td><p>Label when the gaze cannot be judged.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.LABELS" title="stillface.features.video.vfoa.LABELS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LABELS</span></code></a></p></td>
+<td><p>Labels per looker.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig" title="stillface.features.video.vfoa.VfoaConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">VfoaConfig</span></code></a></p></td>
+<td><p>Thresholds of the rules.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.gaze_vector" title="stillface.features.video.vfoa.gaze_vector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gaze_vector</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>L2CS gaze angles as unit vectors in camera coordinates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.angle_to_camera" title="stillface.features.video.vfoa.angle_to_camera"><code class="xref py py-obj docutils literal notranslate"><span class="pre">angle_to_camera</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>Angle (degrees) between a direction leaving the face and the line to the camera.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.cone_angles" title="stillface.features.video.vfoa.cone_angles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cone_angles</span></code></a>(→ tuple[numpy.ndarray, numpy.ndarray])</p></td>
+<td><p>Horizontal and vertical angle (degrees) of a direction relative to the line to the camera.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.head_faces_partner" title="stillface.features.video.vfoa.head_faces_partner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">head_faces_partner</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>Whether the head's image-plane facing direction points towards the partner.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.moving_mask" title="stillface.features.video.vfoa.moving_mask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">moving_mask</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>Samples where the camera was moved or zoomed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.camera_labels" title="stillface.features.video.vfoa.camera_labels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">camera_labels</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Per-frame label, reason, reliability and angle of one looker on one camera.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.fuse" title="stillface.features.video.vfoa.fuse"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fuse</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Reliability-weighted vote over cameras, row by row (rows aligned on a common time grid).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.geodesic_speed" title="stillface.features.video.vfoa.geodesic_speed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">geodesic_speed</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>Head angular speed (deg/s) between consecutive samples, from rotation matrices.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.smooth_labels" title="stillface.features.video.vfoa.smooth_labels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">smooth_labels</span></code></a>(→ numpy.ndarray)</p></td>
+<td><p>Centred majority filter over the codable labels.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.vfoa.drop_small_partner" title="stillface.features.video.vfoa.drop_small_partner"><code class="xref py py-obj docutils literal notranslate"><span class="pre">drop_small_partner</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Blank the partner on a close phone where its head is too small to be the real partner.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.ROLES">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">ROLES</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('mother',</span> <span class="pre">'baby')</span></span><a class="headerlink" href="#stillface.features.video.vfoa.ROLES" title="Link to this definition">¶</a></dt>
+<dd><p>Roles.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.PARTNER">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">PARTNER</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#stillface.features.video.vfoa.PARTNER" title="Link to this definition">¶</a></dt>
+<dd><p>Partner of each role.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.CLOSE_CAMERA">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">CLOSE_CAMERA</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#stillface.features.video.vfoa.CLOSE_CAMERA" title="Link to this definition">¶</a></dt>
+<dd><p>the phone filming them, placed beside the partner’s head.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The close camera of each looker</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.FACE_CLASS">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">FACE_CLASS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#stillface.features.video.vfoa.FACE_CLASS" title="Link to this definition">¶</a></dt>
+<dd><p>Label of looking at the partner’s face, by looker.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.HAND">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">HAND</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mother_hand'</span></span><a class="headerlink" href="#stillface.features.video.vfoa.HAND" title="Link to this definition">¶</a></dt>
+<dd><p>Label of the baby looking at the mother’s hand.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.ENVIRONMENT">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">ENVIRONMENT</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'environment'</span></span><a class="headerlink" href="#stillface.features.video.vfoa.ENVIRONMENT" title="Link to this definition">¶</a></dt>
+<dd><p>Label of looking anywhere else.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.NOT_CODABLE">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">NOT_CODABLE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'not_codable'</span></span><a class="headerlink" href="#stillface.features.video.vfoa.NOT_CODABLE" title="Link to this definition">¶</a></dt>
+<dd><p>Label when the gaze cannot be judged.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.LABELS">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">LABELS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#stillface.features.video.vfoa.LABELS" title="Link to this definition">¶</a></dt>
+<dd><p>Labels per looker.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">VfoaConfig</span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#VfoaConfig"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig" title="Link to this definition">¶</a></dt>
+<dd><p>Thresholds of the rules.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.angle_deg">
+<span class="sig-name descname"><span class="pre">angle_deg</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.angle_deg" title="Link to this definition">¶</a></dt>
+<dd><p>Gaze (or head) direction within this angle of the camera counts as looking
+into the close camera.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.inout">
+<span class="sig-name descname"><span class="pre">inout</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.inout" title="Link to this definition">¶</a></dt>
+<dd><p>Minimum Gaze-LLE in-frame probability for a peak to count.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.head_margin">
+<span class="sig-name descname"><span class="pre">head_margin</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.head_margin" title="Link to this definition">¶</a></dt>
+<dd><p>Partner head box enlargement for the peak test (share of its size).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.hand_margin">
+<span class="sig-name descname"><span class="pre">hand_margin</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.hand_margin" title="Link to this definition">¶</a></dt>
+<dd><p>Hand box enlargement for the peak test.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.closed">
+<span class="sig-name descname"><span class="pre">closed</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.closed" title="Link to this definition">¶</a></dt>
+<dd><p>BlinkCNN closure probability of a closed eye (its fitted threshold).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.min_eye_span">
+<span class="sig-name descname"><span class="pre">min_eye_span</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.min_eye_span" title="Link to this definition">¶</a></dt>
+<dd><p>Smallest eye span (corner to corner, pixels) whose closure is trusted;
+tiny eyes in the side views give unreliable crops.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.close_prior">
+<span class="sig-name descname"><span class="pre">close_prior</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.close_prior" title="Link to this definition">¶</a></dt>
+<dd><p>Vote weight factor of the looker’s close camera.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.move_px">
+<span class="sig-name descname"><span class="pre">move_px</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.move_px" title="Link to this definition">¶</a></dt>
+<dd><p>Background shift against the nearest anchor frame (1920-px units) that marks a
+camera as moving: camcorders.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.move_px_close">
+<span class="sig-name descname"><span class="pre">move_px_close</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.move_px_close" title="Link to this definition">¶</a></dt>
+<dd><p>The same for the phones (the person fills the view).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.move_window_s">
+<span class="sig-name descname"><span class="pre">move_window_s</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.move_window_s" title="Link to this definition">¶</a></dt>
+<dd><p>Moving samples are widened by this much on both sides.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.min_head_px">
+<span class="sig-name descname"><span class="pre">min_head_px</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.min_head_px" title="Link to this definition">¶</a></dt>
+<dd><p>Head width giving full reliability; smaller heads weigh less.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.min_partner_head">
+<span class="sig-name descname"><span class="pre">min_partner_head</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.min_partner_head" title="Link to this definition">¶</a></dt>
+<dd><p>On a close phone the partner counts only if its head is at least this
+share of the owner’s (frame value, else the clip median): a doll or a person in the
+background is smaller (the probe rule).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.down_extra_deg">
+<span class="sig-name descname"><span class="pre">down_extra_deg</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.down_extra_deg" title="Link to this definition">¶</a></dt>
+<dd><p>On the mother phone the baby sits below the lens: the mother’s gaze may
+point this much further down than <code class="docutils literal notranslate"><span class="pre">angle_deg</span></code> and still be on the baby.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.side_head_gate_deg">
+<span class="sig-name descname"><span class="pre">side_head_gate_deg</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.side_head_gate_deg" title="Link to this definition">¶</a></dt>
+<dd><p>On other cameras a Gaze-LLE peak on the partner counts only if the
+looker’s head (6DRepNet360, image-plane facing direction) is within this angle of
+the direction to the partner; skipped when the head faces the camera.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.VfoaConfig.smooth_s">
+<span class="sig-name descname"><span class="pre">smooth_s</span></span><a class="headerlink" href="#stillface.features.video.vfoa.VfoaConfig.smooth_s" title="Link to this definition">¶</a></dt>
+<dd><p>Width of the centred majority filter over codable labels (seconds); single
+samples that flip around a threshold (the 20 deg angle, the head-box edge) are
+replaced by the surrounding majority. 0 switches it off.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.gaze_vector">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">gaze_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">yaw_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pitch_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#gaze_vector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.gaze_vector" title="Link to this definition">¶</a></dt>
+<dd><p>L2CS gaze angles as unit vectors in camera coordinates.</p>
+<p>z points forward from the camera; yaw = pitch = 0 looks straight back into the camera.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.angle_to_camera">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">angle_to_camera</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#angle_to_camera"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.angle_to_camera" title="Link to this definition">¶</a></dt>
+<dd><p>Angle (degrees) between a direction leaving the face and the line to the camera.</p>
+<p>The camera is a pinhole with focal length = image width (the phones’ approximate field of
+view).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>direction</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> unit vectors in camera coordinates.</p></li>
+<li><p><strong>centre_x</strong> – Face centre x in pixels.</p></li>
+<li><p><strong>centre_y</strong> – Face centre y in pixels.</p></li>
+<li><p><strong>width</strong> – Image width.</p></li>
+<li><p><strong>height</strong> – Image height.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> angles; NaN where inputs are missing.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.cone_angles">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">cone_angles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">centre_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">numpy.ndarray</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">numpy.ndarray</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#cone_angles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.cone_angles" title="Link to this definition">¶</a></dt>
+<dd><p>Horizontal and vertical angle (degrees) of a direction relative to the line to the camera.</p>
+<p>Horizontal: signed angle in the x-z plane; vertical: elevation of the direction minus the
+elevation of the camera line (negative = below the camera). Camera coordinates: x right,
+y down, z forward from the camera; the pinhole has focal length = image width.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.head_faces_partner">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">head_faces_partner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">facing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">looker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">partner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#head_faces_partner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.head_faces_partner" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the head’s image-plane facing direction points towards the partner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>facing</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">3)</span></code> facing directions in camera coordinates (NaN rows: no head pose).</p></li>
+<li><p><strong>looker</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code> looker head centres in pixels.</p></li>
+<li><p><strong>partner</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code> partner head centres in pixels.</p></li>
+<li><p><strong>max_deg</strong> – Largest accepted angle between the two image-plane directions.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True where the head faces the partner, or where it cannot be judged (no head pose, or
+the head faces the camera so its image-plane direction is too short to trust).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.moving_mask">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">moving_mask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">corner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#moving_mask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.moving_mask" title="Link to this definition">¶</a></dt>
+<dd><p>Samples where the camera was moved or zoomed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">corner</span></code> is the largest image-corner displacement of the background against the nearest
+anchor frame (at most 2 s earlier). A sample above <code class="docutils literal notranslate"><span class="pre">threshold</span></code> is moving, and so is every
+sample within <code class="docutils literal notranslate"><span class="pre">window_s</span></code> of it (the anchor frames themselves always give 0).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.camera_labels">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">camera_labels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">looker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig" title="stillface.features.video.vfoa.VfoaConfig"><span class="pre">VfoaConfig</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#camera_labels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.camera_labels" title="Link to this definition">¶</a></dt>
+<dd><p>Per-frame label, reason, reliability and angle of one looker on one camera.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> – Merged raw records of one clip (columns <code class="docutils literal notranslate"><span class="pre">&lt;step&gt;.&lt;key&gt;</span></code>), one row per frame,
+with <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">moving</span></code> columns.</p></li>
+<li><p><strong>camera</strong> – Camera name.</p></li>
+<li><p><strong>looker</strong> – <code class="docutils literal notranslate"><span class="pre">mother</span></code> or <code class="docutils literal notranslate"><span class="pre">baby</span></code>.</p></li>
+<li><p><strong>config</strong> – Thresholds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Columns <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">reason</span></code>, <code class="docutils literal notranslate"><span class="pre">reliability</span></code>, <code class="docutils literal notranslate"><span class="pre">angle</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.fuse">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">fuse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">pandas.Series</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weights</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">pandas.Series</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">looker</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#fuse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.fuse" title="Link to this definition">¶</a></dt>
+<dd><p>Reliability-weighted vote over cameras, row by row (rows aligned on a common time grid).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> – Camera mapped to its label series.</p></li>
+<li><p><strong>weights</strong> – Camera mapped to its reliability series.</p></li>
+<li><p><strong>looker</strong> – Looker role (the mother’s hand is only accepted from the baby camera).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Columns <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">agreement</span></code> (winning weight share) and <code class="docutils literal notranslate"><span class="pre">n_cameras</span></code> (voters).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.geodesic_speed">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">geodesic_speed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#geodesic_speed"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.geodesic_speed" title="Link to this definition">¶</a></dt>
+<dd><p>Head angular speed (deg/s) between consecutive samples, from rotation matrices.</p>
+<p>The geodesic angle between rotations does not depend on the camera’s own orientation, so
+speeds from different cameras are comparable without calibration, and it has no Euler
+wrap-around.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rotations</strong> – <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">9)</span></code> row-major rotation matrices (NaN rows for missing).</p></li>
+<li><p><strong>times</strong> – <code class="docutils literal notranslate"><span class="pre">(n,)</span></code> sample times in seconds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(n,)</span></code> speeds; the first sample and samples after a gap are NaN.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.smooth_labels">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">smooth_labels</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">times</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">numpy.ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#smooth_labels"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.smooth_labels" title="Link to this definition">¶</a></dt>
+<dd><p>Centred majority filter over the codable labels.</p>
+<p>Each codable sample takes the most frequent codable label within <code class="docutils literal notranslate"><span class="pre">window_s</span></code> around it
+(ties keep the sample’s own label); not-codable samples stay not codable and do not vote.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> – Labels, one per sample.</p></li>
+<li><p><strong>times</strong> – Sample times in seconds, ascending.</p></li>
+<li><p><strong>window_s</strong> – Filter width; 0 returns the labels unchanged.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The smoothed labels.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.vfoa.drop_small_partner">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.vfoa.</span></span><span class="sig-name descname"><span class="pre">drop_small_partner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pandas.DataFrame</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/vfoa.html#drop_small_partner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.vfoa.drop_small_partner" title="Link to this definition">¶</a></dt>
+<dd><p>Blank the partner on a close phone where its head is too small to be the real partner.</p>
+<p>The partner of the baby phone is the mother and vice versa. Where the partner’s head size
+is below <code class="docutils literal notranslate"><span class="pre">ratio</span></code> x the owner’s (the frame’s, else the clip median), every partner column
+(<code class="docutils literal notranslate"><span class="pre">&lt;step&gt;.&lt;partner&gt;.*</span></code>) is set to missing, so the partner neither looks (not codable) nor
+is looked at.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>table</strong> – Merged raw records of one clip.</p></li>
+<li><p><strong>camera</strong> – Camera name; other cameras are returned unchanged.</p></li>
+<li><p><strong>ratio</strong> – Minimum partner / owner head-size ratio.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The table (a copy if anything changed).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          <a class="prev-page" href="../store/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">stillface.features.video.store</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, StillFace contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">stillface.features.video.vfoa</a><ul>
+<li><a class="reference internal" href="#attributes">Attributes</a></li>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#functions">Functions</a></li>
+<li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.ROLES"><code class="docutils literal notranslate"><span class="pre">ROLES</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.PARTNER"><code class="docutils literal notranslate"><span class="pre">PARTNER</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.CLOSE_CAMERA"><code class="docutils literal notranslate"><span class="pre">CLOSE_CAMERA</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.FACE_CLASS"><code class="docutils literal notranslate"><span class="pre">FACE_CLASS</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.HAND"><code class="docutils literal notranslate"><span class="pre">HAND</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.ENVIRONMENT"><code class="docutils literal notranslate"><span class="pre">ENVIRONMENT</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.NOT_CODABLE"><code class="docutils literal notranslate"><span class="pre">NOT_CODABLE</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.LABELS"><code class="docutils literal notranslate"><span class="pre">LABELS</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig"><code class="docutils literal notranslate"><span class="pre">VfoaConfig</span></code></a><ul>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.angle_deg"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.angle_deg</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.inout"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.inout</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.head_margin"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.head_margin</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.hand_margin"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.hand_margin</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.closed"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.closed</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.min_eye_span"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.min_eye_span</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.close_prior"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.close_prior</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.move_px"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.move_px</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.move_px_close"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.move_px_close</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.move_window_s"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.move_window_s</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.min_head_px"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.min_head_px</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.min_partner_head"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.min_partner_head</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.down_extra_deg"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.down_extra_deg</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.side_head_gate_deg"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.side_head_gate_deg</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.VfoaConfig.smooth_s"><code class="docutils literal notranslate"><span class="pre">VfoaConfig.smooth_s</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.gaze_vector"><code class="docutils literal notranslate"><span class="pre">gaze_vector()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.angle_to_camera"><code class="docutils literal notranslate"><span class="pre">angle_to_camera()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.cone_angles"><code class="docutils literal notranslate"><span class="pre">cone_angles()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.head_faces_partner"><code class="docutils literal notranslate"><span class="pre">head_faces_partner()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.moving_mask"><code class="docutils literal notranslate"><span class="pre">moving_mask()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.camera_labels"><code class="docutils literal notranslate"><span class="pre">camera_labels()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.fuse"><code class="docutils literal notranslate"><span class="pre">fuse()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.geodesic_speed"><code class="docutils literal notranslate"><span class="pre">geodesic_speed()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.smooth_labels"><code class="docutils literal notranslate"><span class="pre">smooth_labels()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.vfoa.drop_small_partner"><code class="docutils literal notranslate"><span class="pre">drop_small_partner()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../../_static/documentation_options.js?v=c6e86fd7"></script>
+    <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

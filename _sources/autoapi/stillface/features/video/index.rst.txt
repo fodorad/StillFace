@@ -1,0 +1,32 @@
+stillface.features.video
+========================
+
+.. py:module:: stillface.features.video
+
+.. autoapi-nested-parse::
+
+   Gaze, head pose and visual focus of attention from the session videos.
+
+   Resumable, multi-level (2 Hz, 10 Hz, native) extraction with a derived rule and fusion layer.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /autoapi/stillface/features/video/adapters/index
+   /autoapi/stillface/features/video/cli/index
+   /autoapi/stillface/features/video/config/index
+   /autoapi/stillface/features/video/extract/index
+   /autoapi/stillface/features/video/frames/index
+   /autoapi/stillface/features/video/geometry/index
+   /autoapi/stillface/features/video/models/index
+   /autoapi/stillface/features/video/registry/index
+   /autoapi/stillface/features/video/signals/index
+   /autoapi/stillface/features/video/store/index
+   /autoapi/stillface/features/video/vfoa/index
+
+

@@ -1,0 +1,261 @@
+stillface.features.video.store
+==============================
+
+.. py:module:: stillface.features.video.store
+
+.. autoapi-nested-parse::
+
+   Crash-safe, append-only storage of per-frame model outputs, with the session bookkeeping.
+
+   Layout below the video output root::
+
+       sessions/<sid>/manifest.json                      step identities, levels, errors
+       sessions/<sid>/claim.json                         who is processing the session now
+       sessions/<sid>/frames/<cam>_<phase>.json          frame map of each clip
+       sessions/<sid>/raw/<step>/<cam>_<phase>/part-<first>-<last>.parquet
+       sessions/<sid>/stale/<step>-<time>/               outputs of an outdated step identity
+       PAUSE                                             ask running extractions to stop
+
+   A part file holds one chunk of one step, one row per canonical frame (``frame_idx``). It is
+   written under a hidden temporary name and renamed, so a killed run leaves at most a hidden
+   temporary file, which readers ignore (as they ignore exFAT ``._*`` files). What is done is
+   the union of the ``frame_idx`` of a step's parts; a restart computes only the rest.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.store.logger
+   stillface.features.video.store.FRAME_COLUMN
+   stillface.features.video.store.PAUSE_FILE
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.store.SessionStore
+   stillface.features.video.store.Manifest
+   stillface.features.video.store.Claim
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.store.identity_hash
+   stillface.features.video.store.pause_requested
+   stillface.features.video.store.free_gb
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: FRAME_COLUMN
+   :type:  str
+   :value: 'frame_idx'
+
+
+   Column holding the canonical processed frame index of a row.
+
+.. py:data:: PAUSE_FILE
+   :type:  str
+   :value: 'PAUSE'
+
+
+   File in the video output root that makes running extractions stop after their chunk.
+
+.. py:function:: identity_hash(identity: dict[str, Any]) -> str
+
+   Short, order-independent hash of a step identity.
+
+
+.. py:class:: SessionStore(video_root: pathlib.Path, session: str)
+
+   Raw outputs of one session.
+
+   .. attribute:: root
+
+      The session folder ``sessions/<sid>``.
+
+
+   .. py:method:: clip_dir(step: str, clip_key: str) -> pathlib.Path
+
+      Folder of a step's part files for one clip.
+
+
+
+   .. py:method:: frames_path(clip_key: str) -> pathlib.Path
+
+      Frame map file of a clip.
+
+
+
+   .. py:method:: parts(step: str, clip_key: str) -> list[pathlib.Path]
+
+      Complete part files of a step and clip, in name order.
+
+
+
+   .. py:method:: write_part(step: str, clip_key: str, frames: list[int], records: list[dict[str, Any]]) -> pathlib.Path
+
+      Store one chunk of a step's records atomically.
+
+      :param step: Step name.
+      :param clip_key: ``<camera>_<phase>``.
+      :param frames: Canonical frame index of each record, ascending.
+      :param records: One flat record per frame (scalars, strings, None or 1-D arrays).
+
+      :returns: The written part file.
+
+      :raises ValueError: If the lengths differ or no frame is given.
+
+
+
+   .. py:method:: done(step: str, clip_key: str) -> set[int]
+
+      Canonical frames a step has stored for a clip.
+
+
+
+   .. py:method:: read(step: str, clip_key: str) -> pandas.DataFrame
+
+      Every stored row of a step and clip, sorted by frame, one row per frame.
+
+
+
+   .. py:method:: records(step: str, clip_key: str, frames: list[int]) -> list[dict[str, Any]]
+
+      Stored records of chosen frames, in the given order.
+
+      :raises KeyError: If a frame has no record.
+
+
+
+   .. py:method:: retire(step: str) -> pathlib.Path | None
+
+      Move every output of a step to ``stale/`` (never deletes).
+
+      :returns: The stale folder, or None if the step had no output.
+
+
+
+.. py:class:: Manifest
+
+   Bookkeeping of one session.
+
+   Records which step identity produced the outputs, which levels are finished, which steps
+   were unavailable and what failed.
+
+   .. attribute:: session
+
+      Session id.
+
+   .. attribute:: steps
+
+      Step name mapped to ``{"identity": ..., "hash": ...}``.
+
+   .. attribute:: levels
+
+      Level name mapped to ``{"status": "done" | "failed", "time": ..., ...}``.
+
+   .. attribute:: unavailable
+
+      Level name mapped to the steps that could not run.
+
+   .. attribute:: errors
+
+      Failures, newest last.
+
+
+   .. py:method:: load(path: pathlib.Path, session: str) -> Manifest
+      :classmethod:
+
+
+      Read a manifest, or start an empty one.
+
+
+
+   .. py:method:: save(path: pathlib.Path) -> None
+
+      Write the manifest atomically.
+
+
+
+   .. py:method:: is_current(step: str, identity: dict[str, Any]) -> bool
+
+      Whether the stored outputs of a step were made by this identity (or none exist).
+
+
+
+   .. py:method:: record_identity(step: str, identity: dict[str, Any]) -> None
+
+      Remember the identity now producing a step's outputs.
+
+
+
+   .. py:method:: add_error(where: str, error: BaseException) -> None
+
+      Log a failure.
+
+
+
+.. py:class:: Claim
+
+   Exclusive right of one process to work on a session.
+
+   .. attribute:: path
+
+      Claim file.
+
+   .. attribute:: host
+
+      Host name of the owner.
+
+   .. attribute:: pid
+
+      Process id of the owner.
+
+
+   .. py:method:: acquire(path: pathlib.Path, stale_s: float) -> Claim | None
+      :classmethod:
+
+
+      Claim a session, taking over a dead or silent owner's claim.
+
+      :param path: Claim file.
+      :param stale_s: Heartbeat age after which a claim is considered abandoned.
+
+      :returns: The claim, or None if a live process holds it.
+
+
+
+   .. py:method:: heartbeat() -> None
+
+      Refresh the claim's heartbeat.
+
+
+
+   .. py:method:: release() -> None
+
+      Give the session back.
+
+
+
+.. py:function:: pause_requested(video_root: pathlib.Path) -> bool
+
+   Whether the operator asked running extractions to stop.
+
+
+.. py:function:: free_gb(path: pathlib.Path) -> float
+
+   Free space of the volume holding ``path``, in GB.
+
+

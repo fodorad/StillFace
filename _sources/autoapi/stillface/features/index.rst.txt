@@ -22,5 +22,6 @@ Submodules
    /autoapi/stillface/features/overlay/index
    /autoapi/stillface/features/run_record/index
    /autoapi/stillface/features/timeline/index
+   /autoapi/stillface/features/video/index
 
 

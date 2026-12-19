@@ -1,0 +1,318 @@
+stillface.features.video.frames
+===============================
+
+.. py:module:: stillface.features.video.frames
+
+.. autoapi-nested-parse::
+
+   Clips, native frames and the nested frame grids every step runs on.
+
+   The processed clips all run at one frame rate (60 fps, 50 fps in a few sessions), but the
+   camcorders recorded fewer real frames (window 50p, door 25i), so the processed clip repeats
+   some frames. A clip's :class:`FrameMap` finds the native rate from that repetition pattern
+   and maps every processed frame index to its *canonical* frame: the first frame of its run of
+   repeats. Every value is computed and stored once per canonical frame.
+
+   The levels form nested grids over the processed index: ``2hz`` = every 30th frame (60 fps)
+   ⊂ ``10hz`` = every 6th ⊂ ``native`` = every canonical frame. Mapping a grid to canonical
+   frames keeps the nesting, so densifying only adds frames.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.frames.logger
+   stillface.features.video.frames.NATIVE
+   stillface.features.video.frames.CANDIDATE_RATES
+   stillface.features.video.frames.NOMINAL_RATES
+   stillface.features.video.frames.MIN_CONTRAST
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.frames.Clip
+   stillface.features.video.frames.FrameMap
+   stillface.features.video.frames.FrameSource
+   stillface.features.video.frames.TorchcodecSource
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.frames.discover_clips
+   stillface.features.video.frames.fit_native_rate
+   stillface.features.video.frames.grey_diffs
+   stillface.features.video.frames.build_frame_map
+   stillface.features.video.frames.nominal_rate
+   stillface.features.video.frames.save_frame_map
+   stillface.features.video.frames.load_frame_map
+   stillface.features.video.frames.warm_file_cache
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: NATIVE
+   :type:  str
+   :value: 'native'
+
+
+   every canonical frame.
+
+   :type: Name of the densest level
+
+.. py:data:: CANDIDATE_RATES
+   :type:  tuple[float, ...]
+   :value: (25.0, 30.0, 50.0)
+
+
+   Native frame rates tried below the processed rate (door camcorder 25i, window 50p).
+
+.. py:data:: NOMINAL_RATES
+   :type:  tuple[float, ...]
+   :value: (50.0, 60.0)
+
+
+   Frame rates the processed clips were normalized to; a decoder's average rate (e.g. 59.965
+   for a variable-rate phone recording) is snapped to the nearest of them.
+
+.. py:data:: MIN_CONTRAST
+   :type:  float
+   :value: 1.6
+
+
+   Minimum ratio of the mean change of new frames to that of predicted repeats for a native
+   rate to be accepted; below it every processed frame counts as real.
+
+.. py:class:: Clip
+
+   One camera's clip of one phase.
+
+   .. attribute:: session
+
+      Session id.
+
+   .. attribute:: camera
+
+      Camera name.
+
+   .. attribute:: phase
+
+      Phase name.
+
+   .. attribute:: path
+
+      Processed clip.
+
+
+   .. py:property:: key
+      :type: str
+
+
+      ``<camera>_<phase>``, the clip's name in every output folder.
+
+
+.. py:function:: discover_clips(paths: stillface.config.DatasetPaths, session: str, skip_baseline_cameras: collections.abc.Sequence[str] = ()) -> list[Clip]
+
+   Existing processed clips of a session, in phase then camera order.
+
+   :param paths: Dataset locations.
+   :param session: Session id.
+   :param skip_baseline_cameras: Cameras left out of the baseline phase.
+
+   :returns: The clips that exist on disk.
+
+
+.. py:class:: FrameMap
+
+   Native frames of one clip.
+
+   .. attribute:: processed_fps
+
+      Frame rate of the processed clip.
+
+   .. attribute:: n_frames
+
+      Number of processed frames.
+
+   .. attribute:: native_fps
+
+      Detected real frame rate (equal to ``processed_fps`` if no repeats).
+
+   .. attribute:: offset
+
+      Phase of the repeat pattern, in processed frames.
+
+   .. attribute:: contrast
+
+      Mean change of new frames over mean change of predicted repeats (1.0 when
+      no pattern was fitted).
+
+
+   .. py:method:: native_index() -> numpy.ndarray
+
+      Native frame number of every processed frame, shape ``(n_frames,)``.
+
+
+
+   .. py:method:: canonical() -> numpy.ndarray
+
+      Canonical (first repeated) processed index of every processed frame.
+
+
+
+   .. py:method:: level_frames(level: str, grid: stillface.features.video.config.GridConfig) -> numpy.ndarray
+
+      Sorted canonical frames of a level.
+
+      :param level: A name of ``grid.levels`` or :data:`NATIVE`.
+      :param grid: Grid configuration.
+
+      :returns: Unique canonical processed indices, ascending.
+
+      :raises ValueError: If the level is unknown or its rate does not divide the clip's rate.
+
+
+
+   .. py:method:: to_dict() -> dict[str, float | int]
+
+      JSON-ready form.
+
+
+
+   .. py:method:: from_dict(data: dict[str, float | int]) -> FrameMap
+      :classmethod:
+
+
+      Inverse of :meth:`to_dict`.
+
+
+
+.. py:function:: fit_native_rate(diffs: numpy.ndarray, processed_fps: float, candidates: collections.abc.Sequence[float] = CANDIDATE_RATES, min_contrast: float = MIN_CONTRAST, offset_step: float = 0.1) -> tuple[float, float, float]
+
+   Find the native rate and phase whose repeat pattern best explains the frame changes.
+
+   For a candidate rate ``r`` and offset ``o``, processed frame ``i`` shows native frame
+   ``floor((i + o) * r / fps)``; frames whose native number equals their predecessor's are
+   predicted repeats. The score is the mean change of predicted new frames divided by the
+   mean change of predicted repeats; a wrong rate or phase mixes the two and lowers it.
+
+   :param diffs: Mean absolute grey change from each frame to the next, shape ``(n - 1,)``.
+   :param processed_fps: Rate of the processed clip.
+   :param candidates: Native rates to try (only those below ``processed_fps``).
+   :param min_contrast: Minimum score to accept a rate.
+   :param offset_step: Resolution of the phase search, in processed frames.
+
+   :returns: ``(native_fps, offset, contrast)``; ``(processed_fps, 0.0, best score or 1.0)`` when
+             no candidate reaches ``min_contrast``.
+
+
+.. py:function:: grey_diffs(path: pathlib.Path, size: tuple[int, int], max_frames: int) -> numpy.ndarray
+
+   Mean absolute grey change between consecutive frames, on a downscaled decode.
+
+   Only the start of the clip is read: a camcorder's repeat pattern is constant over a clip.
+
+   :param path: Video file.
+   :param size: ``(width, height)`` of the downscaled grey frames.
+   :param max_frames: Frames decoded at most.
+
+   :returns: Float array of length ``min(n_frames, max_frames) - 1``.
+
+
+.. py:function:: build_frame_map(path: pathlib.Path, grid: stillface.features.video.config.GridConfig, source: FrameSource) -> FrameMap
+
+   Measure a clip and detect its native frames.
+
+   :param path: Processed clip.
+   :param grid: Grid configuration (downscale size, frames read for the fit).
+   :param source: Frame source whose decoded frame count is authoritative (container headers
+                  can disagree by a few frames).
+
+   :returns: The clip's frame map.
+
+
+.. py:function:: nominal_rate(measured: float, tolerance: float = 0.01) -> float
+
+   Snap a measured average frame rate to the processed clips' nominal rate.
+
+   :raises ValueError: If no nominal rate is within ``tolerance`` (relative).
+
+
+.. py:function:: save_frame_map(frame_map: FrameMap, path: pathlib.Path) -> None
+
+   Write a frame map as JSON (atomic).
+
+
+.. py:function:: load_frame_map(path: pathlib.Path) -> FrameMap
+
+   Read a frame map written by :func:`save_frame_map`.
+
+
+.. py:class:: FrameSource
+
+   Bases: :py:obj:`Protocol`
+
+
+   Decodes chosen frames of a clip.
+
+
+   .. py:method:: count(path: pathlib.Path) -> tuple[float, int]
+
+      Frame rate and number of decodable frames of a clip.
+
+
+
+   .. py:method:: read(path: pathlib.Path, indices: collections.abc.Sequence[int]) -> collections.abc.Iterator[tuple[int, numpy.ndarray]]
+
+      Yield ``(index, RGB uint8 frame of shape (H, W, 3))`` for ascending ``indices``.
+
+
+
+.. py:class:: TorchcodecSource(batch: int = 32, keep: int = 2)
+
+   Frame source on torchcodec (exact frame indices, batched seeks).
+
+   One decoder is kept per clip (exact seek mode scans the whole file when it opens, which is
+   slow on the USB disk), and FFmpeg picks its own thread count; both leave the decoded pixels
+   unchanged (checked bit for bit).
+
+   .. attribute:: batch
+
+      Frames decoded per torchcodec call.
+
+   .. attribute:: keep
+
+      Decoders kept open (most recently used clips).
+
+
+   .. py:method:: count(path: pathlib.Path) -> tuple[float, int]
+
+      Average frame rate and exact frame count (exact seek mode scans the file).
+
+
+
+   .. py:method:: read(path: pathlib.Path, indices: collections.abc.Sequence[int]) -> collections.abc.Iterator[tuple[int, numpy.ndarray]]
+
+      Yield the requested frames as RGB uint8 ``(H, W, 3)`` arrays.
+
+
+
+.. py:function:: warm_file_cache(path: pathlib.Path, block: int = 16 << 20) -> None
+
+   Read a file once so the operating system caches it (the next clip, while this one runs).
+
+   :param path: File to read.
+   :param block: Read size in bytes.
+
+

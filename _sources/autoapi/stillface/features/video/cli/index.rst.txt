@@ -1,0 +1,134 @@
+stillface.features.video.cli
+============================
+
+.. py:module:: stillface.features.video.cli
+
+.. autoapi-nested-parse::
+
+   ``stillface video …`` subcommands: the resumable run, its status and pause control.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.cli.logger
+   stillface.features.video.cli.ModelsFactory
+   stillface.features.video.cli.SourceFactory
+   stillface.features.video.cli.EXIT_PAUSED
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.cli.add_video_parser
+   stillface.features.video.cli.analysed_sessions
+   stillface.features.video.cli.ordered_sessions
+   stillface.features.video.cli.status_rows
+   stillface.features.video.cli.summarize
+   stillface.features.video.cli.supervise
+   stillface.features.video.cli.derive
+   stillface.features.video.cli.run_video
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: ModelsFactory
+
+   Builds the model steps from the config (the real adapters, or fakes in tests).
+
+.. py:data:: SourceFactory
+
+   Builds the frame decoder.
+
+.. py:function:: add_video_parser(groups: argparse._SubParsersAction) -> None
+
+   Register the ``video`` command group.
+
+   :param groups: Sub-parser collection of the top-level parser.
+
+
+.. py:function:: analysed_sessions(paths: stillface.config.DatasetPaths, column: str) -> list[str]
+
+   Sessions flagged for analysis in the metadata (all session folders if no metadata).
+
+   :param paths: Dataset locations.
+   :param column: Metadata flag column.
+
+   :returns: Sorted session ids.
+
+
+.. py:function:: ordered_sessions(paths: stillface.config.DatasetPaths, config: stillface.features.video.config.VideoConfig, sessions: collections.abc.Sequence[str] | None) -> list[str]
+
+   Explicit sessions as given, else every analysed session in the stratified order.
+
+
+.. py:function:: status_rows(video_root: pathlib.Path, sessions: collections.abc.Sequence[str], level: str) -> list[dict[str, object]]
+
+   Per-session state at a level, from the manifests and claims.
+
+   :param video_root: Video output root.
+   :param sessions: Sessions in processing order.
+   :param level: Level name.
+
+   :returns: ``session``, ``status`` (done / failed / running / pending),
+             ``seconds``, ``unavailable``, ``errors``.
+   :rtype: One row per session
+
+
+.. py:function:: summarize(rows: collections.abc.Sequence[dict[str, object]]) -> str
+
+   One-line progress summary with an ETA from the finished sessions' durations.
+
+
+.. py:data:: EXIT_PAUSED
+   :type:  int
+   :value: 3
+
+
+   Exit code of a run stopped by a pause request.
+
+.. py:function:: supervise(args: argparse.Namespace, paths: stillface.config.DatasetPaths, launch: collections.abc.Callable[[list[str]], int] | None = None, sleep: collections.abc.Callable[[float], None] | None = None) -> int
+
+   Keep the extraction going: restart ``video run`` after a crash or an out-of-memory kill.
+
+   The run itself is resumable, so a restart only loses the chunk in progress. The loop
+   ends when a run finishes every session (exit 0), when it was paused (exit 3), or after
+   ``--max-restarts`` restarts.
+
+   :param args: Parsed ``supervise`` arguments.
+   :param paths: Dataset locations.
+   :param launch: Runs one ``video run`` command line and returns its exit code (a subprocess
+                  by default; replaceable in tests).
+   :param sleep: Waits between restarts (``time.sleep`` by default).
+
+   :returns: The exit code of the last run.
+
+
+.. py:function:: derive(paths: stillface.config.DatasetPaths, config: stillface.features.video.config.VideoConfig, sessions: collections.abc.Sequence[str], level: str) -> int
+
+   Rebuild ``derived/signals_<level>.parquet`` of every session finished at a level.
+
+   :returns: 0, or 1 if a session failed (logged; the others are still written).
+
+
+.. py:function:: run_video(args: argparse.Namespace, paths: stillface.config.DatasetPaths, models_factory: ModelsFactory | None = None, source_factory: SourceFactory | None = None) -> int
+
+   Run a ``video`` subcommand.
+
+   :param args: Parsed arguments.
+   :param paths: Dataset locations.
+   :param models_factory: Builds the model steps; the real registry if None.
+   :param source_factory: Builds the frame decoder; torchcodec if None.
+
+   :returns: 0 when every session is done, 3 when paused, 1 otherwise.
+   :rtype: Process exit code
+
+

@@ -1,0 +1,247 @@
+stillface.features.video.extract
+================================
+
+.. py:module:: stillface.features.video.extract
+
+.. autoapi-nested-parse::
+
+   The resumable extraction: session by session, clip by clip, chunk by chunk.
+
+   For one session and level:
+
+   1. The session is claimed (several processes or machines never work on the same session).
+   2. Steps whose identity (model, weights, adapter version, config section) changed are
+      retired to ``stale/`` together with every step that depends on them.
+   3. For every clip, the anchor steps run on the whole anchor grid first; then the level's
+      canonical frames that any available step is missing are decoded chunk by chunk, and each
+      step runs on the frames it is missing, reading the records of the steps it requires.
+   4. After every chunk the claim's heartbeat is refreshed and a pause request is honoured.
+   5. The session is marked done for the level (with the steps that were unavailable), and the
+      optional ``after_session`` hook (the derived layer) runs.
+
+   A failing clip is recorded and the next clip runs; the session is then marked failed and the
+   next run retries only what is missing.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.extract.logger
+   stillface.features.video.extract.DONE
+   stillface.features.video.extract.FAILED
+   stillface.features.video.extract.BUSY
+   stillface.features.video.extract.PAUSED
+   stillface.features.video.extract.NO_SPACE
+   stillface.features.video.extract.SETUPS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.extract.SessionResult
+   stillface.features.video.extract.Extractor
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.extract.camera_setup
+   stillface.features.video.extract.session_order
+   stillface.features.video.extract.unavailable_inputs
+   stillface.features.video.extract.nearest_anchor
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: DONE
+   :type:  str
+   :value: 'done'
+
+
+   finished.
+
+   :type: Session status
+
+.. py:data:: FAILED
+   :type:  str
+   :value: 'failed'
+
+
+   a step failed.
+
+   :type: Session status
+
+.. py:data:: BUSY
+   :type:  str
+   :value: 'busy'
+
+
+   locked by another run.
+
+   :type: Session status
+
+.. py:data:: PAUSED
+   :type:  str
+   :value: 'paused'
+
+
+   a pause was requested.
+
+   :type: Session status
+
+.. py:data:: NO_SPACE
+   :type:  str
+   :value: 'no_space'
+
+
+   not enough free disk space.
+
+   :type: Session status
+
+.. py:data:: SETUPS
+   :type:  dict[frozenset[str], str]
+
+   Camera setup strata of the session order.
+
+.. py:function:: camera_setup(clips: collections.abc.Sequence[stillface.features.video.frames.Clip]) -> str
+
+   Stratum of a session from the cameras of its clips (split windows count as window).
+
+
+.. py:function:: session_order(setups: dict[str, str], first: collections.abc.Sequence[str], seed: int) -> list[str]
+
+   Processing order: ``first`` sessions, then the strata shuffled and interleaved.
+
+   Interleaving round-robin over the shuffled strata makes every prefix of the order a
+   roughly stratified sample of the camera setups.
+
+   :param setups: Session id mapped to its camera setup.
+   :param first: Sessions processed first (if present).
+   :param seed: Shuffle seed.
+
+   :returns: Every session of ``setups`` exactly once.
+
+
+.. py:class:: SessionResult
+
+   Outcome of one session run.
+
+   .. attribute:: session
+
+      Session id.
+
+   .. attribute:: status
+
+      One of done, failed, busy, paused, no_space.
+
+   .. attribute:: computed
+
+      Frames computed per step in this run.
+
+   .. attribute:: unavailable
+
+      Steps that could not run.
+
+   .. attribute:: seconds
+
+      Wall time.
+
+
+.. py:class:: Extractor(paths: stillface.config.DatasetPaths, video_root: pathlib.Path, config: stillface.features.video.config.VideoConfig, models: collections.abc.Sequence[stillface.features.video.models.FrameModel], source: stillface.features.video.frames.FrameSource, git_sha: str | None = None, after_session: collections.abc.Callable[[str], None] | None = None)
+
+   Runs model steps over sessions, resumably.
+
+   .. attribute:: paths
+
+      Dataset locations.
+
+   .. attribute:: video_root
+
+      Output root (``DB_PROCESSED/<dataset>/video``).
+
+   .. attribute:: config
+
+      Video configuration.
+
+   .. attribute:: models
+
+      Model steps.
+
+   .. attribute:: source
+
+      Frame decoder.
+
+   .. attribute:: git_sha
+
+      Code version recorded with each finished level.
+
+   .. attribute:: after_session
+
+      Called with the session id after it finished a level (the derived
+      layer).
+
+
+   .. py:method:: identity(model: stillface.features.video.models.FrameModel) -> dict[str, Any]
+
+      A step's identity including its config section hash.
+
+
+
+   .. py:method:: clips(session: str) -> list[stillface.features.video.frames.Clip]
+
+      Clips processed for a session.
+
+
+
+   .. py:method:: run(level: str, sessions: collections.abc.Sequence[str]) -> list[SessionResult]
+
+      Process sessions in order until all are done, a pause is requested or space runs out.
+
+      :param level: Level name or ``native``.
+      :param sessions: Sessions in processing order.
+
+      Sessions that failed are retried once at the end of the pass (a transient error, such as
+      a decoder hiccup or a step fixed while the run was going, should not wait for the next
+      pass).
+
+      :returns: One result per session attempt.
+
+
+
+   .. py:method:: is_complete(session: str, level: str) -> bool
+
+      Whether a session needs no work at a level with the current models.
+
+
+
+   .. py:method:: run_session(session: str, level: str) -> SessionResult
+
+      Bring one session to a level (see the module docstring).
+
+
+
+.. py:function:: unavailable_inputs(model: stillface.features.video.models.FrameModel, unavailable: collections.abc.Sequence[str]) -> list[str]
+
+   Required steps of a model that cannot run.
+
+
+.. py:function:: nearest_anchor(anchors: numpy.ndarray, frames: numpy.ndarray) -> numpy.ndarray
+
+   The anchor at or before each frame, else the first anchor after it.
+
+   :param anchors: Ascending anchor frame indices (non-empty).
+   :param frames: Frame indices.
+
+   :returns: The chosen anchor of each frame.
+
+

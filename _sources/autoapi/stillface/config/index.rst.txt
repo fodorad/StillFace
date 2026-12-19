@@ -183,6 +183,15 @@ Module Contents
       Dataset-level audio tables (inventory, QC summary, listening list).
 
 
+   .. py:property:: video_dir
+      :type: pathlib.Path
+
+
+      sessions, dataset tables, logs.
+
+      :type: Video extraction outputs (gaze, head pose, VFOA)
+
+
    .. py:property:: thumbnails_dir
       :type: pathlib.Path
 

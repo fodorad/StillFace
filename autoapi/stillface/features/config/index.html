@@ -278,6 +278,20 @@
 <li class="toctree-l4"><a class="reference internal" href="../overlay/index.html">stillface.features.overlay</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../run_record/index.html">stillface.features.run_record</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../timeline/index.html">stillface.features.timeline</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../video/index.html">stillface.features.video</a><input aria-label="Toggle navigation of stillface.features.video" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../video/adapters/index.html">stillface.features.video.adapters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/cli/index.html">stillface.features.video.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/config/index.html">stillface.features.video.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/extract/index.html">stillface.features.video.extract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/frames/index.html">stillface.features.video.frames</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/geometry/index.html">stillface.features.video.geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/registry/index.html">stillface.features.video.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/signals/index.html">stillface.features.video.signals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/store/index.html">stillface.features.video.store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../video/vfoa/index.html">stillface.features.video.vfoa</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -345,6 +359,9 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.config.load_config" title="stillface.features.config.load_config"><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_config</span></code></a>(→ T)</p></td>
 <td><p>Load a configuration dataclass from a TOML file.</p></td>
 </tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.config.config_from_dict" title="stillface.features.config.config_from_dict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">config_from_dict</span></code></a>(→ T)</p></td>
+<td><p>Build a configuration dataclass from already parsed TOML data.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -382,6 +399,30 @@ keys take the dataclass defaults. Supported field types are <code class="docutil
 <li><p><strong>FileNotFoundError</strong> – If <code class="docutils literal notranslate"><span class="pre">path</span></code> does not exist.</p></li>
 <li><p><a class="reference internal" href="#stillface.features.config.ConfigError" title="stillface.features.config.ConfigError"><strong>ConfigError</strong></a> – If the content is invalid.</p></li>
 </ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.config.config_from_dict">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.config.</span></span><span class="sig-name descname"><span class="pre">config_from_dict</span></span><span class="sig-paren">[</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em><span class="sig-paren">]</span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cls</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><span class="pre">T</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">supported_version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'config'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">T</span></span></span><a class="reference internal" href="../../../../_modules/stillface/features/config.html#config_from_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.config.config_from_dict" title="Link to this definition">¶</a></dt>
+<dd><p>Build a configuration dataclass from already parsed TOML data.</p>
+<p>Same rules as <a class="reference internal" href="#stillface.features.config.load_config" title="stillface.features.config.load_config"><code class="xref py py-func docutils literal notranslate"><span class="pre">load_config()</span></code></a>; useful when a caller handles some free-form tables
+itself before building the typed rest.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> – Parsed TOML table.</p></li>
+<li><p><strong>cls</strong> – Configuration dataclass to build.</p></li>
+<li><p><strong>supported_version</strong> – The only accepted value of the <code class="docutils literal notranslate"><span class="pre">version</span></code> key.</p></li>
+<li><p><strong>source</strong> – Name used in error messages.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The configuration instance.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#stillface.features.config.ConfigError" title="stillface.features.config.ConfigError"><strong>ConfigError</strong></a> – If the content is invalid.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -450,6 +491,7 @@ keys take the dataclass defaults. Supported field types are <code class="docutil
 <li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
 <li><a class="reference internal" href="#stillface.features.config.ConfigError"><code class="docutils literal notranslate"><span class="pre">ConfigError</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.config.load_config"><code class="docutils literal notranslate"><span class="pre">load_config()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.config.config_from_dict"><code class="docutils literal notranslate"><span class="pre">config_from_dict()</span></code></a></li>
 </ul>
 </li>
 </ul>

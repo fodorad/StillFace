@@ -1,0 +1,899 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html">
+        <link rel="canonical" href="https://fodorad.github.io/StillFace/_modules/stillface/features/video/vfoa.html">
+        <link rel="prefetch" href="../../../../_static/logo.svg" as="image">
+
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>stillface.features.video.vfoa - StillFace latest documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">StillFace latest documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../../../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">StillFace latest documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../audio_classes.html">AudioSet classes (AST)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../audio_outputs.html">Audio model outputs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../autoapi/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../autoapi/stillface/index.html">stillface</a><input aria-label="Toggle navigation of stillface" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/cli/index.html">stillface.cli</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/config/index.html">stillface.config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../autoapi/stillface/constants/index.html">stillface.constants</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/index.html">stillface.data_preparation</a><input aria-label="Toggle navigation of stillface.data_preparation" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/cut/index.html">stillface.data_preparation.cut</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/metadata/index.html">stillface.data_preparation.metadata</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/sync/index.html">stillface.data_preparation.sync</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/thumbnails/index.html">stillface.data_preparation.thumbnails</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/video/index.html">stillface.data_preparation.video</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/data_preparation/visualize/index.html">stillface.data_preparation.visualize</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/index.html">stillface.features</a><input aria-label="Toggle navigation of stillface.features" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/index.html">stillface.features.audio</a><input aria-label="Toggle navigation of stillface.features.audio" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/affect/index.html">stillface.features.audio.affect</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/asr/index.html">stillface.features.audio.asr</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/audioset/index.html">stillface.features.audio.audioset</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/chain/index.html">stillface.features.audio.chain</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/cli/index.html">stillface.features.audio.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/config/index.html">stillface.features.audio.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/contract/index.html">stillface.features.audio.contract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/decisions/index.html">stillface.features.audio.decisions</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/export/index.html">stillface.features.audio.export</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/fusion/index.html">stillface.features.audio.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/gating/index.html">stillface.features.audio.gating</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/infer/index.html">stillface.features.audio.infer</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/inventory/index.html">stillface.features.audio.inventory</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/lanes/index.html">stillface.features.audio.lanes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/media/index.html">stillface.features.audio.media</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/models/index.html">stillface.features.audio.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/mother/index.html">stillface.features.audio.mother</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/mother_docs/index.html">stillface.features.audio.mother_docs</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/prepare/index.html">stillface.features.audio.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/prosody/index.html">stillface.features.audio.prosody</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/provenance/index.html">stillface.features.audio.provenance</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/registry/index.html">stillface.features.audio.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/roles/index.html">stillface.features.audio.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/smoke/index.html">stillface.features.audio.smoke</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/subprocess_adapter/index.html">stillface.features.audio.subprocess_adapter</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/textgrid/index.html">stillface.features.audio.textgrid</a></li>
+<li class="toctree-l5 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/index.html">stillface.features.audio.workers</a><input aria-label="Toggle navigation of stillface.features.audio.workers" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/addressee/index.html">stillface.features.audio.workers.addressee</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/ast_audioset/index.html">stillface.features.audio.workers.ast_audioset</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/audeering/index.html">stillface.features.audio.workers.audeering</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/base/index.html">stillface.features.audio.workers.base</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/crisperwhisper/index.html">stillface.features.audio.workers.crisperwhisper</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/emotion2vec/index.html">stillface.features.audio.workers.emotion2vec</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/littlebeats/index.html">stillface.features.audio.workers.littlebeats</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/mfa/index.html">stillface.features.audio.workers.mfa</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/pyannote_worker/index.html">stillface.features.audio.workers.pyannote_worker</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/silero/index.html">stillface.features.audio.workers.silero</a></li>
+<li class="toctree-l6"><a class="reference internal" href="../../../../autoapi/stillface/features/audio/workers/vtc/index.html">stillface.features.audio.workers.vtc</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/config/index.html">stillface.features.config</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/index.html">stillface.features.gaze</a><input aria-label="Toggle navigation of stillface.features.gaze" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/classes/index.html">stillface.features.gaze.classes</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/config/index.html">stillface.features.gaze.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/estimator/index.html">stillface.features.gaze.estimator</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/exordium_heads/index.html">stillface.features.gaze.exordium_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/fusion/index.html">stillface.features.gaze.fusion</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/gdino_heads/index.html">stillface.features.gaze.gdino_heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/heads/index.html">stillface.features.gaze.heads</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/pilot/index.html">stillface.features.gaze.pilot</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/pipeline/index.html">stillface.features.gaze.pipeline</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/prepare/index.html">stillface.features.gaze.prepare</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/roles/index.html">stillface.features.gaze.roles</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/runner/index.html">stillface.features.gaze.runner</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/gaze/tracking/index.html">stillface.features.gaze.tracking</a></li>
+</ul>
+</li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/io/index.html">stillface.features.io</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/overlay/index.html">stillface.features.overlay</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/run_record/index.html">stillface.features.run_record</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../../autoapi/stillface/features/timeline/index.html">stillface.features.timeline</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../../autoapi/stillface/features/video/index.html">stillface.features.video</a><input aria-label="Toggle navigation of stillface.features.video" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/adapters/index.html">stillface.features.video.adapters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/cli/index.html">stillface.features.video.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/config/index.html">stillface.features.video.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/extract/index.html">stillface.features.video.extract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/frames/index.html">stillface.features.video.frames</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/geometry/index.html">stillface.features.video.geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/registry/index.html">stillface.features.video.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/signals/index.html">stillface.features.video.signals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/store/index.html">stillface.features.video.store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/vfoa/index.html">stillface.features.video.vfoa</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for stillface.features.video.vfoa</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Derived layer: per-camera visual focus of attention, reliability, fusion and head speed.</span>
+
+<span class="sd">Everything here is recomputed from the raw per-frame records, so it can change (thresholds,</span>
+<span class="sd">rules) without touching the model outputs, and a densified run simply yields more rows.</span>
+
+<span class="sd">Classes (the agreed scheme, 2026-12-01):</span>
+
+<span class="sd">* baby: ``mother_face`` / ``mother_hand`` / ``environment`` / ``not_codable``;</span>
+<span class="sd">* mother: ``baby`` / ``environment`` / ``not_codable``;</span>
+<span class="sd">* ``mother_hand`` only from the baby camera (the side cameras rarely see the hands).</span>
+
+<span class="sd">Per-camera rules (θ = ``angle_deg``):</span>
+
+<span class="sd">* **The looker's close camera** (baby camera for the baby, mother camera for the mother; it</span>
+<span class="sd">  sits next to the partner's head): partner face if the eyes (L2CS) or, without a face, the</span>
+<span class="sd">  head (6DRepNet360) point within θ of the camera, or the Gaze-LLE peak is on the partner's</span>
+<span class="sd">  head; the mother's hand if the peak is in one of her hand boxes; else environment.</span>
+<span class="sd">* **Other cameras**: partner face if the Gaze-LLE peak (argmax, not the heatmap mass, which</span>
+<span class="sd">  saturates when the partner fills the view) lies in the partner's head box (+ margin) with</span>
+<span class="sd">  in/out above its threshold; else environment.</span>
+<span class="sd">* **Not codable**: no head of the looker, both eyes closed (BlinkCNN), or the camera moving.</span>
+
+<span class="sd">Fusion: each camera's label votes with its reliability (head found, face found, head size,</span>
+<span class="sd">Gaze-LLE in/out, camera steady) times a prior for the looker's close camera; the label with</span>
+<span class="sd">the largest weight wins, with its weight share (``agreement``) and the number of voting</span>
+<span class="sd">cameras.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">ROLES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"mother"</span><span class="p">,</span> <span class="s2">"baby"</span><span class="p">)</span>
+<span class="sd">"""Roles."""</span>
+
+<span class="n">PARTNER</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mother"</span><span class="p">:</span> <span class="s2">"baby"</span><span class="p">,</span> <span class="s2">"baby"</span><span class="p">:</span> <span class="s2">"mother"</span><span class="p">}</span>
+<span class="sd">"""Partner of each role."""</span>
+
+<span class="n">CLOSE_CAMERA</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"baby"</span><span class="p">:</span> <span class="s2">"baby"</span><span class="p">,</span> <span class="s2">"mother"</span><span class="p">:</span> <span class="s2">"mother"</span><span class="p">}</span>
+<span class="sd">"""The close camera of each looker: the phone filming them, placed beside the partner's head."""</span>
+
+<span class="n">FACE_CLASS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"baby"</span><span class="p">:</span> <span class="s2">"mother_face"</span><span class="p">,</span> <span class="s2">"mother"</span><span class="p">:</span> <span class="s2">"baby"</span><span class="p">}</span>
+<span class="sd">"""Label of looking at the partner's face, by looker."""</span>
+
+<span class="n">HAND</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mother_hand"</span>
+<span class="sd">"""Label of the baby looking at the mother's hand."""</span>
+
+<span class="n">ENVIRONMENT</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"environment"</span>
+<span class="sd">"""Label of looking anywhere else."""</span>
+
+<span class="n">NOT_CODABLE</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"not_codable"</span>
+<span class="sd">"""Label when the gaze cannot be judged."""</span>
+
+<span class="n">LABELS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"baby"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"mother_face"</span><span class="p">,</span> <span class="n">HAND</span><span class="p">,</span> <span class="n">ENVIRONMENT</span><span class="p">,</span> <span class="n">NOT_CODABLE</span><span class="p">),</span>
+    <span class="s2">"mother"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"baby"</span><span class="p">,</span> <span class="n">ENVIRONMENT</span><span class="p">,</span> <span class="n">NOT_CODABLE</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="sd">"""Labels per looker."""</span>
+
+
+<div class="viewcode-block" id="VfoaConfig">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.VfoaConfig">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VfoaConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Thresholds of the rules.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        angle_deg: Gaze (or head) direction within this angle of the camera counts as looking</span>
+<span class="sd">            into the close camera.</span>
+<span class="sd">        inout: Minimum Gaze-LLE in-frame probability for a peak to count.</span>
+<span class="sd">        head_margin: Partner head box enlargement for the peak test (share of its size).</span>
+<span class="sd">        hand_margin: Hand box enlargement for the peak test.</span>
+<span class="sd">        closed: BlinkCNN closure probability of a closed eye (its fitted threshold).</span>
+<span class="sd">        min_eye_span: Smallest eye span (corner to corner, pixels) whose closure is trusted;</span>
+<span class="sd">            tiny eyes in the side views give unreliable crops.</span>
+<span class="sd">        close_prior: Vote weight factor of the looker's close camera.</span>
+<span class="sd">        move_px: Background shift against the nearest anchor frame (1920-px units) that marks a</span>
+<span class="sd">            camera as moving: camcorders.</span>
+<span class="sd">        move_px_close: The same for the phones (the person fills the view).</span>
+<span class="sd">        move_window_s: Moving samples are widened by this much on both sides.</span>
+<span class="sd">        min_head_px: Head width giving full reliability; smaller heads weigh less.</span>
+<span class="sd">        min_partner_head: On a close phone the partner counts only if its head is at least this</span>
+<span class="sd">            share of the owner's (frame value, else the clip median): a doll or a person in the</span>
+<span class="sd">            background is smaller (the probe rule).</span>
+<span class="sd">        down_extra_deg: On the mother phone the baby sits below the lens: the mother's gaze may</span>
+<span class="sd">            point this much further down than ``angle_deg`` and still be on the baby.</span>
+<span class="sd">        side_head_gate_deg: On other cameras a Gaze-LLE peak on the partner counts only if the</span>
+<span class="sd">            looker's head (6DRepNet360, image-plane facing direction) is within this angle of</span>
+<span class="sd">            the direction to the partner; skipped when the head faces the camera.</span>
+<span class="sd">        smooth_s: Width of the centred majority filter over codable labels (seconds); single</span>
+<span class="sd">            samples that flip around a threshold (the 20 deg angle, the head-box edge) are</span>
+<span class="sd">            replaced by the surrounding majority. 0 switches it off.</span>
+<span class="sd">    """</span>
+
+    <span class="n">angle_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">20.0</span>
+    <span class="n">inout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
+    <span class="n">head_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span>
+    <span class="n">hand_margin</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.25</span>
+    <span class="n">closed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.53</span>
+    <span class="n">min_eye_span</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span>
+    <span class="n">close_prior</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span>
+    <span class="n">move_px</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span>
+    <span class="n">move_px_close</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span>
+    <span class="n">move_window_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">min_head_px</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">80.0</span>
+    <span class="n">smooth_s</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.5</span>
+    <span class="n">min_partner_head</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.7</span>
+    <span class="n">down_extra_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">30.0</span>
+    <span class="n">side_head_gate_deg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">75.0</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_grow</span><span class="p">(</span><span class="n">box</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">margin</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Enlarge ``(n, 4)`` boxes about their centres."""</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">margin</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="p">(</span><span class="n">box</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">-</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">margin</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">box</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">w</span><span class="p">,</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">h</span><span class="p">,</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">w</span><span class="p">,</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="n">h</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_inside</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether points lie in ``(n, 4)`` boxes (False for NaN)."""</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y</span> <span class="o">&gt;=</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="n">box</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">])</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_boxes</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Stacked ``(n, 4)`` boxes from a column of 4-lists (NaN rows for missing)."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="mi">4</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_vectors</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">width</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">==</span> <span class="n">width</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+
+<div class="viewcode-block" id="gaze_vector">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.gaze_vector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gaze_vector</span><span class="p">(</span><span class="n">yaw_deg</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">pitch_deg</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""L2CS gaze angles as unit vectors in camera coordinates.</span>
+
+<span class="sd">    z points forward from the camera; yaw = pitch = 0 looks straight back into the camera.</span>
+<span class="sd">    """</span>
+    <span class="n">yaw</span><span class="p">,</span> <span class="n">pitch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">yaw_deg</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">pitch_deg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">pitch</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">yaw</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">pitch</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">pitch</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">yaw</span><span class="p">)]</span></div>
+
+
+
+<div class="viewcode-block" id="angle_to_camera">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.angle_to_camera">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">angle_to_camera</span><span class="p">(</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">centre_x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">centre_y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Angle (degrees) between a direction leaving the face and the line to the camera.</span>
+
+<span class="sd">    The camera is a pinhole with focal length = image width (the phones' approximate field of</span>
+<span class="sd">    view).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        direction: ``(n, 3)`` unit vectors in camera coordinates.</span>
+<span class="sd">        centre_x: Face centre x in pixels.</span>
+<span class="sd">        centre_y: Face centre y in pixels.</span>
+<span class="sd">        width: Image width.</span>
+<span class="sd">        height: Image height.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``(n,)`` angles; NaN where inputs are missing.</span>
+<span class="sd">    """</span>
+    <span class="n">ray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">centre_x</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">,</span> <span class="p">(</span><span class="n">centre_y</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">centre_x</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">to_camera</span> <span class="o">=</span> <span class="o">-</span><span class="n">ray</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">ray</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">cosine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span> <span class="n">direction</span><span class="p">,</span> <span class="n">to_camera</span><span class="p">),</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">cosine</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="cone_angles">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.cone_angles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cone_angles</span><span class="p">(</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">centre_x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">centre_y</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Horizontal and vertical angle (degrees) of a direction relative to the line to the camera.</span>
+
+<span class="sd">    Horizontal: signed angle in the x-z plane; vertical: elevation of the direction minus the</span>
+<span class="sd">    elevation of the camera line (negative = below the camera). Camera coordinates: x right,</span>
+<span class="sd">    y down, z forward from the camera; the pinhole has focal length = image width.</span>
+<span class="sd">    """</span>
+    <span class="n">ray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span>
+        <span class="p">(</span><span class="n">centre_x</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">,</span> <span class="p">(</span><span class="n">centre_y</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">width</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">centre_x</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">to_camera</span> <span class="o">=</span> <span class="o">-</span><span class="n">ray</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">ray</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">heading</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">elevation</span><span class="p">(</span><span class="n">v</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="o">-</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">v</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">v</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])))</span>
+
+    <span class="n">horizontal</span> <span class="o">=</span> <span class="p">(</span><span class="n">heading</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span> <span class="o">-</span> <span class="n">heading</span><span class="p">(</span><span class="n">to_camera</span><span class="p">)</span> <span class="o">+</span> <span class="mf">180.0</span><span class="p">)</span> <span class="o">%</span> <span class="mf">360.0</span> <span class="o">-</span> <span class="mf">180.0</span>
+    <span class="k">return</span> <span class="n">horizontal</span><span class="p">,</span> <span class="n">elevation</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span> <span class="o">-</span> <span class="n">elevation</span><span class="p">(</span><span class="n">to_camera</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="head_faces_partner">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.head_faces_partner">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">head_faces_partner</span><span class="p">(</span>
+    <span class="n">facing</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">looker</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">partner</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">max_deg</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether the head's image-plane facing direction points towards the partner.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        facing: ``(n, 3)`` facing directions in camera coordinates (NaN rows: no head pose).</span>
+<span class="sd">        looker: ``(n, 2)`` looker head centres in pixels.</span>
+<span class="sd">        partner: ``(n, 2)`` partner head centres in pixels.</span>
+<span class="sd">        max_deg: Largest accepted angle between the two image-plane directions.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True where the head faces the partner, or where it cannot be judged (no head pose, or</span>
+<span class="sd">        the head faces the camera so its image-plane direction is too short to trust).</span>
+<span class="sd">    """</span>
+    <span class="n">planar</span> <span class="o">=</span> <span class="n">facing</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">length</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">planar</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">towards</span> <span class="o">=</span> <span class="n">partner</span> <span class="o">-</span> <span class="n">looker</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">towards</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">cosine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,ij-&gt;i"</span><span class="p">,</span> <span class="n">planar</span><span class="p">,</span> <span class="n">towards</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">length</span> <span class="o">*</span> <span class="n">distance</span><span class="p">)</span>
+        <span class="n">judged</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">cosine</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">length</span> <span class="o">&gt;=</span> <span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">return</span> <span class="o">~</span><span class="n">judged</span> <span class="o">|</span> <span class="p">(</span><span class="n">cosine</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">max_deg</span><span class="p">)))</span></div>
+
+
+
+<div class="viewcode-block" id="moving_mask">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.moving_mask">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">moving_mask</span><span class="p">(</span>
+    <span class="n">corner</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">threshold</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">window_s</span><span class="p">:</span> <span class="nb">float</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Samples where the camera was moved or zoomed.</span>
+
+<span class="sd">    ``corner`` is the largest image-corner displacement of the background against the nearest</span>
+<span class="sd">    anchor frame (at most 2 s earlier). A sample above ``threshold`` is moving, and so is every</span>
+<span class="sd">    sample within ``window_s`` of it (the anchor frames themselves always give 0).</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">corner</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span>
+    <span class="n">moving</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">times</span><span class="p">[</span><span class="n">base</span><span class="p">]:</span>
+        <span class="n">moving</span> <span class="o">|=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">times</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">window_s</span> <span class="o">+</span> <span class="mf">1e-9</span>
+    <span class="k">return</span> <span class="n">moving</span></div>
+
+
+
+<div class="viewcode-block" id="camera_labels">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.camera_labels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">camera_labels</span><span class="p">(</span>
+    <span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">camera</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">looker</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">VfoaConfig</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per-frame label, reason, reliability and angle of one looker on one camera.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        table: Merged raw records of one clip (columns ``&lt;step&gt;.&lt;key&gt;``), one row per frame,</span>
+<span class="sd">            with ``width``, ``height`` and ``moving`` columns.</span>
+<span class="sd">        camera: Camera name.</span>
+<span class="sd">        looker: ``mother`` or ``baby``.</span>
+<span class="sd">        config: Thresholds.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Columns ``label``, ``reason``, ``reliability``, ``angle``.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"pose.width"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="mf">1920.0</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="s2">"pose.height"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="mf">1080.0</span>
+    <span class="n">partner</span> <span class="o">=</span> <span class="n">PARTNER</span><span class="p">[</span><span class="n">looker</span><span class="p">]</span>
+    <span class="n">head</span> <span class="o">=</span> <span class="n">_boxes</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.head"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)))</span>
+    <span class="n">face</span> <span class="o">=</span> <span class="n">_boxes</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"faces.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.face"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)))</span>
+    <span class="n">partner_head</span> <span class="o">=</span> <span class="n">_grow</span><span class="p">(</span>
+        <span class="n">_boxes</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">partner</span><span class="si">}</span><span class="s2">.head"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">))),</span> <span class="n">config</span><span class="o">.</span><span class="n">head_margin</span>
+    <span class="p">)</span>
+    <span class="n">hands</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">_grow</span><span class="p">(</span>
+            <span class="n">_boxes</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">partner</span><span class="si">}</span><span class="s2">.hand_</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">))),</span> <span class="n">config</span><span class="o">.</span><span class="n">hand_margin</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">peak_x</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gazelle.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.peak_x"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">width</span>
+    <span class="p">)</span>
+    <span class="n">peak_y</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gazelle.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.peak_y"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">height</span>
+    <span class="p">)</span>
+    <span class="n">inout</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gazelle.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.inout"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span>
+        <span class="nb">float</span>
+    <span class="p">)</span>
+    <span class="n">in_frame</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">inout</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">config</span><span class="o">.</span><span class="n">inout</span>
+    <span class="n">on_partner</span> <span class="o">=</span> <span class="n">_inside</span><span class="p">(</span><span class="n">peak_x</span><span class="p">,</span> <span class="n">peak_y</span><span class="p">,</span> <span class="n">partner_head</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">in_frame</span>
+    <span class="n">on_hand</span> <span class="o">=</span> <span class="p">(</span><span class="n">_inside</span><span class="p">(</span><span class="n">peak_x</span><span class="p">,</span> <span class="n">peak_y</span><span class="p">,</span> <span class="n">hands</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">|</span> <span class="n">_inside</span><span class="p">(</span><span class="n">peak_x</span><span class="p">,</span> <span class="n">peak_y</span><span class="p">,</span> <span class="n">hands</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span> <span class="o">&amp;</span> <span class="n">in_frame</span>
+
+    <span class="n">head_ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">head</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">face_ok</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">face</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">centre</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">face_ok</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">face</span><span class="p">,</span> <span class="n">head</span><span class="p">)</span>
+    <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">=</span> <span class="p">(</span><span class="n">centre</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">centre</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="n">centre</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">centre</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">eyes</span> <span class="o">=</span> <span class="n">gaze_vector</span><span class="p">(</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"l2cs.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.gaze_yaw"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"l2cs.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.gaze_pitch"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span>
+            <span class="nb">float</span>
+        <span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">forward</span> <span class="o">=</span> <span class="n">_vectors</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"headpose360.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.forward"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)),</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="n">angle_to_camera</span><span class="p">(</span><span class="n">eyes</span><span class="p">,</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+    <span class="n">head_angle</span> <span class="o">=</span> <span class="n">angle_to_camera</span><span class="p">(</span><span class="o">-</span><span class="n">forward</span><span class="p">,</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">angle</span><span class="p">,</span> <span class="n">head_angle</span><span class="p">)</span>
+    <span class="n">direction</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">eyes</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">eyes</span><span class="p">,</span> <span class="o">-</span><span class="n">forward</span><span class="p">)</span>
+    <span class="n">horizontal</span><span class="p">,</span> <span class="n">vertical</span> <span class="o">=</span> <span class="n">cone_angles</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+
+    <span class="n">closed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blink.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.closed_right"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span>
+            <span class="nb">float</span>
+        <span class="p">),</span>
+        <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blink.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.closed_left"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span>
+            <span class="nb">float</span>
+        <span class="p">),</span>
+    <span class="p">]</span>
+    <span class="n">span</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blink.</span><span class="si">{</span><span class="n">looker</span><span class="si">}</span><span class="s2">.eye_span"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span>
+        <span class="nb">float</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+        <span class="n">eyes_closed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">closed</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">closed</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">span</span> <span class="o">&gt;=</span> <span class="n">config</span><span class="o">.</span><span class="n">min_eye_span</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">looker</span> <span class="o">==</span> <span class="s2">"mother"</span><span class="p">:</span>
+        <span class="n">eyes_closed</span><span class="p">[:]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="kc">False</span>  <span class="c1"># looking down at the baby lowers the lids: BlinkCNN reads it as closed</span>
+        <span class="p">)</span>
+    <span class="n">moving</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="s2">"moving"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="n">label</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">ENVIRONMENT</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">camera</span> <span class="o">==</span> <span class="n">CLOSE_CAMERA</span><span class="p">[</span><span class="n">looker</span><span class="p">]:</span>
+        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">looker</span> <span class="o">==</span> <span class="s2">"mother"</span><span class="p">:</span>
+                <span class="n">into_camera</span> <span class="o">=</span> <span class="p">(</span>
+                    <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">horizontal</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">config</span><span class="o">.</span><span class="n">angle_deg</span><span class="p">)</span>
+                    <span class="o">&amp;</span> <span class="p">(</span><span class="n">vertical</span> <span class="o">&lt;=</span> <span class="n">config</span><span class="o">.</span><span class="n">angle_deg</span><span class="p">)</span>
+                    <span class="o">&amp;</span> <span class="p">(</span><span class="n">vertical</span> <span class="o">&gt;=</span> <span class="o">-</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">angle_deg</span> <span class="o">+</span> <span class="n">config</span><span class="o">.</span><span class="n">down_extra_deg</span><span class="p">))</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">into_camera</span> <span class="o">=</span> <span class="n">angle</span> <span class="o">&lt;=</span> <span class="n">config</span><span class="o">.</span><span class="n">angle_deg</span>
+        <span class="n">label</span><span class="p">[</span><span class="n">into_camera</span> <span class="o">|</span> <span class="n">on_partner</span><span class="p">]</span> <span class="o">=</span> <span class="n">FACE_CLASS</span><span class="p">[</span><span class="n">looker</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">looker</span> <span class="o">==</span> <span class="s2">"baby"</span><span class="p">:</span>
+            <span class="n">label</span><span class="p">[</span><span class="n">on_hand</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">into_camera</span><span class="p">]</span> <span class="o">=</span> <span class="n">HAND</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">partner_centre</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span>
+            <span class="p">(</span><span class="n">partner_head</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">partner_head</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="p">(</span><span class="n">partner_head</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">partner_head</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="n">gate</span> <span class="o">=</span> <span class="n">head_faces_partner</span><span class="p">(</span>
+            <span class="o">-</span><span class="n">forward</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">],</span> <span class="n">partner_centre</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">side_head_gate_deg</span>
+        <span class="p">)</span>
+        <span class="n">label</span><span class="p">[</span><span class="n">on_partner</span> <span class="o">&amp;</span> <span class="n">gate</span><span class="p">]</span> <span class="o">=</span> <span class="n">FACE_CLASS</span><span class="p">[</span><span class="n">looker</span><span class="p">]</span>
+    <span class="n">reason</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">mask</span><span class="p">,</span> <span class="n">why</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">moving</span><span class="p">,</span> <span class="s2">"camera_moving"</span><span class="p">),</span>
+        <span class="p">(</span><span class="n">eyes_closed</span><span class="p">,</span> <span class="s2">"eyes_closed"</span><span class="p">),</span>
+        <span class="p">(</span><span class="o">~</span><span class="n">head_ok</span><span class="p">,</span> <span class="s2">"no_head"</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="n">label</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">NOT_CODABLE</span>
+        <span class="n">reason</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span> <span class="o">=</span> <span class="n">why</span>
+
+    <span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">head_ok</span><span class="p">,</span> <span class="n">head</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">head</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">reliability</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">head_ok</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">face_ok</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="n">config</span><span class="o">.</span><span class="n">min_head_px</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">inout</span><span class="p">),</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">inout</span><span class="p">),</span> <span class="mf">0.5</span><span class="p">)</span>
+        <span class="o">*</span> <span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">close_prior</span> <span class="k">if</span> <span class="n">camera</span> <span class="o">==</span> <span class="n">CLOSE_CAMERA</span><span class="p">[</span><span class="n">looker</span><span class="p">]</span> <span class="k">else</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="n">reliability</span><span class="p">[</span><span class="n">label</span> <span class="o">==</span> <span class="n">NOT_CODABLE</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">:</span> <span class="n">reason</span><span class="p">,</span> <span class="s2">"reliability"</span><span class="p">:</span> <span class="n">reliability</span><span class="p">,</span> <span class="s2">"angle"</span><span class="p">:</span> <span class="n">angle</span><span class="p">},</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">table</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fuse">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.fuse">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fuse</span><span class="p">(</span><span class="n">labels</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">],</span> <span class="n">weights</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">],</span> <span class="n">looker</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Reliability-weighted vote over cameras, row by row (rows aligned on a common time grid).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        labels: Camera mapped to its label series.</span>
+<span class="sd">        weights: Camera mapped to its reliability series.</span>
+<span class="sd">        looker: Looker role (the mother's hand is only accepted from the baby camera).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Columns ``label``, ``agreement`` (winning weight share) and ``n_cameras`` (voters).</span>
+<span class="sd">    """</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">labels</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span><span class="o">.</span><span class="n">index</span> <span class="k">if</span> <span class="n">labels</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">LABELS</span><span class="p">[</span><span class="n">looker</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="n">NOT_CODABLE</span><span class="p">]</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">classes</span><span class="p">)</span>
+    <span class="n">voters</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">camera</span><span class="p">,</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">labels</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">weights</span><span class="p">[</span><span class="n">camera</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">valid</span> <span class="o">=</span> <span class="p">(</span><span class="n">label</span> <span class="o">!=</span> <span class="n">NOT_CODABLE</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">weight</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">looker</span> <span class="o">==</span> <span class="s2">"baby"</span> <span class="ow">and</span> <span class="n">camera</span> <span class="o">!=</span> <span class="n">CLOSE_CAMERA</span><span class="p">[</span><span class="s2">"baby"</span><span class="p">]:</span>
+            <span class="n">valid</span> <span class="o">&amp;=</span> <span class="n">label</span> <span class="o">!=</span> <span class="n">HAND</span>
+        <span class="n">voters</span> <span class="o">+=</span> <span class="n">valid</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+            <span class="n">score</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">+=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">label</span> <span class="o">==</span> <span class="n">name</span><span class="p">),</span> <span class="n">weight</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">score</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">winner</span> <span class="o">=</span> <span class="n">score</span><span class="o">.</span><span class="n">idxmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="n">NOT_CODABLE</span><span class="p">)</span>
+    <span class="n">agreement</span> <span class="o">=</span> <span class="p">(</span><span class="n">score</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"label"</span><span class="p">:</span> <span class="n">winner</span><span class="p">,</span> <span class="s2">"agreement"</span><span class="p">:</span> <span class="n">agreement</span><span class="p">,</span> <span class="s2">"n_cameras"</span><span class="p">:</span> <span class="n">voters</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="geodesic_speed">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.geodesic_speed">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">geodesic_speed</span><span class="p">(</span><span class="n">rotations</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Head angular speed (deg/s) between consecutive samples, from rotation matrices.</span>
+
+<span class="sd">    The geodesic angle between rotations does not depend on the camera's own orientation, so</span>
+<span class="sd">    speeds from different cameras are comparable without calibration, and it has no Euler</span>
+<span class="sd">    wrap-around.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        rotations: ``(n, 9)`` row-major rotation matrices (NaN rows for missing).</span>
+<span class="sd">        times: ``(n,)`` sample times in seconds.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``(n,)`` speeds; the first sample and samples after a gap are NaN.</span>
+<span class="sd">    """</span>
+    <span class="n">speed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">rotations</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">times</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()):</span>
+            <span class="k">continue</span>
+        <span class="n">relative</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">cosine</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">relative</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">speed</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="n">cosine</span><span class="p">))</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="mf">1e-6</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">speed</span></div>
+
+
+
+<div class="viewcode-block" id="smooth_labels">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.smooth_labels">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">smooth_labels</span><span class="p">(</span><span class="n">labels</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">times</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">window_s</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Centred majority filter over the codable labels.</span>
+
+<span class="sd">    Each codable sample takes the most frequent codable label within ``window_s`` around it</span>
+<span class="sd">    (ties keep the sample's own label); not-codable samples stay not codable and do not vote.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        labels: Labels, one per sample.</span>
+<span class="sd">        times: Sample times in seconds, ascending.</span>
+<span class="sd">        window_s: Filter width; 0 returns the labels unchanged.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The smoothed labels.</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">window_s</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">out</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">window_s</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="mf">1e-9</span>
+    <span class="n">codable</span> <span class="o">=</span> <span class="n">out</span> <span class="o">!=</span> <span class="n">NOT_CODABLE</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">codable</span><span class="p">):</span>
+        <span class="n">near</span> <span class="o">=</span> <span class="n">codable</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">times</span> <span class="o">-</span> <span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">&lt;=</span> <span class="n">half</span><span class="p">)</span>
+        <span class="n">values</span><span class="p">,</span> <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">)[</span><span class="n">near</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="n">return_counts</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="n">winners</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="n">counts</span> <span class="o">==</span> <span class="n">best</span><span class="p">])</span>
+        <span class="k">if</span> <span class="n">labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">winners</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">winners</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="drop_small_partner">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/vfoa/index.html#stillface.features.video.vfoa.drop_small_partner">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">drop_small_partner</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">camera</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Blank the partner on a close phone where its head is too small to be the real partner.</span>
+
+<span class="sd">    The partner of the baby phone is the mother and vice versa. Where the partner's head size</span>
+<span class="sd">    is below ``ratio`` x the owner's (the frame's, else the clip median), every partner column</span>
+<span class="sd">    (``&lt;step&gt;.&lt;partner&gt;.*``) is set to missing, so the partner neither looks (not codable) nor</span>
+<span class="sd">    is looked at.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        table: Merged raw records of one clip.</span>
+<span class="sd">        camera: Camera name; other cameras are returned unchanged.</span>
+<span class="sd">        ratio: Minimum partner / owner head-size ratio.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The table (a copy if anything changed).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">camera</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">CLOSE_CAMERA</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">camera</span><span class="si">}</span><span class="s2">.head_size"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">table</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">table</span>
+    <span class="n">partner</span> <span class="o">=</span> <span class="n">PARTNER</span><span class="p">[</span><span class="n">camera</span><span class="p">]</span>
+    <span class="n">owner_size</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">camera</span><span class="si">}</span><span class="s2">.head_size"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+    <span class="n">owner_size</span> <span class="o">=</span> <span class="n">owner_size</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">owner_size</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">owner_size</span> <span class="o">=</span> <span class="n">owner_size</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">owner_size</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+    <span class="n">partner_size</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"pose.</span><span class="si">{</span><span class="n">partner</span><span class="si">}</span><span class="s2">.head_size"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="o">~</span><span class="p">(</span><span class="n">partner_size</span> <span class="o">&gt;=</span> <span class="n">ratio</span> <span class="o">*</span> <span class="n">owner_size</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">small</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">table</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="n">partner</span><span class="p">]]:</span>
+        <span class="n">sample</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+        <span class="n">is_list</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">is_list</span><span class="p">:</span>
+            <span class="n">width</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="n">width</span> <span class="k">if</span> <span class="n">flag</span> <span class="k">else</span> <span class="n">value</span>
+                <span class="k">for</span> <span class="n">flag</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">small</span><span class="p">,</span> <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">],</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="k">elif</span> <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">bool</span><span class="p">:</span>
+            <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">small</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">elif</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_numeric_dtype</span><span class="p">(</span><span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]):</span>
+            <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">small</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">)</span>
+            <span class="n">table</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">small</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">table</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, StillFace contributors
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=c6e86fd7"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

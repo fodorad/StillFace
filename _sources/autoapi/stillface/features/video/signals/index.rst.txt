@@ -1,0 +1,103 @@
+stillface.features.video.signals
+================================
+
+.. py:module:: stillface.features.video.signals
+
+.. autoapi-nested-parse::
+
+   Per-session signal tables of the derived layer, and their legend.
+
+   One row per time point of the requested level (2 Hz, 10 Hz or native) and phase; columns
+   are named ``<source>.<quantity>.<role>.<camera>`` (``scene`` and ``dyad`` stand in for the
+   role where a value belongs to the camera or to the pair). The same names are used in the
+   xlsx, the report and the QC video timeline. Values of a grid frame come from its canonical
+   (first repeated) frame.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.signals.logger
+   stillface.features.video.signals.STEPS
+   stillface.features.video.signals.CONTINUOUS
+   stillface.features.video.signals.SOURCES
+   stillface.features.video.signals.QUANTITIES
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.signals.clip_table
+   stillface.features.video.signals.phase_signals
+   stillface.features.video.signals.session_signals
+   stillface.features.video.signals.write_session_signals
+   stillface.features.video.signals.legend
+
+
+Module Contents
+---------------
+
+.. py:data:: logger
+
+.. py:data:: STEPS
+   :type:  tuple[str, ...]
+   :value: ('pose', 'stability', 'faces', 'headpose360', 'facemesh', 'gazelle', 'l2cs', 'blink')
+
+
+   Raw steps merged into a clip table (the anchors only feed the pose step).
+
+.. py:data:: CONTINUOUS
+   :type:  tuple[tuple[str, str], ...]
+   :value: (('gazelle', 'inout'), ('gazelle', 'peak_x'), ('gazelle', 'peak_y'), ('gazelle',...
+
+
+   Raw per-role quantities copied into the signal table (``<source>.<quantity>``).
+
+.. py:function:: clip_table(store: stillface.features.video.store.SessionStore, clip_key: str, level: str, config: stillface.features.video.config.VideoConfig) -> pandas.DataFrame | None
+
+   Merged raw records of one clip on the level's grid.
+
+   :returns: One row per grid frame (``frame_idx`` = the grid frame, ``time_s``), columns
+             ``<step>.<key>``; None if the clip has no frame map or no pose records.
+
+
+.. py:function:: phase_signals(store: stillface.features.video.store.SessionStore, phase: str, cameras: collections.abc.Sequence[str], level: str, config: stillface.features.video.config.VideoConfig, vfoa: stillface.features.video.vfoa.VfoaConfig) -> pandas.DataFrame | None
+
+   Signal table of one phase (all cameras of the phase, fused columns added).
+
+
+.. py:function:: session_signals(video_root: pathlib.Path, session: str, cameras_by_phase: dict[str, list[str]], level: str, config: stillface.features.video.config.VideoConfig, vfoa: stillface.features.video.vfoa.VfoaConfig | None = None) -> pandas.DataFrame
+
+   Signal table of a whole session (phases in protocol order) at a level.
+
+
+.. py:function:: write_session_signals(video_root: pathlib.Path, session: str, table: pandas.DataFrame, level: str) -> pathlib.Path
+
+   Store a session's signal table as ``derived/signals_<level>.parquet`` (atomic).
+
+
+.. py:data:: SOURCES
+   :type:  dict[str, str]
+
+   Where each source of the signal table comes from.
+
+.. py:data:: QUANTITIES
+   :type:  dict[str, tuple[str, str]]
+
+   Meaning of each quantity and whether it is continuous or thresholded.
+
+.. py:function:: legend(columns: collections.abc.Sequence[str], level: str) -> pandas.DataFrame
+
+   Two-column legend (signal name, description) of a signal table.
+
+   :param columns: Column names of the table.
+   :param level: Level of the table (its resolution).
+
+   :returns: One row per column.
+
+

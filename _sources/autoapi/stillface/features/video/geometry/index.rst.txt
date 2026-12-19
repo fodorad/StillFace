@@ -1,0 +1,205 @@
+stillface.features.video.geometry
+=================================
+
+.. py:module:: stillface.features.video.geometry
+
+.. autoapi-nested-parse::
+
+   Model-free geometry on 2D pose: roles, head, hand and face boxes, heatmap masses.
+
+   Ported from the probe (Oct-Nov 2026), which found that heads are found reliably only through
+   whole-body pose: face detectors miss the reclined baby and profile or back-of-head views.
+   Every function works on one frame, so the extraction stays frame-invariant.
+
+   Keypoints follow COCO-WholeBody (RTMW, 133 points): 0 nose, 1-2 eyes, 3-4 ears, 5-6 shoulders,
+   7-8 elbows, 9-10 wrists, 91-111 left hand, 112-132 right hand. RTMW SimCC scores are not
+   probabilities: visible keypoints score about 3-8, and 3.0 rejects most off-image points.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.geometry.Box
+   stillface.features.video.geometry.FACE
+   stillface.features.video.geometry.BODY
+   stillface.features.video.geometry.VISIBLE
+   stillface.features.video.geometry.HANDS
+   stillface.features.video.geometry.ROLES
+   stillface.features.video.geometry.CLOSE_CAMERAS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.geometry.iou
+   stillface.features.video.geometry.containment
+   stillface.features.video.geometry.head_size
+   stillface.features.video.geometry.body_score
+   stillface.features.video.geometry.head_box
+   stillface.features.video.geometry.hand_box
+   stillface.features.video.geometry.same_person
+   stillface.features.video.geometry.assign_roles
+   stillface.features.video.geometry.match_box
+   stillface.features.video.geometry.expand
+   stillface.features.video.geometry.square_crop
+   stillface.features.video.geometry.mass_in_box
+   stillface.features.video.geometry.top_peaks
+   stillface.features.video.geometry.pool_heatmap
+
+
+Module Contents
+---------------
+
+.. py:data:: Box
+
+   ``[x0, y0, x1, y1]`` in pixels.
+
+.. py:data:: FACE
+   :type:  list[int]
+   :value: [0, 1, 2, 3, 4]
+
+
+   Nose, eyes and ears.
+
+.. py:data:: BODY
+   :type:  list[int]
+
+   the keypoints of the body score.
+
+   :type: Head, arms and hips
+
+.. py:data:: VISIBLE
+   :type:  float
+   :value: 3.0
+
+
+   RTMW score of a visible keypoint.
+
+.. py:data:: HANDS
+   :type:  tuple[tuple[int, int, list[int]], ...]
+
+   (wrist, elbow, hand keypoints) of the left and right side.
+
+.. py:data:: ROLES
+   :type:  tuple[str, str]
+   :value: ('mother', 'baby')
+
+
+   Roles in a frame.
+
+.. py:data:: CLOSE_CAMERAS
+   :type:  tuple[str, str]
+   :value: ('mother', 'baby')
+
+
+   the camera named after its owner.
+
+   :type: Phones filming one participant from close
+
+.. py:function:: iou(a: collections.abc.Sequence[float], b: collections.abc.Sequence[float]) -> float
+
+   Intersection over union of two boxes.
+
+
+.. py:function:: containment(inner: collections.abc.Sequence[float], outer: collections.abc.Sequence[float]) -> float
+
+   Share of ``inner``'s area inside ``outer``.
+
+
+.. py:function:: head_size(kpts: numpy.ndarray, scores: numpy.ndarray, thr: float = VISIBLE) -> float
+
+   Largest distance between two visible face keypoints, in pixels (0 if fewer than two).
+
+
+.. py:function:: body_score(scores: numpy.ndarray) -> float
+
+   Mean RTMW score of the body keypoints.
+
+
+.. py:function:: head_box(kpts: numpy.ndarray, scores: numpy.ndarray, thr: float = VISIBLE, scale: float = 1.6, min_px: float = 30.0) -> Box | None
+
+   Square head box centred on the visible face keypoints, sized by the face extent.
+
+   Falls back to the shoulders for the back of the head (a box above the shoulder midpoint).
+
+   :returns: The box, or None if neither the face nor both shoulders are visible.
+
+
+.. py:function:: hand_box(kpts: numpy.ndarray, scores: numpy.ndarray, side: int, thr: float = VISIBLE) -> Box | None
+
+   Square box of one hand from its RTMW hand keypoints, or the forearm direction.
+
+   :param kpts: ``(133, 2)`` keypoints.
+   :param scores: ``(133,)`` scores.
+   :param side: 0 left, 1 right.
+   :param thr: Visibility threshold.
+
+   :returns: The box, or None if the wrist is not visible.
+
+
+.. py:function:: same_person(k1: numpy.ndarray, s1: numpy.ndarray, k2: numpy.ndarray, s2: numpy.ndarray) -> bool
+
+   Two skeletons on one body: >= 4 shared visible body joints closer than half a face span.
+
+
+.. py:function:: assign_roles(boxes: collections.abc.Sequence[Box], kpts: collections.abc.Sequence[numpy.ndarray], scores: collections.abc.Sequence[numpy.ndarray], camera: str, baby_boxes: collections.abc.Sequence[collections.abc.Sequence[float]], width: float, height: float, min_body: float = 0.35) -> dict[str, int]
+
+   Pick one skeleton per role in one frame.
+
+   Close cameras: the owner is the skeleton with the most visible, most central and largest
+   face; the partner is the strongest other skeleton (by body score x box area) that is not
+   the same body. Side cameras: the baby is the skeleton best matching a Grounding DINO
+   "a baby." box (boxes over 20 % of the image are the mother or the whole scene and are
+   ignored); the mother is the strongest other adult-size skeleton (dropped if her head is
+   smaller than 0.6x the baby's: a background person).
+
+   :param boxes: Candidate person boxes.
+   :param kpts: ``(133, 2)`` keypoints of each candidate.
+   :param scores: ``(133,)`` scores of each candidate.
+   :param camera: Camera name (``window_1`` / ``window_2`` count as side cameras).
+   :param baby_boxes: ``[x0, y0, x1, y1, score]`` "a baby." detections.
+   :param width: Image width.
+   :param height: Image height.
+   :param min_body: Minimum body score (mean RTMW score of the body keypoints) of a candidate.
+
+   :returns: Role mapped to the candidate index.
+
+
+.. py:function:: match_box(target: collections.abc.Sequence[float], candidates: collections.abc.Sequence[collections.abc.Sequence[float]], min_iou: float = 0.3) -> int | None
+
+   Index of the candidate overlapping ``target`` most (at least ``min_iou``), else None.
+
+
+.. py:function:: expand(box: collections.abc.Sequence[float], factor: float, width: float, height: float) -> Box
+
+   Scale a box about its centre and clip it to the image.
+
+
+.. py:function:: square_crop(image: numpy.ndarray, box: collections.abc.Sequence[float], scale: float = 1.0) -> numpy.ndarray
+
+   Square crop around a box (zero-padded where it leaves the image).
+
+
+.. py:function:: mass_in_box(heatmap: numpy.ndarray, box: collections.abc.Sequence[float] | None, width: float, height: float) -> float
+
+   Share of a gaze heatmap's mass inside a pixel box (0 for no box or an empty map).
+
+
+.. py:function:: top_peaks(heatmap: numpy.ndarray, k: int = 3, suppress: int = 4) -> list[float]
+
+   The ``k`` highest local peaks of a heatmap.
+
+   Each peak suppresses a ``suppress``-cell neighbourhood. Returns ``[x, y, value] * k`` with
+   normalized x and y, padded with NaN.
+
+
+.. py:function:: pool_heatmap(heatmap: numpy.ndarray, factor: int = 2) -> numpy.ndarray
+
+   Average-pool a heatmap and quantize it to uint8 (0-255 = 0-max of the map).
+
+

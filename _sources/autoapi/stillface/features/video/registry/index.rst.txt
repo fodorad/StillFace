@@ -1,0 +1,45 @@
+stillface.features.video.registry
+=================================
+
+.. py:module:: stillface.features.video.registry
+
+.. autoapi-nested-parse::
+
+   The model steps of a real run, built from the config.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.registry.STEPS
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.registry.build_models
+
+
+Module Contents
+---------------
+
+.. py:data:: STEPS
+   :type:  dict[str, type]
+
+   Every model step by name (its ``[models.<name>]`` config table), in dependency order.
+
+.. py:function:: build_models(config: stillface.features.video.config.VideoConfig) -> collections.abc.Sequence[stillface.features.video.models.FrameModel]
+
+   Instantiate every step with its ``[models.<step>]`` options (models load lazily).
+
+   :param config: Video configuration.
+
+   :returns: The enabled steps (``run.disabled_steps`` are left out); unavailable ones report it
+             through ``available()``.
+
+

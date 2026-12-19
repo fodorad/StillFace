@@ -1,0 +1,326 @@
+stillface.features.video.vfoa
+=============================
+
+.. py:module:: stillface.features.video.vfoa
+
+.. autoapi-nested-parse::
+
+   Derived layer: per-camera visual focus of attention, reliability, fusion and head speed.
+
+   Everything here is recomputed from the raw per-frame records, so it can change (thresholds,
+   rules) without touching the model outputs, and a densified run simply yields more rows.
+
+   Classes (the agreed scheme, 2026-12-01):
+
+   * baby: ``mother_face`` / ``mother_hand`` / ``environment`` / ``not_codable``;
+   * mother: ``baby`` / ``environment`` / ``not_codable``;
+   * ``mother_hand`` only from the baby camera (the side cameras rarely see the hands).
+
+   Per-camera rules (θ = ``angle_deg``):
+
+   * **The looker's close camera** (baby camera for the baby, mother camera for the mother; it
+     sits next to the partner's head): partner face if the eyes (L2CS) or, without a face, the
+     head (6DRepNet360) point within θ of the camera, or the Gaze-LLE peak is on the partner's
+     head; the mother's hand if the peak is in one of her hand boxes; else environment.
+   * **Other cameras**: partner face if the Gaze-LLE peak (argmax, not the heatmap mass, which
+     saturates when the partner fills the view) lies in the partner's head box (+ margin) with
+     in/out above its threshold; else environment.
+   * **Not codable**: no head of the looker, both eyes closed (BlinkCNN), or the camera moving.
+
+   Fusion: each camera's label votes with its reliability (head found, face found, head size,
+   Gaze-LLE in/out, camera steady) times a prior for the looker's close camera; the label with
+   the largest weight wins, with its weight share (``agreement``) and the number of voting
+   cameras.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.vfoa.ROLES
+   stillface.features.video.vfoa.PARTNER
+   stillface.features.video.vfoa.CLOSE_CAMERA
+   stillface.features.video.vfoa.FACE_CLASS
+   stillface.features.video.vfoa.HAND
+   stillface.features.video.vfoa.ENVIRONMENT
+   stillface.features.video.vfoa.NOT_CODABLE
+   stillface.features.video.vfoa.LABELS
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.vfoa.VfoaConfig
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.vfoa.gaze_vector
+   stillface.features.video.vfoa.angle_to_camera
+   stillface.features.video.vfoa.cone_angles
+   stillface.features.video.vfoa.head_faces_partner
+   stillface.features.video.vfoa.moving_mask
+   stillface.features.video.vfoa.camera_labels
+   stillface.features.video.vfoa.fuse
+   stillface.features.video.vfoa.geodesic_speed
+   stillface.features.video.vfoa.smooth_labels
+   stillface.features.video.vfoa.drop_small_partner
+
+
+Module Contents
+---------------
+
+.. py:data:: ROLES
+   :type:  tuple[str, str]
+   :value: ('mother', 'baby')
+
+
+   Roles.
+
+.. py:data:: PARTNER
+   :type:  dict[str, str]
+
+   Partner of each role.
+
+.. py:data:: CLOSE_CAMERA
+   :type:  dict[str, str]
+
+   the phone filming them, placed beside the partner's head.
+
+   :type: The close camera of each looker
+
+.. py:data:: FACE_CLASS
+   :type:  dict[str, str]
+
+   Label of looking at the partner's face, by looker.
+
+.. py:data:: HAND
+   :type:  str
+   :value: 'mother_hand'
+
+
+   Label of the baby looking at the mother's hand.
+
+.. py:data:: ENVIRONMENT
+   :type:  str
+   :value: 'environment'
+
+
+   Label of looking anywhere else.
+
+.. py:data:: NOT_CODABLE
+   :type:  str
+   :value: 'not_codable'
+
+
+   Label when the gaze cannot be judged.
+
+.. py:data:: LABELS
+   :type:  dict[str, tuple[str, ...]]
+
+   Labels per looker.
+
+.. py:class:: VfoaConfig
+
+   Thresholds of the rules.
+
+   .. attribute:: angle_deg
+
+      Gaze (or head) direction within this angle of the camera counts as looking
+      into the close camera.
+
+   .. attribute:: inout
+
+      Minimum Gaze-LLE in-frame probability for a peak to count.
+
+   .. attribute:: head_margin
+
+      Partner head box enlargement for the peak test (share of its size).
+
+   .. attribute:: hand_margin
+
+      Hand box enlargement for the peak test.
+
+   .. attribute:: closed
+
+      BlinkCNN closure probability of a closed eye (its fitted threshold).
+
+   .. attribute:: min_eye_span
+
+      Smallest eye span (corner to corner, pixels) whose closure is trusted;
+      tiny eyes in the side views give unreliable crops.
+
+   .. attribute:: close_prior
+
+      Vote weight factor of the looker's close camera.
+
+   .. attribute:: move_px
+
+      Background shift against the nearest anchor frame (1920-px units) that marks a
+      camera as moving: camcorders.
+
+   .. attribute:: move_px_close
+
+      The same for the phones (the person fills the view).
+
+   .. attribute:: move_window_s
+
+      Moving samples are widened by this much on both sides.
+
+   .. attribute:: min_head_px
+
+      Head width giving full reliability; smaller heads weigh less.
+
+   .. attribute:: min_partner_head
+
+      On a close phone the partner counts only if its head is at least this
+      share of the owner's (frame value, else the clip median): a doll or a person in the
+      background is smaller (the probe rule).
+
+   .. attribute:: down_extra_deg
+
+      On the mother phone the baby sits below the lens: the mother's gaze may
+      point this much further down than ``angle_deg`` and still be on the baby.
+
+   .. attribute:: side_head_gate_deg
+
+      On other cameras a Gaze-LLE peak on the partner counts only if the
+      looker's head (6DRepNet360, image-plane facing direction) is within this angle of
+      the direction to the partner; skipped when the head faces the camera.
+
+   .. attribute:: smooth_s
+
+      Width of the centred majority filter over codable labels (seconds); single
+      samples that flip around a threshold (the 20 deg angle, the head-box edge) are
+      replaced by the surrounding majority. 0 switches it off.
+
+
+.. py:function:: gaze_vector(yaw_deg: numpy.ndarray, pitch_deg: numpy.ndarray) -> numpy.ndarray
+
+   L2CS gaze angles as unit vectors in camera coordinates.
+
+   z points forward from the camera; yaw = pitch = 0 looks straight back into the camera.
+
+
+.. py:function:: angle_to_camera(direction: numpy.ndarray, centre_x: numpy.ndarray, centre_y: numpy.ndarray, width: float, height: float) -> numpy.ndarray
+
+   Angle (degrees) between a direction leaving the face and the line to the camera.
+
+   The camera is a pinhole with focal length = image width (the phones' approximate field of
+   view).
+
+   :param direction: ``(n, 3)`` unit vectors in camera coordinates.
+   :param centre_x: Face centre x in pixels.
+   :param centre_y: Face centre y in pixels.
+   :param width: Image width.
+   :param height: Image height.
+
+   :returns: ``(n,)`` angles; NaN where inputs are missing.
+
+
+.. py:function:: cone_angles(direction: numpy.ndarray, centre_x: numpy.ndarray, centre_y: numpy.ndarray, width: float, height: float) -> tuple[numpy.ndarray, numpy.ndarray]
+
+   Horizontal and vertical angle (degrees) of a direction relative to the line to the camera.
+
+   Horizontal: signed angle in the x-z plane; vertical: elevation of the direction minus the
+   elevation of the camera line (negative = below the camera). Camera coordinates: x right,
+   y down, z forward from the camera; the pinhole has focal length = image width.
+
+
+.. py:function:: head_faces_partner(facing: numpy.ndarray, looker: numpy.ndarray, partner: numpy.ndarray, max_deg: float) -> numpy.ndarray
+
+   Whether the head's image-plane facing direction points towards the partner.
+
+   :param facing: ``(n, 3)`` facing directions in camera coordinates (NaN rows: no head pose).
+   :param looker: ``(n, 2)`` looker head centres in pixels.
+   :param partner: ``(n, 2)`` partner head centres in pixels.
+   :param max_deg: Largest accepted angle between the two image-plane directions.
+
+   :returns: True where the head faces the partner, or where it cannot be judged (no head pose, or
+             the head faces the camera so its image-plane direction is too short to trust).
+
+
+.. py:function:: moving_mask(corner: numpy.ndarray, times: numpy.ndarray, threshold: float, window_s: float) -> numpy.ndarray
+
+   Samples where the camera was moved or zoomed.
+
+   ``corner`` is the largest image-corner displacement of the background against the nearest
+   anchor frame (at most 2 s earlier). A sample above ``threshold`` is moving, and so is every
+   sample within ``window_s`` of it (the anchor frames themselves always give 0).
+
+
+.. py:function:: camera_labels(table: pandas.DataFrame, camera: str, looker: str, config: VfoaConfig) -> pandas.DataFrame
+
+   Per-frame label, reason, reliability and angle of one looker on one camera.
+
+   :param table: Merged raw records of one clip (columns ``<step>.<key>``), one row per frame,
+                 with ``width``, ``height`` and ``moving`` columns.
+   :param camera: Camera name.
+   :param looker: ``mother`` or ``baby``.
+   :param config: Thresholds.
+
+   :returns: Columns ``label``, ``reason``, ``reliability``, ``angle``.
+
+
+.. py:function:: fuse(labels: dict[str, pandas.Series], weights: dict[str, pandas.Series], looker: str) -> pandas.DataFrame
+
+   Reliability-weighted vote over cameras, row by row (rows aligned on a common time grid).
+
+   :param labels: Camera mapped to its label series.
+   :param weights: Camera mapped to its reliability series.
+   :param looker: Looker role (the mother's hand is only accepted from the baby camera).
+
+   :returns: Columns ``label``, ``agreement`` (winning weight share) and ``n_cameras`` (voters).
+
+
+.. py:function:: geodesic_speed(rotations: numpy.ndarray, times: numpy.ndarray) -> numpy.ndarray
+
+   Head angular speed (deg/s) between consecutive samples, from rotation matrices.
+
+   The geodesic angle between rotations does not depend on the camera's own orientation, so
+   speeds from different cameras are comparable without calibration, and it has no Euler
+   wrap-around.
+
+   :param rotations: ``(n, 9)`` row-major rotation matrices (NaN rows for missing).
+   :param times: ``(n,)`` sample times in seconds.
+
+   :returns: ``(n,)`` speeds; the first sample and samples after a gap are NaN.
+
+
+.. py:function:: smooth_labels(labels: numpy.ndarray, times: numpy.ndarray, window_s: float) -> numpy.ndarray
+
+   Centred majority filter over the codable labels.
+
+   Each codable sample takes the most frequent codable label within ``window_s`` around it
+   (ties keep the sample's own label); not-codable samples stay not codable and do not vote.
+
+   :param labels: Labels, one per sample.
+   :param times: Sample times in seconds, ascending.
+   :param window_s: Filter width; 0 returns the labels unchanged.
+
+   :returns: The smoothed labels.
+
+
+.. py:function:: drop_small_partner(table: pandas.DataFrame, camera: str, ratio: float) -> pandas.DataFrame
+
+   Blank the partner on a close phone where its head is too small to be the real partner.
+
+   The partner of the baby phone is the mother and vice versa. Where the partner's head size
+   is below ``ratio`` x the owner's (the frame's, else the clip median), every partner column
+   (``<step>.<partner>.*``) is set to missing, so the partner neither looks (not codable) nor
+   is looked at.
+
+   :param table: Merged raw records of one clip.
+   :param camera: Camera name; other cameras are returned unchanged.
+   :param ratio: Minimum partner / owner head-size ratio.
+
+   :returns: The table (a copy if anything changed).
+
+

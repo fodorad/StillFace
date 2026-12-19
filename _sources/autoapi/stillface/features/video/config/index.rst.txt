@@ -1,0 +1,173 @@
+stillface.features.video.config
+===============================
+
+.. py:module:: stillface.features.video.config
+
+.. autoapi-nested-parse::
+
+   Configuration of the video extraction.
+
+   Every grid, threshold and budget lives here, never in the code. Each model step hashes its
+   own section into the session manifest, so changing a value recomputes only the steps that
+   read it.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   stillface.features.video.config.CONFIG_VERSION
+   stillface.features.video.config.DEFAULT_CONFIG_PATH
+
+
+Classes
+-------
+
+.. autoapisummary::
+
+   stillface.features.video.config.GridConfig
+   stillface.features.video.config.RunConfig
+   stillface.features.video.config.VideoConfig
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   stillface.features.video.config.load_video_config
+
+
+Module Contents
+---------------
+
+.. py:data:: CONFIG_VERSION
+   :type:  int
+   :value: 1
+
+
+   Supported version of the video config file format.
+
+.. py:data:: DEFAULT_CONFIG_PATH
+   :type:  pathlib.Path
+
+   Config file shipped with the package.
+
+.. py:class:: GridConfig
+
+   Frame grids.
+
+   .. attribute:: levels
+
+      Sparse level name mapped to its rate in Hz. Every rate must divide the
+      processed frame rate of every clip, and each level must be a subset of the next
+      denser one (2 Hz ⊂ 10 Hz). ``native`` is implicit: every real frame.
+
+   .. attribute:: anchor_level
+
+      Level whose frames always run the anchor step completely first.
+
+   .. attribute:: duplicate_size
+
+      Width and height of the downscaled grey frame of the duplicate test.
+
+   .. attribute:: fit_frames
+
+      Frames read from the clip start to fit the repeat pattern.
+
+
+.. py:class:: RunConfig
+
+   Scheduling and safety limits of a run.
+
+   .. attribute:: chunk_frames
+
+      Requested frames decoded and processed together; a crash loses at most
+      one chunk.
+
+   .. attribute:: disk_reserve_gb
+
+      The run stops before a session if the output volume has less free
+      space than this.
+
+   .. attribute:: claim_stale_s
+
+      A claim whose heartbeat is older than this is taken over.
+
+   .. attribute:: first_sessions
+
+      Sessions processed first (the report's showcase sessions).
+
+   .. attribute:: order_seed
+
+      Seed of the stratified session order after ``first_sessions``.
+
+   .. attribute:: analysis_column
+
+      Metadata column flagging analysed sessions.
+
+   .. attribute:: disabled_steps
+
+      Model steps left out of the run (and out of the rules), e.g. to save time;
+      enabling one later fills it in for every session without touching the others.
+
+   .. attribute:: skip_baseline_cameras
+
+      Cameras not processed in the baseline (the mother phone is
+      empty there: the mother sits next to the baby).
+
+
+.. py:class:: VideoConfig
+
+   Whole video extraction configuration.
+
+   .. attribute:: version
+
+      Config file format version.
+
+   .. attribute:: grid
+
+      Frame grids.
+
+   .. attribute:: run
+
+      Scheduling limits.
+
+   .. attribute:: models
+
+      Per-step model settings (free-form tables), hashed into each step's identity.
+
+
+   .. py:method:: model_options(step: str) -> dict[str, Any]
+
+      Settings of one model step (empty if the config has none).
+
+
+
+   .. py:method:: section_hash(step: str) -> str
+
+      Short hash of the settings a step's records depend on.
+
+      Covers the step's model table and the grid settings that shape a record: the anchor
+      level and its rate (the nearest anchor feeds every record), the duplicate test and the
+      repeat-pattern fit. The other sparse levels only choose which frames run, never what a
+      frame yields, so adding a denser level keeps every stored output current.
+
+
+
+.. py:function:: load_video_config(path: pathlib.Path = DEFAULT_CONFIG_PATH) -> VideoConfig
+
+   Load and validate the video configuration.
+
+   The ``models`` table is free-form (each adapter reads its own options); the other
+   sections are strictly typed.
+
+   :param path: TOML file.
+
+   :returns: The configuration.
+
+   :raises stillface.features.config.ConfigError: If the file is invalid.
+
+

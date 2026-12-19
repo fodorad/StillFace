@@ -277,6 +277,20 @@
 <li class="toctree-l4"><a class="reference internal" href="../../autoapi/stillface/features/overlay/index.html">stillface.features.overlay</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../autoapi/stillface/features/run_record/index.html">stillface.features.run_record</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../autoapi/stillface/features/timeline/index.html">stillface.features.timeline</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../autoapi/stillface/features/video/index.html">stillface.features.video</a><input aria-label="Toggle navigation of stillface.features.video" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/adapters/index.html">stillface.features.video.adapters</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/cli/index.html">stillface.features.video.cli</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/config/index.html">stillface.features.video.config</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/extract/index.html">stillface.features.video.extract</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/frames/index.html">stillface.features.video.frames</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/geometry/index.html">stillface.features.video.geometry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/registry/index.html">stillface.features.video.registry</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/signals/index.html">stillface.features.video.signals</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/store/index.html">stillface.features.video.store</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../autoapi/stillface/features/video/vfoa/index.html">stillface.features.video.vfoa</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -341,6 +355,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.gaze.heads</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeadTracker</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.gaze.pilot</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_heads</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.gaze.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_gaze</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_video_parser</span><span class="p">,</span> <span class="n">run_video</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -387,6 +402,7 @@
         <span class="n">step</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--overwrite"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Recompute existing outputs"</span><span class="p">)</span>
         <span class="n">step</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--config"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_CONFIG_PATH</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Gaze config"</span><span class="p">)</span>
     <span class="n">add_audio_parser</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
+    <span class="n">add_video_parser</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">parser</span></div>
 
 
@@ -447,6 +463,8 @@
 
     <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">group</span> <span class="o">==</span> <span class="s2">"audio"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">run_audio</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">group</span> <span class="o">==</span> <span class="s2">"video"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">run_video</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">paths</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">group</span> <span class="o">==</span> <span class="s2">"features"</span><span class="p">:</span>
         <span class="n">config</span> <span class="o">=</span> <span class="n">load_gaze_config</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
         <span class="n">tracker</span> <span class="o">=</span> <span class="n">head_tracker_factory</span><span class="p">(</span><span class="n">paths</span><span class="p">)</span>
@@ -487,6 +505,10 @@
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Wrote </span><span class="si">%d</span><span class="s2"> missing recordings to </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="p">),</span> <span class="n">out</span><span class="p">)</span>
     <span class="k">return</span> <span class="mi">0</span></div>
 
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>
