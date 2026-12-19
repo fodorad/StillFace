@@ -1,0 +1,21 @@
+[project]
+name = "stillface-video"
+version = "0.1.0"
+description = "Model environment of the StillFace video extraction (gaze, head pose, VFOA)."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "stillface",
+  "exordium[video]>=2.14",
+  "blinklinmult[torch]>=2.1",
+  "omniloader>=1.1",  # blinklinmult 2.1.1 imports it to load a checkpoint but its torch extra omits it
+  "rtmlib>=0.0.16",
+  "onnxruntime>=1.31",
+  "transformers",
+  "pyarrow",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+stillface = { path = "../..", editable = true }
