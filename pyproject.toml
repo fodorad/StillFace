@@ -128,6 +128,7 @@ include = [
   "stillface/features/audio/prosody.py",
   "stillface/features/audio/workers/*.py",
   "stillface/features/video/adapters.py",
+  "stillface/features/video/frames.py",
 ]
 
 [tool.ty.overrides.rules]

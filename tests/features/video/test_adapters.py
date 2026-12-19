@@ -49,6 +49,7 @@ class TestHelpers(unittest.TestCase):
         self.assertTrue(_importable("numpy"))
         self.assertFalse(_importable("surely_not_installed_module"))
 
+    @unittest.skipUnless(_importable("torch"), "torch comes with the video environment")
     def test_torch_device_prefers_the_gpu(self) -> None:
         import torch
 
