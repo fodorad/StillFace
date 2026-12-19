@@ -1,5 +1,6 @@
 .PHONY: install dev upgrade fix lint type-check test docs docs-serve diagrams check clean help \
-	audio-envs audio-smoke audio-contract
+	audio-envs audio-smoke audio-contract \
+	video-env video-contract video-run video-status video-pause video-resume
 
 help:
 	@echo "Setup:    install | dev | upgrade"
@@ -7,6 +8,7 @@ help:
 	@echo "Checks:   lint | type-check | test | docs | check"
 	@echo "Docs:     docs-serve | diagrams"
 	@echo "Audio:    audio-envs | audio-smoke | audio-contract  (need STILLFACE_AUDIO_ENVS)"
+	@echo "Video:    video-env | video-contract | video-run LEVEL=2hz | video-status | video-pause | video-resume"
 	@echo "Cleanup:  clean"
 
 # ── Audio model environments (local only, not in CI) ───────────────────────────
@@ -37,6 +39,41 @@ audio-smoke:
 audio-contract:
 	@test -n "$(STILLFACE_AUDIO_ENVS)" || (echo "Set STILLFACE_AUDIO_ENVS first" && exit 1)
 	uv run python -m unittest -v tests.features.audio.test_model_contract
+
+# ── Video model environment and run (local only, not in CI) ────────────────────
+# One uv project (envs/video) whose environment lives outside the repository. The run is
+# detached and resumable: stop it with video-pause (or kill it), start it again any time.
+
+STILLFACE_VIDEO_ENV ?= $(HOME)/.cache/stillface/envs/video
+VIDEO_PY := $(STILLFACE_VIDEO_ENV)/bin/python
+LEVEL ?= 2hz
+VIDEO_LOGS := data/DB_PROCESSED/ELTE-PPK_StillFace/video/logs
+
+video-env:
+	UV_PROJECT_ENVIRONMENT="$(STILLFACE_VIDEO_ENV)" uv sync --project envs/video
+	@if [ -n "$(EXORDIUM_DIR)" ]; then \
+		uv pip install --python "$(VIDEO_PY)" -e "$(EXORDIUM_DIR)[video]"; \
+	fi
+
+video-contract:
+	$(VIDEO_PY) -m unittest -v tests.features.video.test_model_contract
+
+# Fully detached (own session via POSIX setsid): survives the terminal or agent session ending.
+# The supervisor restarts the resumable run after a crash until every session is done.
+video-run:
+	@mkdir -p $(VIDEO_LOGS)
+	perl -MPOSIX -e 'POSIX::setsid() or die; open STDIN, "<", "/dev/null"; open STDOUT, ">>", shift; open STDERR, ">&STDOUT"; exec @ARGV or die' \
+		"$(VIDEO_LOGS)/run_$(LEVEL).log" $(VIDEO_PY) -m stillface.cli video supervise --level $(LEVEL) &
+	@echo "Started; follow with: tail -f $(VIDEO_LOGS)/run_$(LEVEL).log"
+
+video-status:
+	$(VIDEO_PY) -m stillface.cli video status --level $(LEVEL)
+
+video-pause:
+	uv run python -m stillface.cli video pause
+
+video-resume:
+	uv run python -m stillface.cli video resume
 
 # ── Setup ──────────────────────────────────────────────────────────────────────
 

@@ -23,6 +23,7 @@ from stillface.features.gaze.estimator import GazeEstimator
 from stillface.features.gaze.heads import HeadTracker
 from stillface.features.gaze.pilot import run_heads
 from stillface.features.gaze.pipeline import run_gaze
+from stillface.features.video.cli import add_video_parser, run_video
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
         step.add_argument("--overwrite", action="store_true", help="Recompute existing outputs")
         step.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Gaze config")
     add_audio_parser(groups)
+    add_video_parser(groups)
     return parser
 
 
@@ -124,6 +126,8 @@ def main(
 
     if args.group == "audio":
         return run_audio(args, paths)
+    if args.group == "video":
+        return run_video(args, paths)
     if args.group == "features":
         config = load_gaze_config(args.config)
         tracker = head_tracker_factory(paths)
@@ -163,3 +167,7 @@ def main(
         report.to_csv(out, index=False)
         logger.info("Wrote %d missing recordings to %s", len(report), out)
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

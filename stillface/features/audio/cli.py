@@ -20,6 +20,7 @@ from stillface.features.audio.fusion import run_fusion
 from stillface.features.audio.gating import run_gating
 from stillface.features.audio.infer import run_model
 from stillface.features.audio.inventory import build_inventory, read_inventory, write_inventory
+from stillface.features.audio.mother import PACKAGE_DIR, build_package, zip_package
 from stillface.features.audio.prepare import prepare_all
 from stillface.features.audio.registry import ENVS_VAR, build_adapter, envs_root
 from stillface.features.audio.roles import assign_roles, write_listening
@@ -66,6 +67,9 @@ def add_audio_parser(groups: argparse._SubParsersAction) -> None:
     export.add_argument("--session-id", nargs="+", help="Sessions; all in scope if omitted")
     qc = audio.add_parser("qc", help="QC record per session, QC summary and listening list")
     qc.add_argument("--session-id", nargs="+", help="Sessions; all in scope if omitted")
+    mother = audio.add_parser("mother", help="Mother prosody package (play and reunion)")
+    mother.add_argument("--session-id", nargs="+", help="Sessions; all in scope if omitted")
+    mother.add_argument("--zip", type=Path, help="Also write the package as this .zip file")
     run = audio.add_parser("run", help="The whole chain, resumable")
     run.add_argument("--session-id", nargs="+", help="Sessions; all in scope if omitted")
     run.add_argument("--sessions-file", type=Path, help="Text file with one session id per line")
@@ -73,7 +77,20 @@ def add_audio_parser(groups: argparse._SubParsersAction) -> None:
     run.add_argument(
         "--envs", type=Path, help="Model environments (default: $STILLFACE_AUDIO_ENVS)"
     )
-    for step in (inventory, prepare, infer, roles, fuse, gate, asr, affect, export, qc, run):
+    for step in (
+        inventory,
+        prepare,
+        infer,
+        roles,
+        fuse,
+        gate,
+        asr,
+        affect,
+        export,
+        qc,
+        mother,
+        run,
+    ):
         step.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Audio config")
 
 
@@ -165,6 +182,11 @@ def run_audio(args: argparse.Namespace, paths: DatasetPaths) -> int:
     elif args.command == "qc":
         records = [session_qc(paths, s, config) for s in args.session_id or scope_sessions(paths)]
         write_dataset_tables(paths, records)
+    elif args.command == "mother":
+        failed = build_package(paths, args.session_id or scope_sessions(paths))
+        if args.zip:
+            zip_package(paths.audio_dir / PACKAGE_DIR, args.zip)
+        return 1 if failed else 0
     elif args.command == "run":
         sessions = list(args.session_id or [])
         if args.sessions_file:

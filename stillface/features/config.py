@@ -31,10 +31,32 @@ def load_config[T](path: Path, cls: type[T], supported_version: int) -> T:
         FileNotFoundError: If ``path`` does not exist.
         ConfigError: If the content is invalid.
     """
-    data = tomllib.loads(path.read_text())
+    return config_from_dict(tomllib.loads(path.read_text()), cls, supported_version, str(path))
+
+
+def config_from_dict[T](
+    data: dict[str, Any], cls: type[T], supported_version: int, source: str = "config"
+) -> T:
+    """Build a configuration dataclass from already parsed TOML data.
+
+    Same rules as :func:`load_config`; useful when a caller handles some free-form tables
+    itself before building the typed rest.
+
+    Args:
+        data: Parsed TOML table.
+        cls: Configuration dataclass to build.
+        supported_version: The only accepted value of the ``version`` key.
+        source: Name used in error messages.
+
+    Returns:
+        The configuration instance.
+
+    Raises:
+        ConfigError: If the content is invalid.
+    """
     if data.get("version") != supported_version:
         raise ConfigError(
-            f"{path}: unsupported or missing version {data.get('version')!r}, "
+            f"{source}: unsupported or missing version {data.get('version')!r}, "
             f"expected {supported_version}"
         )
     return _build(data, cls, "")

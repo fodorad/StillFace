@@ -145,6 +145,11 @@ class DatasetPaths:
         return self.processed_dir / "audio"
 
     @property
+    def video_dir(self) -> Path:
+        """Video extraction outputs (gaze, head pose, VFOA): sessions, dataset tables, logs."""
+        return self.processed_dir / "video"
+
+    @property
     def thumbnails_dir(self) -> Path:
         """Flat folder with one thumbnail per session."""
         return self.processed_dir / "Thumbnails"

@@ -116,6 +116,9 @@ class TestModelContracts(unittest.TestCase):
     def test_10_egemaps(self):
         self.run_model("egemaps")
 
+    def test_10_egemaps_lld(self):
+        self.run_model("egemaps_lld")
+
     def test_11_emotion2vec(self):
         self.run_model("emotion2vec")
 
