@@ -7,7 +7,12 @@ import numpy as np
 from stillface.features.audio.config import AudioConfig, ModelConfig, load_audio_config
 from stillface.features.audio.media import write_wav
 from stillface.features.audio.models import InferenceError, InferenceRequest, Segment
-from stillface.features.audio.prosody import EgemapsAdapter, ProsodyAdapter
+from stillface.features.audio.prosody import (
+    F0_LLD,
+    EgemapsAdapter,
+    EgemapsLldAdapter,
+    ProsodyAdapter,
+)
 from stillface.features.audio.registry import build_adapter
 
 RATE = 16000
@@ -64,6 +69,29 @@ class TestProsody(unittest.TestCase):
             [InferenceRequest("1/play", self.dir / "no.wav", 1.0)]
         )
         self.assertIsInstance(missing[0], InferenceError)
+
+    def test_egemaps_lld_frames(self):
+        burst = self.dir / "burst.wav"
+        tone = 0.3 * np.sin(2 * np.pi * 220 * np.arange(RATE) / RATE)
+        write_wav(burst, np.concatenate([np.zeros(RATE), tone, np.zeros(RATE)]), RATE)
+        result = EgemapsLldAdapter("egemaps_lld").run([InferenceRequest("1/play", burst, 3.0)])[0]
+        group = result.frames["lld"]
+        self.assertEqual(group.values.shape, (len(group.times), 25))
+        np.testing.assert_allclose(np.diff(group.times), 0.01)
+        f0 = group.values[:, group.names.index(F0_LLD)]
+        voiced = group.times[np.isfinite(f0)]
+        self.assertAlmostEqual(voiced.min(), 1.0, delta=0.03)
+        self.assertAlmostEqual(voiced.max(), 2.0, delta=0.03)
+        nz = [i for i, name in enumerate(group.names) if name.endswith("sma3nz")]
+        self.assertTrue(np.isnan(group.values[~np.isfinite(f0)][:, nz]).all())
+        loudness = group.values[:, group.names.index("Loudness_sma3")]
+        self.assertTrue(np.isfinite(loudness).all())
+
+    def test_egemaps_lld_error(self):
+        out = EgemapsLldAdapter("egemaps_lld").run(
+            [InferenceRequest("1/play", self.dir / "no.wav", 1.0)]
+        )
+        self.assertIsInstance(out[0], InferenceError)
 
     def test_egemaps_per_segment(self):
         adapter = EgemapsAdapter("egemaps")

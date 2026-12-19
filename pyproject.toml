@@ -28,6 +28,8 @@ dependencies = [
   "opencv-python",
   "openpyxl",
   "pandas",
+  "plotly>=7.2.0",
+  "pyarrow",
   "tqdm",
 ]
 
@@ -125,6 +127,8 @@ include = [
   "stillface/features/gaze/gdino_heads.py",
   "stillface/features/audio/prosody.py",
   "stillface/features/audio/workers/*.py",
+  "stillface/features/video/adapters.py",
+  "stillface/features/video/frames.py",
 ]
 
 [tool.ty.overrides.rules]
