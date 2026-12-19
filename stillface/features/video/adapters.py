@@ -7,20 +7,20 @@ so "absent" and "not computed" stay distinguishable.
 
 Steps and what each reads:
 
-========== =========== ==========================================================
-step        requires    output per frame
-========== =========== ==========================================================
-anchors     (anchor)    Grounding DINO baby / person / hand boxes (0.5 Hz grid)
-pose        anchors     YOLO11x persons, RTMW-x skeleton, head and hand boxes per role
-stability   pose        background shift against the nearest anchor frame
-faces       pose        YOLO11 face box and 5 keypoints matched to each head
+=========== =========== ==========================================================
+step         requires    output per frame
+=========== =========== ==========================================================
+anchors      (anchor)    Grounding DINO baby / person / hand boxes (0.5 Hz grid)
+pose         anchors     YOLO11x persons, RTMW-x skeleton, head and hand boxes per role
+stability    pose        background shift against the nearest anchor frame
+faces        pose        YOLO11 face box and 5 keypoints matched to each head
 headpose360 pose        6DRepNet360 rotation, yaw / pitch / roll, facing vector
-facemesh    faces       FaceMesh pose (solvePnP) and eye landmarks (frontal faces only)
-gazelle     pose        Gaze-LLE peak, in / out, masses in the partner's boxes,
-                        top peaks, 32x32 uint8 heatmap
-l2cs        faces       L2CS-Net gaze yaw / pitch
-blink       faces       BlinkCNN eye-closure probability per eye
-========== =========== ==========================================================
+facemesh     faces       FaceMesh pose (solvePnP) and eye landmarks (frontal faces only)
+gazelle      pose        Gaze-LLE peak, in / out, masses in the partner's boxes,
+                         top peaks, 32x32 uint8 heatmap
+l2cs         faces       L2CS-Net gaze yaw / pitch
+blink        faces       BlinkCNN eye-closure probability per eye
+=========== =========== ==========================================================
 """
 
 import logging

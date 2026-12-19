@@ -52,8 +52,16 @@ from stillface.features.video.store import (
 
 logger = logging.getLogger(__name__)
 
-DONE, FAILED, BUSY, PAUSED, NO_SPACE = "done", "failed", "busy", "paused", "no_space"
-"""Outcomes of a session run."""
+DONE: str = "done"
+"""Session status: finished."""
+FAILED: str = "failed"
+"""Session status: a step failed."""
+BUSY: str = "busy"
+"""Session status: locked by another run."""
+PAUSED: str = "paused"
+"""Session status: a pause was requested."""
+NO_SPACE: str = "no_space"
+"""Session status: not enough free disk space."""
 
 SETUPS: dict[frozenset[str], str] = {
     frozenset({"mother", "baby", "window", "door"}): "4cam",
