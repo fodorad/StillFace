@@ -27,7 +27,17 @@ def _egemaps(name: str, model: ModelConfig) -> ModelAdapter:
     return EgemapsAdapter(name, model)
 
 
-IN_PROCESS: dict[str, InProcessFactory] = {"prosody": _prosody, "egemaps": _egemaps}
+def _egemaps_lld(name: str, model: ModelConfig) -> ModelAdapter:
+    from stillface.features.audio.prosody import EgemapsLldAdapter
+
+    return EgemapsLldAdapter(name, model)
+
+
+IN_PROCESS: dict[str, InProcessFactory] = {
+    "prosody": _prosody,
+    "egemaps": _egemaps,
+    "egemaps_lld": _egemaps_lld,
+}
 """In-process models (no ``env``) by name."""
 
 
