@@ -35,6 +35,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+  "pillow",
   "coverage",
   "pre-commit",
   "ruff",

@@ -1241,6 +1241,7 @@ requires-dist = [
     { name = "openpyxl" },
     { name = "opensmile", marker = "extra == 'audio'" },
     { name = "pandas" },
+    { name = "pillow", marker = "extra == 'dev'" },
     { name = "pillow", marker = "extra == 'features'" },
     { name = "plotly", specifier = ">=7.2.0" },
     { name = "praat-parselmouth", marker = "extra == 'audio'" },
