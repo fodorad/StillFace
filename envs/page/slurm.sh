@@ -7,7 +7,6 @@
 #SBATCH --mem=20G
 #SBATCH --time=12:00:00
 set -euo pipefail
-umask 077  # the clips show identifiable people and the nodes are shared
 
 session=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$1")
 test -n "$session"
@@ -30,7 +29,7 @@ export UV_PROJECT_ENVIRONMENT=$node_dir/env UV_CACHE_DIR=$node_dir/uv HF_HOME=$n
     uv sync -q --frozen --project envs/page
 ) 9>"$node_dir/lock"
 
-work=$(mktemp -d /tmp/page.XXXXXXXXXX)
+work=$(mktemp -d /tmp/page.XXXXXXXXXX)  # private (mode 700): the clips show identifiable people
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/ffmpeg" "$work/raw/Sessions/$session/processed"
 tar -xf "$STILLFACE_FFMPEG_TAR" -C "$work/ffmpeg" --strip-components=1
