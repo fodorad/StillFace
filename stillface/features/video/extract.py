@@ -275,6 +275,8 @@ class Extractor:
         manifest = Manifest.load(manifest_path, session)
         self._retire_outdated(store, manifest)
         runnable, unavailable = self._runnable()
+        if level in manifest.levels:  # an interrupted run must not look finished
+            manifest.levels[level]["status"] = "pending"
         manifest.save(manifest_path)
         result = SessionResult(session, DONE, unavailable=unavailable)
         failed = False

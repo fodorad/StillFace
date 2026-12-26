@@ -77,6 +77,31 @@ class ExtractCase(unittest.TestCase):
         return SessionStore(root, sid).read(step, key)
 
 
+class TestAddedStep(ExtractCase):
+    def test_a_step_added_to_a_finished_level_survives_an_interruption(self) -> None:
+        self.extractor(chain()[:2]).run("10hz", ["1"])
+        broken = chain(gaze={"fail_after": 1})
+        broken[2].run = self.killed(broken[2].run)  # a kill, not an error the run could record
+        with self.assertRaises(KeyboardInterrupt):
+            self.extractor(broken).run("10hz", ["1"])
+        again = self.extractor(chain())
+        self.assertFalse(again.is_complete("1", "10hz"))
+        self.assertEqual([r.status for r in again.run("10hz", ["1"])], [DONE])
+        store = SessionStore(self.video_root(), "1")
+        for key in CLIPS:
+            self.assertEqual(store.done("gaze", key), store.done("pose", key))
+
+    @staticmethod
+    def killed(run):
+        def wrapped(frames, context):
+            try:
+                return run(frames, context)
+            except RuntimeError as error:
+                raise KeyboardInterrupt from error
+
+        return wrapped
+
+
 class TestInvariance(ExtractCase):
     def assert_same_raw(self, first: Path, second: Path) -> None:
         for sid in ("1", "2"):

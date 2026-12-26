@@ -129,6 +129,7 @@ include = [
   "stillface/features/audio/workers/*.py",
   "stillface/features/video/adapters.py",
   "stillface/features/video/frames.py",
+  "stillface/features/video/page.py",
 ]
 
 [tool.ty.overrides.rules]

@@ -15,6 +15,7 @@ from stillface.features.video.adapters import (
 )
 from stillface.features.video.config import VideoConfig
 from stillface.features.video.models import FrameModel
+from stillface.features.video.page import PageStep
 
 STEPS: dict[str, type] = {
     "anchors": AnchorStep,
@@ -24,6 +25,7 @@ STEPS: dict[str, type] = {
     "headpose360": HeadPose360Step,
     "facemesh": FaceMeshStep,
     "gazelle": GazelleStep,
+    "page": PageStep,
     "l2cs": L2csStep,
     "blink": BlinkStep,
 }
