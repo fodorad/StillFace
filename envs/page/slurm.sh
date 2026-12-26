@@ -7,6 +7,7 @@
 #SBATCH --mem=20G
 #SBATCH --time=12:00:00
 set -euo pipefail
+umask 077  # the clips show identifiable people and the nodes are shared
 
 session=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$1")
 test -n "$session"
@@ -16,13 +17,19 @@ processed=${STILLFACE_PROCESSED_DIR:-data/DB_PROCESSED/$dataset}
 export UV_LINK_MODE=copy PYTHONUNBUFFERED=1
 
 # One environment per node, shared by its tasks; the lock makes the first task build it.
-export UV_PROJECT_ENVIRONMENT=/tmp/$USER-stillface-page-env
+node_dir=/tmp/$USER-stillface-page
+mkdir -m 700 "$node_dir" 2>/dev/null || true
+if [ -L "$node_dir" ] || [ ! -O "$node_dir" ] || [ "$(stat -c %a "$node_dir")" != 700 ]; then
+    echo "$node_dir is not a private folder of $USER" >&2
+    exit 1
+fi
+export UV_PROJECT_ENVIRONMENT=$node_dir/env
 (
     flock 9
     uv sync -q --frozen --project envs/page
-) 9>"/tmp/$USER-stillface-page-env.lock"
+) 9>"$node_dir/lock"
 
-work=/tmp/$USER-page-$SLURM_JOB_ID
+work=$(mktemp -d /tmp/page.XXXXXXXXXX)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/ffmpeg" "$work/raw/Sessions/$session/processed"
 tar -xf "$STILLFACE_FFMPEG_TAR" -C "$work/ffmpeg" --strip-components=1
