@@ -14,7 +14,7 @@ test -n "$session"
 dataset=ELTE-PPK_StillFace
 raw=${STILLFACE_RAW_DIR:-data/DB/$dataset}
 processed=${STILLFACE_PROCESSED_DIR:-data/DB_PROCESSED/$dataset}
-export UV_LINK_MODE=copy PYTHONUNBUFFERED=1
+export PYTHONUNBUFFERED=1
 
 # One environment per node, shared by its tasks; the lock makes the first task build it.
 node_dir=/tmp/$USER-stillface-page
@@ -23,7 +23,8 @@ if [ -L "$node_dir" ] || [ ! -O "$node_dir" ] || [ "$(stat -c %a "$node_dir")" !
     echo "$node_dir is not a private folder of $USER" >&2
     exit 1
 fi
-export UV_PROJECT_ENVIRONMENT=$node_dir/env
+# Everything on the node's own disk: parallel nodes collide in a cache on the shared storage.
+export UV_PROJECT_ENVIRONMENT=$node_dir/env UV_CACHE_DIR=$node_dir/uv HF_HOME=$node_dir/hf
 (
     flock 9
     uv sync -q --frozen --project envs/page

@@ -77,7 +77,7 @@ def pixel_box(box: Box | None, width: int, height: int) -> tuple[int, int, int, 
 
 
 def image_array(frame: np.ndarray, size: int, box: Sequence[int] | None = None) -> np.ndarray:
-    """An image, or a crop of it, resized and normalized as by the PaGE image processor.
+    """An image, or a crop of it, resized as by the PaGE image processor.
 
     Args:
         frame: RGB uint8 image ``(H, W, 3)``.
@@ -85,15 +85,22 @@ def image_array(frame: np.ndarray, size: int, box: Sequence[int] | None = None) 
         box: Integer crop ``(x0, y0, x1, y1)``; the whole image if None.
 
     Returns:
-        Float32 array ``(3, size, size)``.
+        Uint8 array ``(size, size, 3)``; it is normalized on the device (:func:`normalized`).
     """
     from PIL import Image
 
     if box is not None:
         frame = frame[box[1] : box[3], box[0] : box[2]]
-    image = Image.fromarray(frame).resize((size, size), Image.Resampling.BILINEAR)
-    scaled = np.asarray(image, np.float32) / 255.0
-    return ((scaled - MEAN) / STD).transpose(2, 0, 1)
+    return np.asarray(Image.fromarray(frame).resize((size, size), Image.Resampling.BILINEAR))
+
+
+def normalized(images: np.ndarray, device: str) -> Any:
+    """Uint8 images ``(n, size, size, 3)`` as the normalized ``(n, 3, size, size)`` tensor."""
+    import torch
+
+    scaled = torch.from_numpy(images).to(device).permute(0, 3, 1, 2).float() / 255.0
+    mean, std = (torch.tensor(v, device=device).view(1, 3, 1, 1) for v in (MEAN, STD))
+    return (scaled - mean) / std
 
 
 def load_page(variant: str, device: str) -> Any:  # pragma: no cover - needs the PaGE environment
@@ -208,8 +215,8 @@ class PageStep:
         """One forward pass.
 
         Args:
-            scenes: ``(frames, 3, 512, 512)`` normalized images.
-            crops: ``(heads, 3, 256, 256)`` normalized head crops, frame by frame.
+            scenes: ``(frames, 512, 512, 3)`` uint8 images.
+            crops: ``(heads, 256, 256, 3)`` uint8 head crops, frame by frame.
             boxes: Normalized head boxes of every frame.
 
         Returns:
@@ -229,8 +236,8 @@ class PageStep:
         ):
             out = self._model.get_logits(
                 {
-                    "images": torch.from_numpy(scenes).to(device),
-                    "head_images": [torch.from_numpy(crops).to(device)],
+                    "images": normalized(scenes, device),
+                    "head_images": [normalized(crops, device)],
                     "bboxes": boxes,
                 }
             )
@@ -250,7 +257,7 @@ class PageStep:
         records = [self.record({}, *nothing, pose, width, height) for pose in poses]
         todo = [k for k, found in enumerate(heads) if found]
         size = int(self.options.get("batch", 16))
-        with ThreadPoolExecutor(int(self.options.get("workers", 4))) as pool:
+        with ThreadPoolExecutor(int(self.options.get("workers", 6))) as pool:
             scenes = {k: pool.submit(image_array, frames[k], SCENE_SIZE) for k in todo}
             crops = {
                 k: [pool.submit(image_array, frames[k], HEAD_SIZE, b) for b in heads[k].values()]

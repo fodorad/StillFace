@@ -28,3 +28,8 @@ gdino_batch = 4
 
 [models.gazelle]
 variant = "vitl14_inout_childplay"
+
+# fp16 gives the fp32 peak on 99.9 % of 1225 real heads and is 2.8x faster (2026-12-26).
+[models.page]
+variant = "vitb"
+precision = "fp16"

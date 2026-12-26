@@ -16,6 +16,7 @@ make page-run SESSIONS=list.txt    # SLURM array, one session per task, at most 
   frame and person. `gaze_x` / `gaze_y` mean nothing where `inout` is low; a missing head has NaN values.
 - **Resume:** run the same command again; finished sessions exit at once.
 - **Variables of the job:** `STILLFACE_FFMPEG_TAR` (required: shared FFmpeg 8 build for torchcodec),
-  `STILLFACE_RAW_DIR`, `STILLFACE_PROCESSED_DIR`, `UV_CACHE_DIR`, `HF_HOME`.
+  `STILLFACE_RAW_DIR`, `STILLFACE_PROCESSED_DIR`. Environment, model and clips live in private folders
+  of the node's `/tmp`; the clips are deleted when the task ends.
 - **Pins:** `transformers` is the version PaGE was released with. `rtmlib` and `ultralytics` are not run, but
   their versions belong to the identity of the stored head boxes: the run refuses to start if they differ.

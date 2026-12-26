@@ -8,6 +8,7 @@ import argparse
 import os
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -27,6 +28,7 @@ from stillface.features.video.page import (
     STD,
     PageStep,
     image_array,
+    normalized,
     pixel_box,
     stage_session,
 )
@@ -50,10 +52,10 @@ class EchoPage(PageStep):
     """PaGE step whose "network" points at a cell given by the red value of the head crop."""
 
     def predict(self, scenes, crops, boxes):
-        assert scenes.shape[1:] == (3, SCENE_SIZE, SCENE_SIZE)
-        assert crops.shape == (sum(map(len, boxes)), 3, HEAD_SIZE, HEAD_SIZE)
+        assert scenes.shape == (len(boxes), SCENE_SIZE, SCENE_SIZE, 3)
+        assert crops.shape == (sum(map(len, boxes)), HEAD_SIZE, HEAD_SIZE, 3)
         self.batches = [*getattr(self, "batches", []), [len(b) for b in boxes]]
-        red = np.round((crops[:, 0].mean((1, 2)) * STD[0] + MEAN[0]) * 255).astype(int)
+        red = np.round(crops[..., 0].mean((1, 2))).astype(int)
         heat = np.zeros((len(red), 64, 64), np.float32)
         heat[np.arange(len(red)), red // 64, red % 64] = 0.9
         ends = np.cumsum([len(b) for b in boxes])[:-1]
@@ -73,14 +75,19 @@ class TestPreprocessing(unittest.TestCase):
         for box in (None, [5.0, 5.0, 5.2, 90.0], [-50, 0, -10, 40], [10, 1090, 60, 1200]):
             self.assertIsNone(pixel_box(box, W, H), box)
 
-    def test_crop_is_the_box_and_is_normalized(self) -> None:
+    def test_crop_is_the_box_without_its_surroundings(self) -> None:
         frame = np.zeros((100, 200, 3), np.uint8)
         frame[20:40, 50:90] = (255, 0, 51)
         out = image_array(frame, 16, (50, 20, 90, 40))
-        self.assertEqual((out.shape, out.dtype), ((3, 16, 16), np.float32))
-        expected = (np.array([1.0, 0.0, 0.2]) - MEAN) / STD
-        np.testing.assert_allclose(out.mean((1, 2)), expected, atol=1e-5)
-        self.assertEqual(image_array(frame, 32).shape, (3, 32, 32))
+        self.assertEqual((out.shape, out.dtype), ((16, 16, 3), np.uint8))
+        self.assertTrue((out == (255, 0, 51)).all())
+        self.assertEqual(image_array(frame, 32).shape, (32, 32, 3))
+
+    @unittest.skipUnless(find_spec("torch"), "needs torch")
+    def test_normalization_matches_the_image_processor(self) -> None:
+        images = np.random.default_rng(0).integers(0, 256, (2, 8, 8, 3), np.uint8)
+        expected = ((images.astype(np.float32) / 255.0 - MEAN) / STD).transpose(0, 3, 1, 2)
+        np.testing.assert_allclose(normalized(images, "cpu").numpy(), expected, atol=1e-6)
 
 
 class TestStep(unittest.TestCase):
