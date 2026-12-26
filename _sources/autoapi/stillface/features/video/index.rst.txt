@@ -24,6 +24,7 @@ Submodules
    /autoapi/stillface/features/video/frames/index
    /autoapi/stillface/features/video/geometry/index
    /autoapi/stillface/features/video/models/index
+   /autoapi/stillface/features/video/page/index
    /autoapi/stillface/features/video/registry/index
    /autoapi/stillface/features/video/signals/index
    /autoapi/stillface/features/video/store/index

@@ -286,6 +286,7 @@
 <li class="toctree-l5"><a class="reference internal" href="../frames/index.html">stillface.features.video.frames</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../geometry/index.html">stillface.features.video.geometry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../page/index.html">stillface.features.video.page</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../registry/index.html">stillface.features.video.registry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../signals/index.html">stillface.features.video.signals</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../store/index.html">stillface.features.video.store</a></li>
@@ -386,7 +387,10 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.cli.derive" title="stillface.features.video.cli.derive"><code class="xref py py-obj docutils literal notranslate"><span class="pre">derive</span></code></a>(→ int)</p></td>
 <td><p>Rebuild <code class="docutils literal notranslate"><span class="pre">derived/signals_&lt;level&gt;.parquet</span></code> of every session finished at a level.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.cli.run_video" title="stillface.features.video.cli.run_video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_video</span></code></a>(→ int)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#stillface.features.video.cli.run_page" title="stillface.features.video.cli.run_page"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_page</span></code></a>(→ int)</p></td>
+<td><p>Run the PaGE step in its own store on the head boxes of a finished extraction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#stillface.features.video.cli.run_video" title="stillface.features.video.cli.run_video"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_video</span></code></a>(→ int)</p></td>
 <td><p>Run a <code class="docutils literal notranslate"><span class="pre">video</span></code> subcommand.</p></td>
 </tr>
 </tbody>
@@ -515,6 +519,29 @@ by default; replaceable in tests).</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="stillface.features.video.cli.run_page">
+<span class="sig-prename descclassname"><span class="pre">stillface.features.video.cli.</span></span><span class="sig-name descname"><span class="pre">run_page</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../config/index.html#stillface.config.DatasetPaths" title="stillface.config.DatasetPaths"><span class="pre">stillface.config.DatasetPaths</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">pose_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../config/index.html#stillface.features.video.config.VideoConfig" title="stillface.features.video.config.VideoConfig"><span class="pre">stillface.features.video.config.VideoConfig</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sessions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">collections.abc.Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">models_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stillface.features.video.cli.ModelsFactory" title="stillface.features.video.cli.ModelsFactory"><span class="pre">ModelsFactory</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../frames/index.html#stillface.features.video.frames.FrameSource" title="stillface.features.video.frames.FrameSource"><span class="pre">stillface.features.video.frames.FrameSource</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/cli.html#run_page"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.cli.run_page" title="Link to this definition">¶</a></dt>
+<dd><p>Run the PaGE step in its own store on the head boxes of a finished extraction.</p>
+<p>Resumable like <code class="docutils literal notranslate"><span class="pre">video</span> <span class="pre">run</span></code>. Every finished session gets <code class="docutils literal notranslate"><span class="pre">derived/page_gaze_&lt;level&gt;.parquet</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>paths</strong> – Dataset locations; <code class="docutils literal notranslate"><span class="pre">paths.video_dir</span></code> is the PaGE store.</p></li>
+<li><p><strong>pose_root</strong> – Video output root of the finished extraction (only read).</p></li>
+<li><p><strong>config</strong> – Video configuration.</p></li>
+<li><p><strong>sessions</strong> – Sessions to run.</p></li>
+<li><p><strong>level</strong> – Level finished in <code class="docutils literal notranslate"><span class="pre">pose_root</span></code>.</p></li>
+<li><p><strong>models_factory</strong> – Builds the model steps.</p></li>
+<li><p><strong>source</strong> – Frame decoder.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>0 when every session is done, 3 when paused, 1 otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="stillface.features.video.cli.run_video">
 <span class="sig-prename descclassname"><span class="pre">stillface.features.video.cli.</span></span><span class="sig-name descname"><span class="pre">run_video</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">argparse.Namespace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="../../../config/index.html#stillface.config.DatasetPaths" title="stillface.config.DatasetPaths"><span class="pre">stillface.config.DatasetPaths</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">models_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stillface.features.video.cli.ModelsFactory" title="stillface.features.video.cli.ModelsFactory"><span class="pre">ModelsFactory</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#stillface.features.video.cli.SourceFactory" title="stillface.features.video.cli.SourceFactory"><span class="pre">SourceFactory</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="reference internal" href="../../../../../_modules/stillface/features/video/cli.html#run_video"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stillface.features.video.cli.run_video" title="Link to this definition">¶</a></dt>
 <dd><p>Run a <code class="docutils literal notranslate"><span class="pre">video</span></code> subcommand.</p>
@@ -609,6 +636,7 @@ by default; replaceable in tests).</p></li>
 <li><a class="reference internal" href="#stillface.features.video.cli.EXIT_PAUSED"><code class="docutils literal notranslate"><span class="pre">EXIT_PAUSED</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.video.cli.supervise"><code class="docutils literal notranslate"><span class="pre">supervise()</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.video.cli.derive"><code class="docutils literal notranslate"><span class="pre">derive()</span></code></a></li>
+<li><a class="reference internal" href="#stillface.features.video.cli.run_page"><code class="docutils literal notranslate"><span class="pre">run_page()</span></code></a></li>
 <li><a class="reference internal" href="#stillface.features.video.cli.run_video"><code class="docutils literal notranslate"><span class="pre">run_video()</span></code></a></li>
 </ul>
 </li>

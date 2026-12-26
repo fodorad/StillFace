@@ -285,6 +285,7 @@
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/frames/index.html">stillface.features.video.frames</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/geometry/index.html">stillface.features.video.geometry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/page/index.html">stillface.features.video.page</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/registry/index.html">stillface.features.video.registry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/signals/index.html">stillface.features.video.signals</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/store/index.html">stillface.features.video.store</a></li>
@@ -347,6 +348,7 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">VideoConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageStep</span>
 
 <span class="n">STEPS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"anchors"</span><span class="p">:</span> <span class="n">AnchorStep</span><span class="p">,</span>
@@ -356,6 +358,7 @@
     <span class="s2">"headpose360"</span><span class="p">:</span> <span class="n">HeadPose360Step</span><span class="p">,</span>
     <span class="s2">"facemesh"</span><span class="p">:</span> <span class="n">FaceMeshStep</span><span class="p">,</span>
     <span class="s2">"gazelle"</span><span class="p">:</span> <span class="n">GazelleStep</span><span class="p">,</span>
+    <span class="s2">"page"</span><span class="p">:</span> <span class="n">PageStep</span><span class="p">,</span>
     <span class="s2">"l2cs"</span><span class="p">:</span> <span class="n">L2csStep</span><span class="p">,</span>
     <span class="s2">"blink"</span><span class="p">:</span> <span class="n">BlinkStep</span><span class="p">,</span>
 <span class="p">}</span>

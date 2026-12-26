@@ -32,6 +32,7 @@ Functions
    stillface.features.video.cli.summarize
    stillface.features.video.cli.supervise
    stillface.features.video.cli.derive
+   stillface.features.video.cli.run_page
    stillface.features.video.cli.run_video
 
 
@@ -117,6 +118,23 @@ Module Contents
    Rebuild ``derived/signals_<level>.parquet`` of every session finished at a level.
 
    :returns: 0, or 1 if a session failed (logged; the others are still written).
+
+
+.. py:function:: run_page(paths: stillface.config.DatasetPaths, pose_root: pathlib.Path, config: stillface.features.video.config.VideoConfig, sessions: collections.abc.Sequence[str], level: str, models_factory: ModelsFactory, source: stillface.features.video.frames.FrameSource) -> int
+
+   Run the PaGE step in its own store on the head boxes of a finished extraction.
+
+   Resumable like ``video run``. Every finished session gets ``derived/page_gaze_<level>.parquet``.
+
+   :param paths: Dataset locations; ``paths.video_dir`` is the PaGE store.
+   :param pose_root: Video output root of the finished extraction (only read).
+   :param config: Video configuration.
+   :param sessions: Sessions to run.
+   :param level: Level finished in ``pose_root``.
+   :param models_factory: Builds the model steps.
+   :param source: Frame decoder.
+
+   :returns: 0 when every session is done, 3 when paused, 1 otherwise.
 
 
 .. py:function:: run_video(args: argparse.Namespace, paths: stillface.config.DatasetPaths, models_factory: ModelsFactory | None = None, source_factory: SourceFactory | None = None) -> int

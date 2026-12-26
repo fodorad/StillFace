@@ -285,6 +285,7 @@
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/frames/index.html">stillface.features.video.frames</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/geometry/index.html">stillface.features.video.geometry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/page/index.html">stillface.features.video.page</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/registry/index.html">stillface.features.video.registry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/signals/index.html">stillface.features.video.signals</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/store/index.html">stillface.features.video.store</a></li>
@@ -633,6 +634,8 @@
         <span class="n">manifest</span> <span class="o">=</span> <span class="n">Manifest</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">,</span> <span class="n">session</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_retire_outdated</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">manifest</span><span class="p">)</span>
         <span class="n">runnable</span><span class="p">,</span> <span class="n">unavailable</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_runnable</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">manifest</span><span class="o">.</span><span class="n">levels</span><span class="p">:</span>  <span class="c1"># an interrupted run must not look finished</span>
+            <span class="n">manifest</span><span class="o">.</span><span class="n">levels</span><span class="p">[</span><span class="n">level</span><span class="p">][</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"pending"</span>
         <span class="n">manifest</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">)</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">SessionResult</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">DONE</span><span class="p">,</span> <span class="n">unavailable</span><span class="o">=</span><span class="n">unavailable</span><span class="p">)</span>
         <span class="n">failed</span> <span class="o">=</span> <span class="kc">False</span>

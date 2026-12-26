@@ -285,6 +285,7 @@
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/frames/index.html">stillface.features.video.frames</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/geometry/index.html">stillface.features.video.geometry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/models/index.html">stillface.features.video.models</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/page/index.html">stillface.features.video.page</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/registry/index.html">stillface.features.video.registry</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/signals/index.html">stillface.features.video.signals</a></li>
 <li class="toctree-l5"><a class="reference internal" href="../../../../autoapi/stillface/features/video/store/index.html">stillface.features.video.store</a></li>
@@ -335,6 +336,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
@@ -343,6 +345,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_CONFIG_PATH</span><span class="p">,</span> <span class="n">VideoConfig</span><span class="p">,</span> <span class="n">load_video_config</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.extract</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DONE</span><span class="p">,</span>
+    <span class="n">PAUSED</span><span class="p">,</span>
     <span class="n">Extractor</span><span class="p">,</span>
     <span class="n">camera_setup</span><span class="p">,</span>
     <span class="n">session_order</span><span class="p">,</span>
@@ -383,6 +386,16 @@
             <span class="s2">"--config"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_CONFIG_PATH</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Video config"</span>
         <span class="p">)</span>
         <span class="n">command</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--steps"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Only these model steps (default: all)"</span><span class="p">)</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="s2">"page"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"PaGE gaze on the heads of a finished extraction"</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--level"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">NATIVE</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Level finished in --pose-root"</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--session-id"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Sessions; all analysed if omitted"</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--config"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_CONFIG_PATH</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Video config"</span><span class="p">)</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--pose-root"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+        <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Video output folder with the finished pose (only read); --processed-dir must differ"</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">supervise</span> <span class="o">=</span> <span class="n">video</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="s2">"supervise"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Run, and restart the run after any crash"</span><span class="p">)</span>
     <span class="n">supervise</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--level"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"2hz"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"2hz, 10hz or native"</span><span class="p">)</span>
     <span class="n">supervise</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--config"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_CONFIG_PATH</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Video config"</span><span class="p">)</span>
@@ -581,6 +594,64 @@
 
 
 
+<div class="viewcode-block" id="run_page">
+<a class="viewcode-back" href="../../../../autoapi/stillface/features/video/cli/index.html#stillface.features.video.cli.run_page">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_page</span><span class="p">(</span>
+    <span class="n">paths</span><span class="p">:</span> <span class="n">DatasetPaths</span><span class="p">,</span>
+    <span class="n">pose_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">VideoConfig</span><span class="p">,</span>
+    <span class="n">sessions</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">models_factory</span><span class="p">:</span> <span class="n">ModelsFactory</span><span class="p">,</span>
+    <span class="n">source</span><span class="p">:</span> <span class="n">FrameSource</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run the PaGE step in its own store on the head boxes of a finished extraction.</span>
+
+<span class="sd">    Resumable like ``video run``. Every finished session gets ``derived/page_gaze_&lt;level&gt;.parquet``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        paths: Dataset locations; ``paths.video_dir`` is the PaGE store.</span>
+<span class="sd">        pose_root: Video output root of the finished extraction (only read).</span>
+<span class="sd">        config: Video configuration.</span>
+<span class="sd">        sessions: Sessions to run.</span>
+<span class="sd">        level: Level finished in ``pose_root``.</span>
+<span class="sd">        models_factory: Builds the model steps.</span>
+<span class="sd">        source: Frame decoder.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        0 when every session is done, 3 when paused, 1 otherwise.</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.page</span><span class="w"> </span><span class="kn">import</span> <span class="n">stage_session</span><span class="p">,</span> <span class="n">write_gaze_table</span>
+
+    <span class="n">root</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">video_dir</span>
+    <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">pose_root</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"The PaGE store must not be the finished extraction </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">pose_root</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">2</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">run</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">run</span><span class="p">,</span> <span class="n">disabled_steps</span><span class="o">=</span><span class="p">()))</span>
+    <span class="n">models</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models_factory</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"pose"</span><span class="p">,</span> <span class="s2">"page"</span><span class="p">)]</span>
+    <span class="n">extractor</span> <span class="o">=</span> <span class="n">Extractor</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">models</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">current_git_sha</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()))</span>
+    <span class="n">pose</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"pose"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sid</span> <span class="ow">in</span> <span class="n">sessions</span><span class="p">:</span>
+        <span class="n">finished</span> <span class="o">=</span> <span class="n">Manifest</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">SessionStore</span><span class="p">(</span><span class="n">pose_root</span><span class="p">,</span> <span class="n">sid</span><span class="p">)</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"manifest.json"</span><span class="p">,</span> <span class="n">sid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">finished</span><span class="o">.</span><span class="n">levels</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"status"</span><span class="p">)</span> <span class="o">!=</span> <span class="n">DONE</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> is not finished at </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">sid</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">pose_root</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">pose</span><span class="o">.</span><span class="n">available</span><span class="p">()</span> <span class="ow">and</span> <span class="n">finished</span><span class="o">.</span><span class="n">is_current</span><span class="p">(</span><span class="s2">"pose"</span><span class="p">,</span> <span class="n">extractor</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">pose</span><span class="p">))):</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: this environment would recompute the pose"</span><span class="p">,</span> <span class="n">sid</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mi">2</span>
+        <span class="n">stage_session</span><span class="p">(</span><span class="n">pose_root</span><span class="p">,</span> <span class="n">root</span><span class="p">,</span> <span class="n">sid</span><span class="p">)</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">extractor</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">sessions</span><span class="p">)</span>
+    <span class="n">done</span> <span class="o">=</span> <span class="p">{</span><span class="n">r</span><span class="o">.</span><span class="n">session</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span> <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">DONE</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">r</span><span class="o">.</span><span class="n">unavailable</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">sid</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">done</span><span class="p">):</span>
+        <span class="n">store</span> <span class="o">=</span> <span class="n">SessionStore</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">sid</span><span class="p">)</span>
+        <span class="n">table</span> <span class="o">=</span> <span class="n">write_gaze_table</span><span class="p">(</span><span class="n">store</span><span class="p">,</span> <span class="n">store</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"derived"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"page_gaze_</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">.parquet"</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">: </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">sid</span><span class="p">,</span> <span class="n">table</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="n">PAUSED</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">EXIT_PAUSED</span>
+    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">done</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">sessions</span><span class="p">)</span> <span class="k">else</span> <span class="mi">1</span></div>
+
+
+
 <div class="viewcode-block" id="run_video">
 <a class="viewcode-back" href="../../../../autoapi/stillface/features/video/cli/index.html#stillface.features.video.cli.run_video">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">run_video</span><span class="p">(</span>
@@ -628,6 +699,10 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_models</span> <span class="k">as</span> <span class="n">models_factory</span>
     <span class="k">if</span> <span class="n">source_factory</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">stillface.features.video.frames</span><span class="w"> </span><span class="kn">import</span> <span class="n">TorchcodecSource</span> <span class="k">as</span> <span class="n">source_factory</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="s2">"page"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">run_page</span><span class="p">(</span>
+            <span class="n">paths</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">pose_root</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="n">sessions</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">level</span><span class="p">,</span> <span class="n">models_factory</span><span class="p">,</span> <span class="n">source_factory</span><span class="p">()</span>
+        <span class="p">)</span>
     <span class="n">models</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">models_factory</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">steps</span><span class="p">:</span>
         <span class="n">models</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">steps</span><span class="p">]</span>
