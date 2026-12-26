@@ -3,6 +3,7 @@
 import argparse
 import logging
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import cast
 
@@ -11,6 +12,7 @@ from stillface.features.run_record import current_git_sha
 from stillface.features.video.config import DEFAULT_CONFIG_PATH, VideoConfig, load_video_config
 from stillface.features.video.extract import (
     DONE,
+    PAUSED,
     Extractor,
     camera_setup,
     session_order,
@@ -49,6 +51,16 @@ def add_video_parser(groups: argparse._SubParsersAction) -> None:
             "--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Video config"
         )
         command.add_argument("--steps", nargs="+", help="Only these model steps (default: all)")
+    page = video.add_parser("page", help="PaGE gaze on the heads of a finished extraction")
+    page.add_argument("--level", default=NATIVE, help="Level finished in --pose-root")
+    page.add_argument("--session-id", nargs="+", help="Sessions; all analysed if omitted")
+    page.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Video config")
+    page.add_argument(
+        "--pose-root",
+        type=Path,
+        required=True,
+        help="Video output folder with the finished pose (only read); --processed-dir must differ",
+    )
     supervise = video.add_parser("supervise", help="Run, and restart the run after any crash")
     supervise.add_argument("--level", default="2hz", help="2hz, 10hz or native")
     supervise.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH, help="Video config")
@@ -228,6 +240,61 @@ def derive(paths: DatasetPaths, config: VideoConfig, sessions: Sequence[str], le
     return 1 if failed else 0
 
 
+def run_page(
+    paths: DatasetPaths,
+    pose_root: Path,
+    config: VideoConfig,
+    sessions: Sequence[str],
+    level: str,
+    models_factory: ModelsFactory,
+    source: FrameSource,
+) -> int:
+    """Run the PaGE step in its own store on the head boxes of a finished extraction.
+
+    Resumable like ``video run``. Every finished session gets ``derived/page_gaze_<level>.parquet``.
+
+    Args:
+        paths: Dataset locations; ``paths.video_dir`` is the PaGE store.
+        pose_root: Video output root of the finished extraction (only read).
+        config: Video configuration.
+        sessions: Sessions to run.
+        level: Level finished in ``pose_root``.
+        models_factory: Builds the model steps.
+        source: Frame decoder.
+
+    Returns:
+        0 when every session is done, 3 when paused, 1 otherwise.
+    """
+    from stillface.features.video.page import stage_session, write_gaze_table
+
+    root = paths.video_dir
+    if root.resolve() == pose_root.resolve():
+        logger.error("The PaGE store must not be the finished extraction %s", pose_root)
+        return 2
+    config = replace(config, run=replace(config.run, disabled_steps=()))
+    models = [m for m in models_factory(config) if m.name in ("pose", "page")]
+    extractor = Extractor(paths, root, config, models, source, current_git_sha(Path.cwd()))
+    pose = next(m for m in models if m.name == "pose")
+    for sid in sessions:
+        finished = Manifest.load(SessionStore(pose_root, sid).root / "manifest.json", sid)
+        if finished.levels.get(level, {}).get("status") != DONE:
+            logger.error("%s is not finished at %s in %s", sid, level, pose_root)
+            return 2
+        if not (pose.available() and finished.is_current("pose", extractor.identity(pose))):
+            logger.error("%s: this environment would recompute the pose", sid)
+            return 2
+        stage_session(pose_root, root, sid)
+    results = extractor.run(level, sessions)
+    done = {r.session for r in results if r.status == DONE and not r.unavailable}
+    for sid in sorted(done):
+        store = SessionStore(root, sid)
+        table = write_gaze_table(store, store.root / "derived" / f"page_gaze_{level}.parquet")
+        logger.info("%s: %s", sid, table)
+    if any(r.status == PAUSED for r in results):
+        return EXIT_PAUSED
+    return 0 if done == set(sessions) else 1
+
+
 def run_video(
     args: argparse.Namespace,
     paths: DatasetPaths,
@@ -273,6 +340,10 @@ def run_video(
         from stillface.features.video.registry import build_models as models_factory
     if source_factory is None:
         from stillface.features.video.frames import TorchcodecSource as source_factory
+    if args.command == "page":
+        return run_page(
+            paths, args.pose_root, config, sessions, args.level, models_factory, source_factory()
+        )
     models = list(models_factory(config))
     if args.steps:
         models = [m for m in models if m.name in args.steps]

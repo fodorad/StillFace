@@ -1,6 +1,7 @@
 .PHONY: install dev upgrade fix lint type-check test docs docs-serve diagrams check clean help \
 	audio-envs audio-smoke audio-contract \
-	video-env video-contract video-run video-status video-pause video-resume
+	video-env video-contract video-run video-status video-pause video-resume \
+	page-contract page-run
 
 help:
 	@echo "Setup:    install | dev | upgrade"
@@ -9,6 +10,7 @@ help:
 	@echo "Docs:     docs-serve | diagrams"
 	@echo "Audio:    audio-envs | audio-smoke | audio-contract  (need STILLFACE_AUDIO_ENVS)"
 	@echo "Video:    video-env | video-contract | video-run LEVEL=2hz | video-status | video-pause | video-resume"
+	@echo "PaGE:     page-contract | page-run SESSIONS=list.txt  (SLURM, see envs/page/README.md)"
 	@echo "Cleanup:  clean"
 
 # ── Audio model environments (local only, not in CI) ───────────────────────────
@@ -74,6 +76,17 @@ video-pause:
 
 video-resume:
 	uv run python -m stillface.cli video resume
+
+# ── PaGE gaze on the stored heads (contract anywhere, run on SLURM) ───────────
+
+PAGE_GPUS ?= 8
+
+page-contract:
+	STILLFACE_PAGE_CONTRACT=1 uv run --project envs/page python -m unittest -v tests.features.video.test_page
+
+page-run:
+	@test -s "$(SESSIONS)" || (echo "Set SESSIONS to a file with one session id per line" && exit 1)
+	sbatch --array=0-$$(($$(wc -l < "$(SESSIONS)") - 1))%$(PAGE_GPUS) $(SBATCH_FLAGS) envs/page/slurm.sh "$(SESSIONS)"
 
 # ── Setup ──────────────────────────────────────────────────────────────────────
 

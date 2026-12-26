@@ -1,0 +1,26 @@
+[project]
+name = "stillface-page"
+version = "0.1.0"
+description = "Model environment of the PaGE gaze step."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "stillface",
+  "torch==2.14.1",
+  "torchvision==0.29.2",
+  "torchcodec==0.17.0",
+  "transformers==5.6.2",  # the version PaGE is pinned to; others can leave its backbone random
+  "timm",
+  "safetensors",
+  "pillow",
+  "pyarrow",
+  # Never run here: their versions identify the stored head boxes (see README.md).
+  "rtmlib==0.0.16",
+  "ultralytics==8.4.224",
+  "onnxruntime",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+stillface = { path = "../..", editable = true }

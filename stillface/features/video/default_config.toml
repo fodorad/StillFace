@@ -17,7 +17,8 @@ order_seed = 11
 analysis_column = "Analysis"
 skip_baseline_cameras = ["mother"]
 # L2CS-Net gaze direction and BlinkCNN eye closure come later (2026-12-02 decision).
-disabled_steps = ["l2cs", "blink"]
+# PaGE runs in its own store and environment (envs/page/README.md), enabled by its config there.
+disabled_steps = ["page", "l2cs", "blink"]
 
 [models.anchors]
 gdino_threshold = 0.25
@@ -27,3 +28,8 @@ gdino_batch = 4
 
 [models.gazelle]
 variant = "vitl14_inout_childplay"
+
+# fp16 gives the fp32 peak on 99.9 % of 1225 real heads and is 2.8x faster (2026-12-26).
+[models.page]
+variant = "vitb"
+precision = "fp16"
